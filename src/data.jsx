@@ -61,8 +61,8 @@ const ru = {
     },
     {
       title: "Создание сайтов", badge: "дополнительно", badgeCls: "side", icon: "webdev",
-      meta: "Лендинг · Визитка · Интернет-магазин",
-      chips: ["Лендинг под рекламную кампанию", "Сайт-визитка", "Интернет-магазин с оплатой", "Сайт сразу проектируется под рекламу", "Вместе с рекламой дешевле"],
+      meta: "Лендинг · Сайт-квиз",
+      chips: ["Лендинг под рекламу, от $450", "Сайт-квиз с расчётом цены, от $600", "Сайт сразу проектируется под рекламу", "Клиентам на тарифе скидка 20%"],
     },
     {
       title: "Креативы", badge: null, badgeCls: "", icon: "design",
@@ -79,7 +79,7 @@ const ru = {
     { title: "Запуск на первой неделе", front: "Первые объявления выходят в течение 7 дней после старта, без долгих согласований.", back: "Созвон в понедельник, часто уже к пятнице первые объявления работают." },
     { title: "Отчёт с цифрами", front: "Понятный отчёт каждую неделю или раз в 2 недели, по тарифу: сколько людей написали и во сколько это обошлось.", back: "Короткий отчёт в мессенджер. Условный пример: расход $129, заявок 34, цена заявки $3,80, дальше тестируем новое видео." },
     { title: "Честно, даже если невыгодно", front: "Скажу прямо, если твоему бизнесу реклама сейчас не поможет.", back: "Если вижу, что реклама сейчас не окупится, говорю это на первом созвоне и объясняю, что поправить сначала." },
-    { title: "Без договоров-ловушек", front: "Можно уйти в любой момент, без штрафов.", back: "Оплата помесячно. Не понравилось, просто не продлеваешь. Кабинет и все настройки остаются у тебя." },
+    { title: "Без договоров-ловушек", front: "Можно уйти в любой момент, без штрафов.", back: "Оплата за месяц вперёд. Если в первые 14 дней поймёшь, что не подходит, верну деньги за оставшиеся дни. Дальше просто не продлеваешь. Кабинет и все настройки остаются у тебя." },
   ],
   FIT_YES: [
     "Продукт уже покупают, есть первые продажи",
@@ -107,13 +107,13 @@ const ru = {
     {
       name: "Оптимальный", price: "$550", popular: true,
       sub: "Реклама уже даёт заявки, и ты хочешь их больше.",
-      features: ["Всё из тарифа «Базовый»", "Вторая площадка: Google или TikTok", "Реклама на тех, кто уже был на сайте или писал тебе", "Отчёт с цифрами каждую неделю", "Созвон раз в неделю: что сработало и что меняем"],
+      features: ["Всё из тарифа «Базовый»", "Вторая площадка: Google или TikTok", "Реклама на тех, кто уже был на сайте или писал тебе", "Отчёт с цифрами и созвон раз в неделю: что сработало и что меняем"],
       excl: "бюджет на рекламу",
     },
     {
       name: "Премиум", price: "$850", popular: false,
       sub: "Хочешь видеть, какие заявки стали продажами.",
-      features: ["Всё из тарифа «Оптимальный», до трёх площадок", "Продажи из CRM передаю в Meta (CAPI), чтобы реклама училась на покупателях", "Связь 7 дней в неделю, отвечаю в приоритете"],
+      features: ["Всё из тарифа «Оптимальный», до трёх площадок", "Продажи из CRM передаю в Meta (CAPI), чтобы реклама училась на покупателях", "В отчёте продажи и цена одной продажи", "Связь 7 дней в неделю, отвечаю в приоритете"],
       excl: "бюджет на рекламу",
     },
   ],
@@ -207,19 +207,19 @@ const ru = {
   AFTER_STEPS: [
     { title: "Отвечаю в течение дня", text: "Пишешь в WhatsApp, Telegram или оставляешь заявку. Отвечаю сам и договариваемся о созвоне в удобное время." },
     { title: "Созвон 20-30 минут", text: "Разбираем, что ты продаёшь, кто покупает и кто отвечает людям после заявки. Считаем, сколько можно платить за заявку, чтобы реклама окупалась. Если сейчас не окупится, скажу сразу. Чтобы созвон прошёл быстрее, подготовь скрин рекламного кабинета (если реклама уже идёт), средний чек и сколько заявок обычно становятся покупками." },
-    { title: "План и доступ", text: "Присылаю план первого месяца. Ты выбираешь тариф и добавляешь меня в свой рекламный кабинет: он остаётся твоим, бюджет на рекламу списывается с твоей карты." },
+    { title: "План и доступ", text: "Присылаю план первого месяца. Ты выбираешь тариф, оплачиваешь первый месяц и добавляешь меня в свой рекламный кабинет: он остаётся твоим, бюджет на рекламу списывается с твоей карты." },
     { title: "Запуск и отчёты", text: "Первые объявления выходят в течение 7 дней. Первые 3 дня ничего не трогаю, реклама учится. Дальше отключаю слабые объявления, сильным добавляю бюджет и присылаю отчёт каждую неделю или раз в 2 недели, по тарифу." },
   ],
   FAQS: [
-    { q: "Как происходит оплата?", a: "Помесячно, переводом на карту или через Wise/Stripe, если ты за границей." },
+    { q: "Как происходит оплата?", a: "За месяц вперёд, по счёту: банковский перевод или оплата картой онлайн." },
     { q: "Сколько нужно на саму рекламу, помимо оплаты работы?", a: "Обычно от $600 в месяц. Эти деньги ты платишь напрямую площадкам (Meta, TikTok, Google) за показы. Точную цифру скажу на созвоне." },
     { q: "На каких площадках ведёшь рекламу?", a: "Instagram, Facebook и Threads (это один рекламный кабинет Meta), TikTok и Google. С какой площадки начать, решаем по нише и бюджету." },
-    { q: "Можно заказать только сайт, без рекламы?", a: "Да. Но если делаем и то и другое, сайт сразу проектируется под рекламу, и вместе выходит дешевле, чем по отдельности." },
-    { q: "Сколько стоит сайт?", a: "Зависит от сложности: от простого лендинга до интернет-магазина с оплатой. Цену и сроки скажу после короткого созвона." },
+    { q: "Можно заказать только сайт, без рекламы?", a: "Да. Если берёшь и рекламу, на сайт скидка 20%, и он сразу проектируется под рекламу." },
+    { q: "Сколько стоит сайт?", a: "Лендинг под рекламу от $450, сайт-квиз с расчётом цены от $600. Точную цену и срок скажу после короткого созвона." },
     { q: "Гарантируешь количество заявок?", a: "Нет. Сколько будет заявок, заранее не знает никто: это зависит от ниши, цены и того, как быстро отвечают людям. Что обещаю: запуск за 7 дней, расчёт допустимой цены заявки до старта, отчёт с цифрами по тарифу и прямой ответ, если реклама не окупается. Срок гарантирую деньгами: если ты дал доступ к рекламному кабинету, а я не запустил рекламу за 7 дней, верну оплату за месяц полностью." },
     { q: "За что не берёшься?", a: "За товары и услуги, которые запрещают правила рекламы Meta, и за обещания вроде «100 заявок за неделю»." },
     { q: "Что если заявки есть, а продаж нет?", a: "Посмотрим вместе, что происходит после того, как человек написал. Иногда дело не в рекламе, и тогда я так и скажу." },
-    { q: "А если через неделю не понравится?", a: "Просто разойдёмся, без штрафов и лишних вопросов." },
+    { q: "А если через неделю не понравится?", a: "Скажи, и я закончу работу. Если это первые 14 дней первого месяца, верну деньги за оставшиеся дни. Позже работа идёт до конца оплаченного месяца. Кабинет и все настройки остаются у тебя, штрафов нет." },
   ],
   /* политика конфиденциальности: отдельная страница /privacy/ (собирает
      scripts/build-site.mjs). Что собирает форма и куда уходит заявка, см.
@@ -275,8 +275,8 @@ const en = {
     },
     {
       title: "Website development", badge: "add-on", badgeCls: "side", icon: "webdev",
-      meta: "Landing page · Business site · Online store",
-      chips: ["A landing page built for an ad campaign", "A simple business site", "An online store with payments", "Sites are designed for advertising from day one", "Cheaper when bundled with advertising"],
+      meta: "Landing page · Quiz website",
+      chips: ["Landing page for ads, from $450", "Quiz website with a price calculator, from $600", "Designed for advertising from day one", "20% off for clients on an ad plan"],
     },
     {
       title: "Creatives", badge: null, badgeCls: "", icon: "design",
@@ -293,7 +293,7 @@ const en = {
     { title: "Live in the first week", front: "The first ads go live within 7 days of kickoff, no lengthy approvals.", back: "A call on Monday, and often the first ads are running by Friday." },
     { title: "Reports with numbers", front: "A clear report every week or every 2 weeks, depending on the plan: how many people messaged and what it cost.", back: "A short report in a chat. Illustrative example: spend $129, leads 34, cost per lead $3.80, next we test a new video." },
     { title: "Honest, even when it costs me", front: "I'll tell you straight if advertising won't help your business right now.", back: "If I see that ads won't pay off right now, I say so on the first call and explain what to fix first." },
-    { title: "No lock-in contracts", front: "You can leave any time, with no penalties.", back: "Month-to-month billing. If it's not working for you, just don't renew. The ad account and every setting stay yours." },
+    { title: "No lock-in contracts", front: "You can leave any time, with no penalties.", back: "Monthly, paid in advance. If you realize in the first 14 days that it's not a fit, I'll refund the remaining days. After that, just don't renew. The ad account and every setting stay yours." },
   ],
   FIT_YES: [
     "People already buy your product, you have your first sales",
@@ -317,13 +317,13 @@ const en = {
     {
       name: "Optimal", price: "$550", popular: true,
       sub: "Your ads already bring leads and you want more of them.",
-      features: ["Everything in Basic", "A second platform: Google or TikTok", "Ads to people who already visited your site or messaged you", "A report with numbers every week", "A weekly call: what worked and what changes next"],
+      features: ["Everything in Basic", "A second platform: Google or TikTok", "Ads to people who already visited your site or messaged you", "A report with numbers and a weekly call: what worked and what changes next"],
       excl: "ad budget",
     },
     {
       name: "Premium", price: "$850", popular: false,
       sub: "You want to see which leads turned into sales.",
-      features: ["Everything in Optimal, up to three platforms", "Sales from your CRM sent to Meta (CAPI), so the ads learn from buyers", "Contact 7 days a week, priority replies"],
+      features: ["Everything in Optimal, up to three platforms", "Sales from your CRM sent to Meta (CAPI), so the ads learn from buyers", "Sales and cost per sale in your report", "Contact 7 days a week, priority replies"],
       excl: "ad budget",
     },
   ],
@@ -417,19 +417,19 @@ const en = {
   AFTER_STEPS: [
     { title: "I reply within a day", text: "Message me on WhatsApp or Telegram, or send a request. I reply myself and we set up a call at a time that suits you." },
     { title: "A 20-30 minute call", text: "We go over what you sell, who buys it and who answers people after they get in touch. We work out how much you can pay per lead for the ads to pay off. If they won't pay off right now, I'll tell you straight away. To make the call quicker, have a screenshot of your ad account ready (if you already run ads), your average order value and how many leads usually turn into sales." },
-    { title: "Plan and access", text: "I send a plan for the first month. You choose a plan and add me to your ad account: it stays yours, and the ad budget is charged to your card." },
+    { title: "Plan and access", text: "I send a plan for the first month. You choose a plan, pay for the first month and add me to your ad account: it stays yours, and the ad budget is charged to your card." },
     { title: "Launch and reports", text: "The first ads go live within 7 days. For the first 3 days I change nothing while the ads learn. Then I switch off weak ads, move budget to the strong ones, and send a report every week or every 2 weeks, depending on the plan." },
   ],
   FAQS: [
-    { q: "How does payment work?", a: "Monthly, by card transfer, or via Wise/Stripe if you're abroad." },
+    { q: "How does payment work?", a: "Monthly in advance, by invoice: bank transfer or card payment online." },
     { q: "How much do the ads themselves cost, on top of your fee?", a: "Usually from $600 a month. You pay that directly to the platforms (Meta, TikTok, Google) for impressions. I'll give you an exact figure on a call." },
     { q: "Which platforms do you run ads on?", a: "Instagram, Facebook and Threads (all in one Meta ad account), TikTok and Google. We pick where to start based on the niche and the budget." },
-    { q: "Can I order just a website, without advertising?", a: "Yes. But if we do both, the site is designed for advertising from the start, and together it works out cheaper than separately." },
-    { q: "How much does a website cost?", a: "Depends on complexity: from a simple landing page to an online store with payments. I'll give you a price and timeline after a short call." },
+    { q: "Can I order just a website, without advertising?", a: "Yes. If you also take an ad plan, the website is 20% off and designed for advertising from the start." },
+    { q: "How much does a website cost?", a: "A landing page for ads starts at $450, a quiz website with a price calculator at $600. Exact price and timeline after a short call." },
     { q: "Do you guarantee a number of leads?", a: "No. Nobody knows the number of leads in advance: it depends on the niche, the price and how quickly people get a reply. What I do promise: launch within 7 days, a target cost per lead worked out before the start, reports with numbers according to your plan, and a straight answer if the ads don't pay off. I back the timing with money: if you've given me access to your ad account and I haven't launched your ads within 7 days, I'll refund the month in full." },
     { q: "What won't you take on?", a: "Products and services that Meta's advertising policies prohibit, and promises like “100 leads in a week”." },
     { q: "What if I get leads but no sales?", a: "We'll look together at what happens after someone messages you. Sometimes the issue isn't the ads, and if so, I'll say so." },
-    { q: "What if I don't like it after a week?", a: "We simply part ways, no penalties and no awkward questions." },
+    { q: "What if I don't like it after a week?", a: "Tell me and I'll wrap up. If it's within the first 14 days of the first month, I'll refund the remaining days. After that, work continues to the end of the paid month. The ad account and every setting stay yours, no penalties." },
   ],
   PRIVACY: {
     title: "Privacy policy",
