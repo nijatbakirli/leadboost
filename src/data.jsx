@@ -31,27 +31,34 @@ const SHOTS = {
 
 /* ============================== RU ============================== */
 const ru = {
-  /* ниши в форме заявки (калькулятор убран в ноябре 2026) */
+  /* ниши в форме заявки, те же 10, что в «С кем работаю» (в форме ещё «Другое») */
   NICHE_DATA: {
-    ecommerce: { label: "Интернет-магазин" },
-    clinic: { label: "Клиника / медицина" },
-    education: { label: "Онлайн-обучение" },
+    furniture: { label: "Мебель и кухни на заказ" },
+    beauty: { label: "Косметология и эпиляция" },
+    education: { label: "Онлайн-школа" },
+    clothing: { label: "Одежда и обувь" },
+    home: { label: "Товары для дома" },
+    food: { label: "Доставка еды" },
+    dental: { label: "Стоматология" },
+    renovation: { label: "Ремонт квартир" },
     realestate: { label: "Недвижимость" },
     b2b: { label: "B2B-услуги" },
-    massage: { label: "Массажный салон" },
-    flower: { label: "Цветочный магазин" },
-    coffee: { label: "Кофейня" },
   },
-  /* блок «С кем работаю»: ниша и что реклама в ней приводит (без иконок) */
+  /* блок «С кем работаю»: 10 ниш, которые выбрала команда 28.11.2026 (документ
+     проекта claude/target-pro-niches.md). Сначала шесть ниш с кейсом или результатом,
+     link ведёт на карточку кейса (id в CASES/MORE), потом четыре без кейса.
+     desc: что приводит реклама, без цифр и обещаний */
   NICHES: [
-    { label: "Интернет-магазины", desc: "заказы из Instagram и с сайта" },
-    { label: "Клиники", desc: "запись на приём" },
-    { label: "Онлайн-обучение", desc: "заявки на курсы и вебинары" },
-    { label: "Недвижимость", desc: "заявки на просмотр и звонки" },
+    { label: "Мебель и кухни на заказ", desc: "заявки с телефоном через расчёт цены", link: "case-furniture" },
+    { label: "Косметология и эпиляция", desc: "запись на первый визит", link: "case-beauty" },
+    { label: "Онлайн-школы", desc: "заявки на курсы и вебинары", link: "result-school", linkKind: "result" },
+    { label: "Одежда и обувь", desc: "заказы через WhatsApp и Instagram", link: "case-clothing" },
+    { label: "Товары для дома", desc: "заказы с доставкой по стране", link: "case-home" },
+    { label: "Доставка еды", desc: "заказы из района доставки", link: "case-food" },
+    { label: "Стоматологии", desc: "запись на консультацию" },
+    { label: "Ремонт квартир", desc: "заявки на замер и расчёт сметы" },
+    { label: "Недвижимость", desc: "заявки на просмотр и подборку" },
     { label: "B2B-услуги", desc: "заявки для отдела продаж" },
-    { label: "Массажные салоны", desc: "запись на сеансы" },
-    { label: "Цветочные магазины", desc: "заказы букетов" },
-    { label: "Кофейни", desc: "гости из ближайших кварталов" },
   ],
   SERVICES: [
     {
@@ -122,31 +129,37 @@ const ru = {
   /* кейсы со скринами: ниша, срок (города убраны 23.11.2026), задача, что сделал. Тексты из
      отчётов владельца по каждому скрину (ноябрь 2026), бренды скрыты по NDA. Поле before
      с 28.11.2026 это «Задача» без цифр: исходных данных нет, страницу и кабинет создавали с
-     нуля (ответ владельца). Кейсы за первые 2-3 дня стоят последними */
+     нуля (ответ владельца). Кейсы за первые 2-3 дня стоят последними.
+     С 28.11.2026: id (на него ведёт плитка ниши), group (ниша из NICHES, видна в лейбле
+     карточки), три шага всегда по порядку: объявления, настройка, после клика
+     (подписи шагов в i18n results.stepKeys) */
   CASES: [
     {
+      id: "case-home", group: "Товары для дома",
       niche: "Интернет-магазин домашнего текстиля с доставкой по всей стране", period: "45 дней",
       big: "$0,57", unit: "за переписку", sub: "4 617 переписок, потрачено $2 626",
       before: "Запуск с нуля: новая страница и новый рекламный кабинет. Нужны были переписки со всей страны и рост бюджета без скачков цены.",
       steps: [
-        "Одна кампания с общим бюджетом на всю страну, без искусственного сужения аудитории.",
         "Шесть видео: распаковка комплектов, ткань крупным планом, отзывы. Первые 3 секунды обновлял каждые 10-14 дней.",
+        "Одна кампания с общим бюджетом на всю страну, без искусственного сужения аудитории.",
         "В чате настроил вопросы про комплект и город доставки, чтобы магазин успевал отвечать на 100+ переписок в день.",
       ],
       shots: [{ ...SHOTS.s4617, alt: "Скрин Meta Ads Manager за весь период: 4 617 начатых переписок, $0,57 за переписку, потрачено $2 626,17, охват 325 552, показы 1 098 477" }],
     },
     {
+      id: "case-clothing", group: "Одежда и обувь",
       niche: "Магазин женской одежды и обуви", period: "5 дней",
       big: "$0,21", unit: "за переписку", sub: "165 переписок за $35",
       before: "Нужно было, чтобы люди писали в чат, уточняли размер и приходили на примерку в шоурум.",
       steps: [
-        "Вместо студийных фото живые видео примерок в шоуруме, размер и цену уточняют в чате.",
-        "Широкая аудитория: женщины 20-45 лет, без узких интересов.",
-        "Лучшее объявление поднял до $7 в день, цена переписки упала с $0,25 до $0,21.",
+        "Живые видео примерок в шоуруме вместо студийных фото.",
+        "Широкая аудитория: женщины 20-45 лет, без узких интересов. Лучшее объявление поднял до $7 в день, цена переписки упала с $0,25 до $0,21.",
+        "В чате человек уточняет размер и цену.",
       ],
       shots: [{ ...SHOTS.s165, alt: "Скрин Meta Ads Manager: 165 начатых переписок, $0,21 за переписку, потрачено $35,06, охват 7 599, показы 10 852" }],
     },
     {
+      id: "case-stall", group: "Одежда и обувь",
       niche: "Павильон сезонной одежды, опт и розница", period: "5 дней",
       big: "$0,69", unit: "за переписку", sub: "55 переписок за $37,74",
       before: "Покупатели приходили только с рынка и из старой базы в мессенджерах. Нужны были новые клиенты из рекламы.",
@@ -158,35 +171,38 @@ const ru = {
       shots: [{ ...SHOTS.s55, alt: "Скрин кампании «Вовлеченность» в Meta Ads Manager: 55 начатых переписок, $0,69 за переписку, затраты $37,74" }],
     },
     {
+      id: "case-beauty", group: "Косметология и эпиляция",
       niche: "Студия аппаратной косметологии и эпиляции", period: "5 дней",
       big: "$0,67", unit: "за переписку", sub: "75 переписок за $50, по $10 в день",
       before: "Нужны были записи на первый визит и переписки, которые доходят до записи.",
       steps: [
-        "Предложение на первый визит: три зоны по фиксированной цене.",
-        "Картинки со списком выгод и живые видео кабинета.",
-        "Бюджет $10 в день без скачков и скрипт для администратора: запись за 3 сообщения.",
+        "Предложение на первый визит: три зоны по фиксированной цене. Картинки со списком выгод и живые видео кабинета.",
+        "Ровный бюджет $10 в день без резких изменений: при скачках бюджета реклама начинает учиться заново.",
+        "Скрипт для администратора: запись за 3 сообщения.",
       ],
       shots: [{ ...SHOTS.s75, alt: "Скрин Meta Ads Manager: 75 начатых переписок, $0,67 за переписку, потрачено $50,12, дневной бюджет $10, охват 20 572, показы 29 456" }],
     },
     {
+      id: "case-food", group: "Доставка еды",
       niche: "Доставка готовой еды: суши и пицца", period: "первые 2 дня после запуска",
       big: "$0,25", unit: "за переписку", sub: "52 переписки за $12,79",
       before: "Нужны были заказы только из района, куда кухня довозит быстро.",
       steps: [
-        "Показ только в радиусе 3 км от кухни.",
         "Предложение: вечерний сет со скидкой 20% на первый заказ, вертикальные видео.",
+        "Показ только в радиусе 3 км от кухни.",
         "В чате три кнопки: меню сетов, условия доставки, купон на скидку.",
       ],
       shots: [{ ...SHOTS.s52, alt: "Скрин Meta Ads Manager: 52 начатые переписки, $0,25 за переписку, потрачено $12,79, охват 2 789, показы 3 694" }],
     },
     {
+      id: "case-furniture", group: "Мебель и кухни на заказ",
       niche: "Корпусная мебель и кухни на заказ", period: "первые 3 дня после запуска",
       big: "$0,65", unit: "за заявку с сайта", sub: "22 заявки с телефоном за $14,35",
       before: "Нужны были заявки с номером телефона: человек сам считает цену кухни или шкафа и оставляет контакт.",
       steps: [
-        "Реклама ведёт на сайт-квиз: расчёт цены кухни или шкафа за минуту, потом 3D-проект.",
+        "Готовые кухни в интерьерах и цены в трёх комплектациях.",
         "Заявка засчитывается только после отправки формы с телефоном, так реклама учится на людях, которые оставили телефон.",
-        "В объявлениях готовые кухни в интерьерах и цены в трёх комплектациях.",
+        "Реклама ведёт на сайт-квиз: расчёт цены кухни или шкафа за минуту, потом 3D-проект.",
       ],
       shots: [{ ...SHOTS.s22, alt: "Скрин Meta Ads Manager: 22 лида с сайта, $0,65 за лид, потрачено $14,35, охват 1 320, показы 2 280" }],
     },
@@ -195,7 +211,7 @@ const ru = {
      переписки со скрином. Плитку «Трафик в Instagram» ($0,05 за визит в профиль) убрали
      по аудиту 26.11.2026: визиты в профиль не деньги и спорят с настройкой на заявки */
   MORE: [
-    { label: "Онлайн-школа", big: "−61%", unit: "цена заявки", sub: "Цена заявки упала на 61% за месяц." },
+    { id: "result-school", label: "Онлайн-школа", big: "−61%", unit: "цена заявки", sub: "Цена заявки упала на 61% за месяц." },
     { label: "Интернет-магазин", big: "$1 500", unit: "выручки за 5 дней", sub: "Две кампании, первые 5 дней после запуска." },
     {
       label: "Кампания на переписки", big: "$1,74", unit: "за переписку", sub: "189 переписок за $329.",
@@ -248,24 +264,28 @@ const ru = {
 /* ============================== EN ============================== */
 const en = {
   NICHE_DATA: {
-    ecommerce: { label: "Online store" },
-    clinic: { label: "Clinic / medical" },
-    education: { label: "Online education" },
+    furniture: { label: "Custom furniture and kitchens" },
+    beauty: { label: "Skin care and hair removal" },
+    education: { label: "Online school" },
+    clothing: { label: "Clothing and shoes" },
+    home: { label: "Home goods" },
+    food: { label: "Food delivery" },
+    dental: { label: "Dental clinic" },
+    renovation: { label: "Home renovation" },
     realestate: { label: "Real estate" },
     b2b: { label: "B2B services" },
-    massage: { label: "Massage salon" },
-    flower: { label: "Flower shop" },
-    coffee: { label: "Coffee shop" },
   },
   NICHES: [
-    { label: "Online stores", desc: "orders from Instagram and your site" },
-    { label: "Clinics", desc: "appointment bookings" },
-    { label: "Online education", desc: "sign-ups for courses and webinars" },
-    { label: "Real estate", desc: "viewing requests and calls" },
+    { label: "Custom furniture and kitchens", desc: "leads with a phone number via a price quiz", link: "case-furniture" },
+    { label: "Skin care and hair removal", desc: "first-visit bookings", link: "case-beauty" },
+    { label: "Online schools", desc: "sign-ups for courses and webinars", link: "result-school", linkKind: "result" },
+    { label: "Clothing and shoes", desc: "orders via WhatsApp and Instagram", link: "case-clothing" },
+    { label: "Home goods", desc: "orders with nationwide delivery", link: "case-home" },
+    { label: "Food delivery", desc: "orders from your delivery area", link: "case-food" },
+    { label: "Dental clinics", desc: "consultation bookings" },
+    { label: "Home renovation", desc: "requests for a measurement and an estimate" },
+    { label: "Real estate", desc: "viewing requests and property shortlists" },
     { label: "B2B services", desc: "leads for your sales team" },
-    { label: "Massage salons", desc: "session bookings" },
-    { label: "Flower shops", desc: "bouquet orders" },
-    { label: "Coffee shops", desc: "guests from the neighborhood" },
   ],
   SERVICES: [
     {
@@ -335,28 +355,31 @@ const en = {
      нуля (ответ владельца). Кейсы за первые 2-3 дня стоят последними */
   CASES: [
     {
+      id: "case-home", group: "Home goods",
       niche: "Online store for home textiles, shipping nationwide", period: "45 days",
       big: "$0.57", unit: "per conversation", sub: "4,617 conversations, $2,626 spent",
       before: "Starting from scratch: a new page and a new ad account. The goal was conversations from the whole country and a growing budget without price jumps.",
       steps: [
-        "One campaign with a shared budget for the whole country, without artificially narrowing the audience.",
         "Six videos: unboxing the sets, close-ups of the fabric, reviews. I refreshed the first 3 seconds every 10-14 days.",
+        "One campaign with a shared budget for the whole country, without artificially narrowing the audience.",
         "Set up questions in the chat about the set and the delivery city, so the store could keep up with 100+ conversations a day.",
       ],
       shots: [{ ...SHOTS.s4617, alt: "Meta Ads Manager screenshot, all time: 4,617 conversations started, $0.57 per conversation, $2,626.17 spent, reach 325,552, impressions 1,098,477" }],
     },
     {
+      id: "case-clothing", group: "Clothing and shoes",
       niche: "Women's clothing and shoe store", period: "5 days",
       big: "$0.21", unit: "per conversation", sub: "165 conversations for $35",
       before: "People needed to message the store, check their size and come to the showroom to try things on.",
       steps: [
-        "Live try-on videos in the showroom instead of studio photos; size and price are clarified in the chat.",
-        "Broad audience: women aged 20-45, no narrow interests.",
-        "Scaled the best ad to $7 a day; the cost per conversation dropped from $0.25 to $0.21.",
+        "Live try-on videos in the showroom instead of studio photos.",
+        "Broad audience: women aged 20-45, no narrow interests. I scaled the best ad to $7 a day, and the cost per conversation dropped from $0.25 to $0.21.",
+        "In the chat, people check their size and the price.",
       ],
       shots: [{ ...SHOTS.s165, alt: "Meta Ads Manager screenshot: 165 conversations started, $0.21 per conversation, $35.06 spent, reach 7,599, impressions 10,852" }],
     },
     {
+      id: "case-stall", group: "Clothing and shoes",
       niche: "Seasonal clothing stall, wholesale and retail", period: "5 days",
       big: "$0.69", unit: "per conversation", sub: "55 conversations for $37.74",
       before: "Buyers came only from foot traffic at the market and an old contact list in messengers. New customers from ads were needed.",
@@ -368,35 +391,38 @@ const en = {
       shots: [{ ...SHOTS.s55, alt: "Screenshot of an Engagement campaign in Meta Ads Manager: 55 conversations started, $0.69 per conversation, $37.74 spent" }],
     },
     {
+      id: "case-beauty", group: "Skin care and hair removal",
       niche: "Skin care and hair removal studio", period: "5 days",
       big: "$0.67", unit: "per conversation", sub: "75 conversations for $50, at $10 a day",
       before: "First-visit bookings were needed, and conversations that actually turn into bookings.",
       steps: [
-        "A first-visit offer: three areas at a fixed price.",
-        "Images listing the benefits and live videos of the treatment room.",
-        "A steady $10 a day and a script for the admin: a booking in 3 messages.",
+        "A first-visit offer: three areas at a fixed price. Images listing the benefits and live videos of the treatment room.",
+        "A steady $10 a day with no sudden changes: when the budget jumps, the ads start learning all over again.",
+        "A script for the admin: a booking in 3 messages.",
       ],
       shots: [{ ...SHOTS.s75, alt: "Meta Ads Manager screenshot: 75 conversations started, $0.67 per conversation, $50.12 spent, daily budget $10, reach 20,572, impressions 29,456" }],
     },
     {
+      id: "case-food", group: "Food delivery",
       niche: "Food delivery: sushi and pizza", period: "first 2 days after launch",
       big: "$0.25", unit: "per conversation", sub: "52 conversations for $12.79",
       before: "Orders were needed only from the area the kitchen can deliver to quickly.",
       steps: [
-        "Ads shown only within 3 km of the kitchen.",
         "Offer: an evening set with 20% off the first order, vertical videos.",
+        "Ads shown only within 3 km of the kitchen.",
         "Three buttons in the chat: set menu, delivery terms, discount coupon.",
       ],
       shots: [{ ...SHOTS.s52, alt: "Meta Ads Manager screenshot: 52 conversations started, $0.25 per conversation, $12.79 spent, reach 2,789, impressions 3,694" }],
     },
     {
+      id: "case-furniture", group: "Custom furniture and kitchens",
       niche: "Custom cabinet furniture and kitchens", period: "first 3 days after launch",
       big: "$0.65", unit: "per website lead", sub: "22 leads with a phone number for $14.35",
       before: "Leads with a phone number were needed: people work out the price of a kitchen or wardrobe themselves and leave their contact.",
       steps: [
-        "The ads lead to a quiz landing page: a kitchen or wardrobe price estimate in a minute, then a 3D design.",
+        "Finished kitchens in real interiors and prices in three packages.",
         "A lead only counts once the form with a phone number is sent, so the ads learn from people who left their number.",
-        "The ads show finished kitchens in real interiors and prices in three packages.",
+        "The ads lead to a quiz landing page: a kitchen or wardrobe price estimate in a minute, then a 3D design.",
       ],
       shots: [{ ...SHOTS.s22, alt: "Meta Ads Manager screenshot: 22 website leads, $0.65 per lead, $14.35 spent, reach 1,320, impressions 2,280" }],
     },
@@ -405,7 +431,7 @@ const en = {
      переписки со скрином. Плитку «Трафик в Instagram» ($0,05 за визит в профиль) убрали
      по аудиту 26.11.2026: визиты в профиль не деньги и спорят с настройкой на заявки */
   MORE: [
-    { label: "Online school", big: "−61%", unit: "cost per lead", sub: "Cost per lead dropped 61% in a month." },
+    { id: "result-school", label: "Online school", big: "−61%", unit: "cost per lead", sub: "Cost per lead dropped 61% in a month." },
     { label: "Online store", big: "$1,500", unit: "revenue in 5 days", sub: "Two campaigns, the first 5 days after launch." },
     {
       label: "Conversations campaign", big: "$1.74", unit: "per conversation", sub: "189 conversations for $329.",

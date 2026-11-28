@@ -628,21 +628,31 @@ html[data-theme="dark"] .theme-sw i { background: #0F1216; transform: translateX
   .svc-chips { padding: 0 16px 18px; }
 }
 
-/* ---------- с кем работаю: сетка ниш 3×3 ---------- */
-/* все ряды одной высоты (1fr): плитки ровные, даже если где-то подпись в две строки */
-.niche-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 20px; }
-.niche { display: flex; align-items: center; gap: 16px; padding: 24px 26px; }
-.niche-txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+/* ---------- с кем работаю: 10 ниш и жёлтая плитка ----------
+   3 колонки: 3+3+3, в последнем ряду ниша и жёлтая плитка на две колонки.
+   Плитки в ряду одной высоты; ряды с кейсами выше (там ссылка), ряды без
+   кейса ниже, пустого места внизу нет */
+.niche-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.niche { display: flex; align-items: flex-start; gap: 16px; padding: 24px 26px; }
+.niche-txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; align-self: stretch; }
+/* ссылка на кейс этой ниши: внизу плитки, как «Как это сделано» на первом экране */
+.niche-case { display: block; margin-top: auto; padding-top: 14px; align-self: flex-start; text-decoration: none; }
+/* стрелка идёт за последним словом и не переносится без него (NicheLink) */
+.niche-case .nw { white-space: nowrap; }
+.niche-case .more-ic { display: inline-block; vertical-align: -3px; margin-left: 8px; }
+.niche-case:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.niche-case:hover .more-ic { transform: translateY(3px); }
 .niche-name {
   font-family: var(--f-display); font-weight: 700; text-transform: uppercase; color: var(--ink);
   font-size: clamp(20px, 1.6vw, 23px); line-height: 1.15; overflow-wrap: break-word;
 }
 .niche-desc { font-size: 15px; line-height: 1.4; color: var(--muted); }
 /* девятая плитка: жёлтая, ведёт в WhatsApp */
-.niche-cta-item { display: flex; }
-.niche-cta { flex: 1; min-width: 0; text-decoration: none; background: var(--y); border-color: var(--y); transition: border-color .15s ease; }
+.niche-cta-item { display: flex; grid-column: span 2; }
+.niche-cta { flex: 1; min-width: 0; align-items: center; text-decoration: none; background: var(--y); border-color: var(--y); transition: border-color .15s ease; }
 .niche-cta:hover { border-color: var(--y-ink); }
 .cl-root .niche-cta:focus-visible { border-radius: var(--r-tile); }
+.niche-cta .niche-txt { align-self: center; }
 .niche-cta .niche-name { color: var(--y-ink); }
 .niche-cta .niche-desc { color: rgba(15,18,22,0.8); }
 .niche-arrow { width: 24px; height: 24px; flex-shrink: 0; margin-left: auto; color: var(--y-ink); transition: transform .2s ease; }
@@ -653,7 +663,7 @@ html[data-theme="dark"] .theme-sw i { background: #0F1216; transform: translateX
 }
 @media (max-width: 720px) { .cl-root .niche-cta:focus-visible { border-radius: 22px; } }
 @media (max-width: 560px) {
-  .niche-grid { gap: 12px; grid-auto-rows: auto; }
+  .niche-grid { gap: 12px; }
   .niche { align-items: flex-start; padding: 18px 14px 20px; }
   /* размер от ширины экрана: «НЕДВИЖИМОСТЬ», «ЖЫЛЖЫМАЙТЫН» влезают и на 360px */
   .niche-name { font-size: clamp(15px, 4.5vw, 18px); }
@@ -667,7 +677,7 @@ html[data-theme="dark"] .theme-sw i { background: #0F1216; transform: translateX
 }
 
 /* ---------- кейсы из кабинета: шесть кейсов со скринами ----------
-   Карточка: город и срок, ниша, цифра, скрин, что было и три шага.
+   Карточка: ниша и срок, бизнес, цифра, скрин, задача и три шага.
    Ниже «Ещё результаты» мелкими плитками */
 .cs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .cs { display: flex; flex-direction: column; padding: 32px 36px 34px; }
@@ -681,6 +691,7 @@ html[data-theme="dark"] .theme-sw i { background: #0F1216; transform: translateX
 .cs-steps { list-style: none; margin: 0; padding: 0; counter-reset: cs; }
 .cs-steps li { counter-increment: cs; position: relative; padding-left: 36px; font-size: 16px; line-height: 1.55; color: var(--body); }
 .cs-steps li + li { margin-top: 10px; }
+.cs-steps b { color: var(--ink); font-weight: 600; }
 .cs-steps li::before {
   content: counter(cs); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 7px;
   background: var(--tile-2); color: var(--ink); font-family: var(--f-mono); font-weight: 700; font-size: 13px; line-height: 24px; text-align: center;
@@ -997,7 +1008,7 @@ select.input option { color: var(--ink-2); background: var(--tile); }
 @media (max-width: 760px) { .m-cta { display: flex; } }
 
 
-#top, #services, #niches, #results, #how, #fit, #pricing, #after, #faq, #contact { scroll-margin-top: 90px; }
+#top, #services, #niches, #results, #how, #fit, #pricing, #after, #faq, #contact, .cs[id], .more[id] { scroll-margin-top: 90px; }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {

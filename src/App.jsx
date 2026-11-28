@@ -325,7 +325,7 @@ function Hero({ t, D }) {
               </div>
             </div>
           </div>
-          <a className="tile hero-proof" href="#results" onClick={scrollToId("results")}>
+          <a className="tile hero-proof" href="#case-home" onClick={scrollToId("case-home")}>
             <SecLabel className="lbl-sm">{t.hero.proofLabel}</SecLabel>
             <div className="num-row">
               <span className="big-y">{featured.big}</span>
@@ -386,8 +386,22 @@ function Services({ t, D }) {
   );
 }
 
-/* С КЕМ РАБОТАЮ: сетка ниш 3×3 без иконок (иконки в квадратиках были
-   на каждой плитке и читались как шаблон), девятая плитка ведёт в WhatsApp */
+/* С КЕМ РАБОТАЮ: 10 ниш без иконок (иконки в квадратиках были на каждой
+   плитке и читались как шаблон) и последняя жёлтая плитка в WhatsApp.
+   У ниши с кейсом ссылка на его карточку в «Кейсах» (n.link = id карточки) */
+/* ссылка «Смотреть кейс»: стрелка склеена с последним словом, чтобы на узком
+   телефоне она не уезжала одна на следующую строку */
+function NicheLink({ n, t }) {
+  const words = (n.linkKind === "result" ? t.niches.resultLink : t.niches.caseLink).split(" ");
+  const last = words.pop();
+  return (
+    <a className="more-link niche-case" href={`#${n.link}`} onClick={scrollToId(n.link)}>
+      {words.join(" ")} <span className="nw">{last}<IconArrowDown className="more-ic" /></span>
+      <span className="sr-only">: {n.label}</span>
+    </a>
+  );
+}
+
 function Niches({ t, D }) {
   return (
     <section className="section" id="niches">
@@ -399,6 +413,7 @@ function Niches({ t, D }) {
               <span className="niche-txt">
                 <span className="niche-name">{n.label}</span>
                 <span className="niche-desc">{n.desc}</span>
+                {n.link && <NicheLink n={n} t={t} />}
               </span>
             </li>
           ))}
@@ -418,9 +433,11 @@ function Niches({ t, D }) {
 }
 
 /* КЕЙСЫ ИЗ КАБИНЕТА (ноябрь 2026: кейсы и скрины в одном разделе).
-   Шесть кейсов из отчётов владельца: ниша, город, срок, цифра, скрин,
-   что было до и три шага. Ниже «Ещё результаты»: два кейса без скринов и
-   трафик (скрины по кнопке). Клик по скрину открывает его крупно */
+   Шесть кейсов из отчётов владельца: ниша и срок, бизнес, цифра, скрин,
+   задача и три шага по порядку (объявления, настройка, после клика).
+   Ниже «Ещё результаты»: два кейса без скринов и кампания на переписки
+   (скрин по кнопке). Клик по скрину открывает его крупно. id карточек
+   нужны ссылкам из «С кем работаю» */
 function Results({ t, D }) {
   const [zoom, setZoom] = useState(null); /* индекс в [...CASES, ...MORE], открытый крупно */
   const items = [...D.CASES, ...D.MORE];
@@ -430,8 +447,8 @@ function Results({ t, D }) {
         <SecHead s={t.results} />
         <div className="cs-grid">
           {D.CASES.map((c, i) => (
-            <article className="tile cs" key={c.niche}>
-              <SecLabel className="lbl-sm">{c.period}</SecLabel>
+            <article className="tile cs" id={c.id} key={c.niche}>
+              <SecLabel className="lbl-sm">{c.group} · {c.period}</SecLabel>
               <h3 className="cs-name">{c.niche}</h3>
               <div className="num-row">
                 <span className="big-y">{c.big}</span>
@@ -449,7 +466,7 @@ function Results({ t, D }) {
                 <p className="cs-before"><b>{t.results.before}.</b> {c.before}</p>
                 <p className="cs-did">{t.results.did}</p>
                 <ol className="cs-steps">
-                  {c.steps.map((st) => <li key={st}>{st}</li>)}
+                  {c.steps.map((st, k) => <li key={st}><b>{t.results.stepKeys[k]}.</b> {st}</li>)}
                 </ol>
               </div>
             </article>
@@ -458,7 +475,7 @@ function Results({ t, D }) {
         <h3 className="more-title">{t.results.more}</h3>
         <div className="more-grid">
           {D.MORE.map((m, j) => (
-            <article className="tile more" key={m.label}>
+            <article className="tile more" id={m.id} key={m.label}>
               <SecLabel className="lbl-sm">{m.label}</SecLabel>
               <div className="num-row">
                 <span className="big-y">{m.big}</span>
