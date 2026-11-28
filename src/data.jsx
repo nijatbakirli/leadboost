@@ -35,7 +35,7 @@ const ru = {
   NICHE_DATA: {
     furniture: { label: "Мебель и кухни на заказ" },
     beauty: { label: "Косметология и эпиляция" },
-    education: { label: "Онлайн-школа" },
+    education: { label: "Онлайн-школа или эксперт" },
     clothing: { label: "Одежда и обувь" },
     home: { label: "Товары для дома" },
     food: { label: "Доставка еды" },
@@ -51,7 +51,7 @@ const ru = {
   NICHES: [
     { label: "Мебель и кухни на заказ", desc: "заявки с телефоном через расчёт цены", link: "case-furniture" },
     { label: "Косметология и эпиляция", desc: "запись на первый визит", link: "case-beauty" },
-    { label: "Онлайн-школы", desc: "заявки на курсы и вебинары", link: "result-school", linkKind: "result" },
+    { label: "Онлайн-школы и эксперты", desc: "заявки на курсы, консультации и вебинары", link: "result-school", linkKind: "result" },
     { label: "Одежда и обувь", desc: "заказы через WhatsApp и Instagram", link: "case-clothing" },
     { label: "Товары для дома", desc: "заказы с доставкой по стране", link: "case-home" },
     { label: "Доставка еды", desc: "заказы из района доставки", link: "case-food" },
@@ -266,7 +266,7 @@ const en = {
   NICHE_DATA: {
     furniture: { label: "Custom furniture and kitchens" },
     beauty: { label: "Skin care and hair removal" },
-    education: { label: "Online school" },
+    education: { label: "Online school or expert" },
     clothing: { label: "Clothing and shoes" },
     home: { label: "Home goods" },
     food: { label: "Food delivery" },
@@ -278,7 +278,7 @@ const en = {
   NICHES: [
     { label: "Custom furniture and kitchens", desc: "leads with a phone number via a price quiz", link: "case-furniture" },
     { label: "Skin care and hair removal", desc: "first-visit bookings", link: "case-beauty" },
-    { label: "Online schools", desc: "sign-ups for courses and webinars", link: "result-school", linkKind: "result" },
+    { label: "Online schools and experts", desc: "sign-ups for courses, consultations and webinars", link: "result-school", linkKind: "result" },
     { label: "Clothing and shoes", desc: "orders via WhatsApp and Instagram", link: "case-clothing" },
     { label: "Home goods", desc: "orders with nationwide delivery", link: "case-home" },
     { label: "Food delivery", desc: "orders from your delivery area", link: "case-food" },
