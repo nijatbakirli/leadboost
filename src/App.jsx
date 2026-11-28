@@ -17,7 +17,7 @@ import {
   IconChevronDown, IconExpand, IconSun, IconMoon, FlagRU, FlagGB,
 } from "./icons.jsx";
 import { SecLabel, Heading, ShotViewer, SocialIcon } from "./widgets.jsx";
-import { CONTACTS, SPOTS_LEFT, SPOTS_TOTAL, WORK_HOURS, WORK_TZ } from "./config.js";
+import { CONTACTS, SPOTS_LEFT, SPOTS_TOTAL, WORK_HOURS, WORK_TZ, waText } from "./config.js";
 import { CONTENT } from "./data.jsx";
 import { UI, LANGS, useLang } from "./i18n.jsx";
 import { LANG_PATHS } from "./seo.js";
@@ -320,7 +320,7 @@ function Hero({ t, D }) {
             <div className="hero-body">
               <p className="hero-lead">{t.hero.lead}</p>
               <div className="hero-actions">
-                <a className="btn btn-y" href={CONTACTS.whatsapp} {...ext}><SocialIcon name="whatsapp" />{t.hero.ctaPrimary}</a>
+                <a className="btn btn-y" href={waText(t.hero.reviewMsg)} {...ext}><SocialIcon name="whatsapp" />{t.hero.ctaPrimary}</a>
                 <a className="btn btn-ghost" href="#pricing" onClick={scrollToId("pricing")}>{t.hero.ctaSecondary}<IconArrowRight className="btn-ic" /></a>
               </div>
             </div>
@@ -340,7 +340,7 @@ function Hero({ t, D }) {
             <span className="stat-cap">{t.hero.statA}</span>
           </div>
           <div className="tile hero-stat stat-b">
-            <span className="stat-num">310%</span>
+            <span className="stat-num">{t.hero.statBNum}</span>
             <span className="stat-cap">{t.hero.statB}</span>
           </div>
         </div>
@@ -564,6 +564,7 @@ function Pricing({ t, D }) {
             </article>
           ))}
         </div>
+        <p className="price-guarantee"><IconCheck className="pg-ic" /><span><b>{t.pricing.guaranteeLabel}.</b> {t.pricing.guarantee}</span></p>
         <p className="price-spots">{t.pricing.spots(SPOTS_LEFT)}</p>
         <div className="tile web-note">
           <div>

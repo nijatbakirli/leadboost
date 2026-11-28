@@ -14,8 +14,14 @@
 /* Прямые контакты: кнопки WhatsApp / Telegram / Instagram на сайте и
    запасной вариант, если форма не отправилась. TikTok и Threads только
    ссылками в подвале.                                                   */
+/* ссылка WhatsApp с готовым первым сообщением */
+export const waText = (text) => `https://wa.me/${CONTACTS.whatsappNumber}?text=${encodeURIComponent(text)}`;
+
 export const CONTACTS = {
   whatsapp: "https://wa.me/message/7AFNG7HRORNYD1",
+  /* номер WhatsApp Business без «+» и пробелов: для ссылок с готовым текстом
+     (кнопка «Бесплатный разбор рекламы» на первом экране, номер дал владелец 28.11.2026) */
+  whatsappNumber: "994505291583",
   instagram: "https://www.instagram.com/leadboost_agency/",
   instagramHandle: "@leadboost_agency",
   telegram: "https://t.me/leadboost_agency",

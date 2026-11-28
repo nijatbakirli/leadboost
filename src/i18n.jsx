@@ -72,8 +72,9 @@ export const UI = {
       h1: ["Таргет в Instagram", "и Facebook:"], h1Mark: "запуск за 7 дней",
       lead: "До запуска считаю, сколько можно платить за заявку, чтобы реклама окупалась. Веду рекламу сам, без менеджеров. Ещё TikTok, Google и сайты под рекламу.",
       ctaPrimary: "Бесплатный разбор рекламы", ctaSecondary: "Тарифы и цены",
+      reviewMsg: "Здравствуйте! Хочу бесплатный разбор рекламы.",
       proofLabel: "Скриншот из Meta Ads Manager", proofLink: "Как это сделано",
-      statA: "кампаний запущено", statB: "средний ROAS клиентов",
+      statA: "кампаний запущено", statBNum: "5 100+", statB: "переписок в кейсах",
     },
     services: { pre: "Что я делаю" },
     niches: {
@@ -84,7 +85,7 @@ export const UI = {
     results: {
       pre: "Кейсы со скриншотами", mark: "из Meta Ads",
       sub: "Шесть бизнесов из разных ниш. Цифры со скринов как есть, названия брендов скрыты по договорённости с клиентами.",
-      before: "Что было", did: "Что сделал", more: "Ещё результаты", showShots: "Скриншот",
+      before: "Задача", did: "Что сделал", more: "Ещё результаты", showShots: "Скриншот",
       note: "Цена переписки зависит от ниши, оффера и бюджета, поэтому одинаковых цифр не обещаю.",
       zoom: "Открыть скриншот крупно", close: "Закрыть", source: "Скриншот из Meta Ads Manager",
     },
@@ -95,14 +96,16 @@ export const UI = {
     },
     fit: {
       pre: "Кому подходит",
-      sub: "Беру 3, максимум 4 проекта в месяц, смотря по нише. Поэтому до старта проверяю, готов ли бизнес к рекламе.",
+      sub: "Веду одновременно 3-4 проекта, смотря по нише. Поэтому до старта проверяю, готов ли бизнес к рекламе.",
       yes: "Подходит, если", no: "Пока рано, если",
     },
     pricing: {
       pre: "Тарифы", mark: (from) => `от ${from} в месяц`,
       sub: "Цена за месяц работы, бюджет на рекламу отдельно. Если на рекламу уходит больше $7 000 в месяц, беру 12% от этой суммы.",
       popularBadge: "Рекомендую", perMonth: "в месяц", select: "Обсудить тариф",
-      spots: (left) => left > 0 ? `В этом месяце свободно ${left} ${spotsWord(left)}.` : "В этом месяце мест нет.",
+      spots: (left) => left > 0 ? `Сейчас свободно ${left} ${spotsWord(left)}.` : "Сейчас мест нет.",
+      guaranteeLabel: "Гарантия запуска",
+      guarantee: "Если ты дал доступ к рекламному кабинету, а я не запустил рекламу за 7 дней, верну оплату за месяц полностью.",
       excl: "Не входит:",
       webNoteTitle: "Сайт идёт отдельно от тарифов на рекламу",
       webNoteText: "От простого лендинга до интернет-магазина. Цену и сроки скажу после короткого созвона.",
@@ -112,12 +115,12 @@ export const UI = {
     faq: { pre: "Частые вопросы", more: "Не нашёл свой вопрос? Напиши, отвечу сам.", moreBtn: "Спросить в WhatsApp" },
     contact: {
       pre: "Напиши, отвечу сам", mark: "в течение дня",
-      intro: "Расскажи, чем занимаешься и что сейчас с рекламой. Отвечу по делу.",
+      intro: "Я Ниджат, веду рекламу сам. Расскажи, чем занимаешься и что сейчас с рекламой, отвечу по делу.",
       fastLabel: "Быстрее всего", fastText: "Пиши в WhatsApp, Telegram или в директ Instagram.",
       offer: "Уже есть реклама? Пришли скрин своего рекламного кабинета, бесплатно скажу, что бы я поправил.",
       note: (left) => left > 0
-        ? `В этом месяце свободно ${left} ${spotsWord(left)}. Если мест не будет, скажу, когда освободится следующее.`
-        : "В этом месяце мест нет. Напиши, скажу, когда освободится следующее.",
+        ? `Сейчас свободно ${left} ${spotsWord(left)}. Если мест не будет, скажу, когда освободится следующее.`
+        : "Сейчас мест нет. Напиши, скажу, когда освободится следующее.",
       formTitle: "Или оставь заявку",
       form: {
         nameLabel: "Имя", namePh: "Как тебя зовут",
@@ -135,7 +138,7 @@ export const UI = {
     footer: {
       linksLabel: "Ссылки", contactsLabel: "Связь", statusLabel: "Статус",
       online: "на связи, отвечаю быстро", offline: "сейчас не на связи, отвечу утром",
-      copyright: "© 2026 TARGET PRO", brandCta: "Написать", privacy: "Политика конфиденциальности",
+      copyright: "© 2026 TARGET PRO · Ниджат", brandCta: "Написать", privacy: "Политика конфиденциальности",
     },
   },
 
@@ -147,8 +150,9 @@ export const UI = {
       h1: ["Instagram and", "Facebook ads:"], h1Mark: "live in 7 days",
       lead: "Before launch I work out how much you can pay per lead for the ads to pay off. I run the ads myself, with no managers. Also TikTok, Google and websites made for ads.",
       ctaPrimary: "Free review of your ads", ctaSecondary: "Plans and pricing",
+      reviewMsg: "Hi! I'd like a free review of my ads.",
       proofLabel: "Meta Ads Manager screenshot", proofLink: "How it was done",
-      statA: "campaigns launched", statB: "avg. client ROAS",
+      statA: "campaigns launched", statBNum: "5,100+", statB: "conversations in the cases",
     },
     services: { pre: "What I do" },
     niches: {
@@ -159,7 +163,7 @@ export const UI = {
     results: {
       pre: "Cases with screenshots", mark: "from Meta Ads",
       sub: "Six businesses from different niches. Numbers from the screenshots as they are; brand names hidden by agreement with clients.",
-      before: "Before", did: "What I did", more: "More results", showShots: "Screenshot",
+      before: "The task", did: "What I did", more: "More results", showShots: "Screenshot",
       note: "Cost per conversation depends on the niche, the offer and the budget, so I don't promise the same numbers.",
       zoom: "Open the screenshot", close: "Close", source: "Meta Ads Manager screenshot",
     },
@@ -170,14 +174,16 @@ export const UI = {
     },
     fit: {
       pre: "Who this fits",
-      sub: "I take on 3, at most 4 projects a month, depending on the niche. So before we start I check whether the business is ready for ads.",
+      sub: "I run 3-4 projects at a time, depending on the niche. So before we start I check whether the business is ready for ads.",
       yes: "A good fit if", no: "Too early if",
     },
     pricing: {
       pre: "Plans", mark: (from) => `from ${from} a month`,
       sub: "Monthly fee for my work. Ad spend is separate. If you spend more than $7,000 a month on ads, I charge 12% of that spend.",
       popularBadge: "Recommended", perMonth: "per month", select: "Discuss this plan",
-      spots: (left) => left > 0 ? `${left} slot${left === 1 ? "" : "s"} open this month.` : "No slots left this month.",
+      spots: (left) => left > 0 ? `${left} slot${left === 1 ? "" : "s"} open right now.` : "No slots open right now.",
+      guaranteeLabel: "Launch guarantee",
+      guarantee: "If you've given me access to your ad account and I haven't launched your ads within 7 days, I'll refund the month in full.",
       excl: "Not included:",
       webNoteTitle: "A website is separate from ad plans",
       webNoteText: "From a simple landing page to a full online store. Price and timeline after a short call.",
@@ -187,12 +193,12 @@ export const UI = {
     faq: { pre: "Common questions", more: "Didn't find your question? Message me, I reply myself.", moreBtn: "Ask on WhatsApp" },
     contact: {
       pre: "Message me, I'll reply myself", mark: "within a day",
-      intro: "Tell me what you do and where your ads stand now. I'll reply with specifics.",
+      intro: "I'm Nijat, and I run the ads myself. Tell me what you do and where your ads stand now, and I'll reply with specifics.",
       fastLabel: "Fastest", fastText: "Message me on WhatsApp, Telegram or Instagram DM.",
       offer: "Already running ads? Send a screenshot of your ad account and I'll tell you what I'd fix, free.",
       note: (left) => left > 0
-        ? `${left} slot${left === 1 ? "" : "s"} open this month. If none are left, I'll tell you when the next one opens up.`
-        : "No slots left this month. Message me and I'll tell you when the next one opens up.",
+        ? `${left} slot${left === 1 ? "" : "s"} open right now. If none are left, I'll tell you when the next one opens up.`
+        : "No slots open right now. Message me and I'll tell you when the next one opens up.",
       formTitle: "Or send a request",
       form: {
         nameLabel: "Name", namePh: "What's your name",
@@ -210,7 +216,7 @@ export const UI = {
     footer: {
       linksLabel: "Links", contactsLabel: "Contact", statusLabel: "Status",
       online: "online, quick replies", offline: "offline now, will reply in the morning",
-      copyright: "© 2026 TARGET PRO", brandCta: "Message me", privacy: "Privacy policy",
+      copyright: "© 2026 TARGET PRO · Nijat", brandCta: "Message me", privacy: "Privacy policy",
     },
   },
 };

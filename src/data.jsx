@@ -119,13 +119,15 @@ const ru = {
   ],
   /* первый экран: цифра из кабинета (подробный разбор этого кейса первым в CASES) */
   PROOF: { big: "4 617", unit: "переписок", sub: "Интернет-магазин текстиля: по $0,57 за каждую, $2 626 за 45 дней", shot: { ...SHOTS.s4617, alt: "Скрин Meta Ads Manager за весь период: 4 617 начатых переписок, $0,57 за переписку, потрачено $2 626,17, охват 325 552, показы 1 098 477" } },
-  /* кейсы со скринами: ниша, срок (города убраны 23.11.2026), что было до, что сделал. Тексты из
-     отчётов владельца по каждому скрину (ноябрь 2026), бренды скрыты по NDA */
+  /* кейсы со скринами: ниша, срок (города убраны 23.11.2026), задача, что сделал. Тексты из
+     отчётов владельца по каждому скрину (ноябрь 2026), бренды скрыты по NDA. Поле before
+     с 28.11.2026 это «Задача» без цифр: исходных данных нет, страницу и кабинет создавали с
+     нуля (ответ владельца). Кейсы за первые 2-3 дня стоят последними */
   CASES: [
     {
       niche: "Интернет-магазин домашнего текстиля с доставкой по всей стране", period: "45 дней",
       big: "$0,57", unit: "за переписку", sub: "4 617 переписок, потрачено $2 626",
-      before: "Когда дневной бюджет поднимали выше $15, цена заявки росла до $1,50 и выше, а объявления выгорали за неделю. Масштабировать рекламу на всю страну не получалось.",
+      before: "Запуск с нуля: новая страница и новый рекламный кабинет. Нужны были переписки со всей страны и рост бюджета без скачков цены.",
       steps: [
         "Одна кампания с общим бюджетом на всю страну, без искусственного сужения аудитории.",
         "Шесть видео: распаковка комплектов, ткань крупным планом, отзывы. Первые 3 секунды обновлял каждые 10-14 дней.",
@@ -136,7 +138,7 @@ const ru = {
     {
       niche: "Магазин женской одежды и обуви", period: "5 дней",
       big: "$0,21", unit: "за переписку", sub: "165 переписок за $35",
-      before: "В рекламе стояли студийные фото с ценами в описании. Переписка стоила от $0,95 до $1,20, люди в примерочные приходили неровно.",
+      before: "Нужно было, чтобы люди писали в чат, уточняли размер и приходили на примерку в шоурум.",
       steps: [
         "Вместо студийных фото живые видео примерок в шоуруме, размер и цену уточняют в чате.",
         "Широкая аудитория: женщины 20-45 лет, без узких интересов.",
@@ -145,20 +147,9 @@ const ru = {
       shots: [{ ...SHOTS.s165, alt: "Скрин Meta Ads Manager: 165 начатых переписок, $0,21 за переписку, потрачено $35,06, охват 7 599, показы 10 852" }],
     },
     {
-      niche: "Доставка готовой еды: суши и пицца", period: "2 дня",
-      big: "$0,25", unit: "за переписку", sub: "52 переписки за $12,79",
-      before: "Посты продвигали кнопкой «Продвигать» без ограничений по району. Переписка стоила от $1,10 до $1,40, и до 45% заявок приходило из районов, куда быстрая доставка не едет.",
-      steps: [
-        "Показ только в радиусе 3 км от кухни.",
-        "Предложение: вечерний сет со скидкой 20% на первый заказ, вертикальные видео.",
-        "В чате три кнопки: меню сетов, условия доставки, купон на скидку.",
-      ],
-      shots: [{ ...SHOTS.s52, alt: "Скрин Meta Ads Manager: 52 начатые переписки, $0,25 за переписку, потрачено $12,79, охват 2 789, показы 3 694" }],
-    },
-    {
       niche: "Павильон сезонной одежды, опт и розница", period: "5 дней",
       big: "$0,69", unit: "за переписку", sub: "55 переписок за $37,74",
-      before: "Покупатели приходили только с рынка и из старой базы в мессенджерах. Новых клиентов из рекламы не было.",
+      before: "Покупатели приходили только с рынка и из старой базы в мессенджерах. Нужны были новые клиенты из рекламы.",
       steps: [
         "Видео: проход по ряду до павильона и новая партия товара вживую.",
         "Кампания на переписки, широкая аудитория без узких интересов.",
@@ -169,7 +160,7 @@ const ru = {
     {
       niche: "Студия аппаратной косметологии и эпиляции", period: "5 дней",
       big: "$0,67", unit: "за переписку", sub: "75 переписок за $50, по $10 в день",
-      before: "В рекламе были стоковые картинки и сложные описания процедур. Заявка стоила от $2,50 до $3,20, и до 60% переписок не доходили до записи: администратор отвечал долго.",
+      before: "Нужны были записи на первый визит и переписки, которые доходят до записи.",
       steps: [
         "Предложение на первый визит: три зоны по фиксированной цене.",
         "Картинки со списком выгод и живые видео кабинета.",
@@ -178,9 +169,20 @@ const ru = {
       shots: [{ ...SHOTS.s75, alt: "Скрин Meta Ads Manager: 75 начатых переписок, $0,67 за переписку, потрачено $50,12, дневной бюджет $10, охват 20 572, показы 29 456" }],
     },
     {
-      niche: "Корпусная мебель и кухни на заказ", period: "3 дня",
+      niche: "Доставка готовой еды: суши и пицца", period: "первые 2 дня после запуска",
+      big: "$0,25", unit: "за переписку", sub: "52 переписки за $12,79",
+      before: "Нужны были заказы только из района, куда кухня довозит быстро.",
+      steps: [
+        "Показ только в радиусе 3 км от кухни.",
+        "Предложение: вечерний сет со скидкой 20% на первый заказ, вертикальные видео.",
+        "В чате три кнопки: меню сетов, условия доставки, купон на скидку.",
+      ],
+      shots: [{ ...SHOTS.s52, alt: "Скрин Meta Ads Manager: 52 начатые переписки, $0,25 за переписку, потрачено $12,79, охват 2 789, показы 3 694" }],
+    },
+    {
+      niche: "Корпусная мебель и кухни на заказ", period: "первые 3 дня после запуска",
       big: "$0,65", unit: "за заявку с сайта", sub: "22 заявки с телефоном за $14,35",
-      before: "Реклама вела в переписку, и 80% переписок заканчивались вопросом «сколько стоит метр?» без номера телефона.",
+      before: "Нужны были заявки с номером телефона: человек сам считает цену кухни или шкафа и оставляет контакт.",
       steps: [
         "Реклама ведёт на сайт-квиз: расчёт цены кухни или шкафа за минуту, потом 3D-проект.",
         "Заявка засчитывается только после отправки формы с телефоном, так реклама учится на людях, которые оставили телефон.",
@@ -214,7 +216,7 @@ const ru = {
     { q: "На каких площадках ведёшь рекламу?", a: "Instagram, Facebook и Threads (это один рекламный кабинет Meta), TikTok и Google. С какой площадки начать, решаем по нише и бюджету." },
     { q: "Можно заказать только сайт, без рекламы?", a: "Да. Но если делаем и то и другое, сайт сразу проектируется под рекламу, и вместе выходит дешевле, чем по отдельности." },
     { q: "Сколько стоит сайт?", a: "Зависит от сложности: от простого лендинга до интернет-магазина с оплатой. Цену и сроки скажу после короткого созвона." },
-    { q: "Гарантируешь количество заявок?", a: "Нет. Сколько будет заявок, заранее не знает никто: это зависит от ниши, цены и того, как быстро отвечают людям. Что обещаю: запуск за 7 дней, расчёт допустимой цены заявки до старта, отчёт с цифрами по тарифу и прямой ответ, если реклама не окупается." },
+    { q: "Гарантируешь количество заявок?", a: "Нет. Сколько будет заявок, заранее не знает никто: это зависит от ниши, цены и того, как быстро отвечают людям. Что обещаю: запуск за 7 дней, расчёт допустимой цены заявки до старта, отчёт с цифрами по тарифу и прямой ответ, если реклама не окупается. Срок гарантирую деньгами: если ты дал доступ к рекламному кабинету, а я не запустил рекламу за 7 дней, верну оплату за месяц полностью." },
     { q: "За что не берёшься?", a: "За товары и услуги, которые запрещают правила рекламы Meta, и за обещания вроде «100 заявок за неделю»." },
     { q: "Что если заявки есть, а продаж нет?", a: "Посмотрим вместе, что происходит после того, как человек написал. Иногда дело не в рекламе, и тогда я так и скажу." },
     { q: "А если через неделю не понравится?", a: "Просто разойдёмся, без штрафов и лишних вопросов." },
@@ -327,13 +329,15 @@ const en = {
   ],
   /* первый экран: цифра из кабинета (подробный разбор этого кейса первым в CASES) */
   PROOF: { big: "4,617", unit: "conversations", sub: "Home textiles online store: $0.57 each, $2,626 over 45 days", shot: { ...SHOTS.s4617, alt: "Meta Ads Manager screenshot, all time: 4,617 conversations started, $0.57 per conversation, $2,626.17 spent, reach 325,552, impressions 1,098,477" } },
-  /* кейсы со скринами: ниша, срок (города убраны 23.11.2026), что было до, что сделал. Тексты из
-     отчётов владельца по каждому скрину (ноябрь 2026), бренды скрыты по NDA */
+  /* кейсы со скринами: ниша, срок (города убраны 23.11.2026), задача, что сделал. Тексты из
+     отчётов владельца по каждому скрину (ноябрь 2026), бренды скрыты по NDA. Поле before
+     с 28.11.2026 это «Задача» без цифр: исходных данных нет, страницу и кабинет создавали с
+     нуля (ответ владельца). Кейсы за первые 2-3 дня стоят последними */
   CASES: [
     {
       niche: "Online store for home textiles, shipping nationwide", period: "45 days",
       big: "$0.57", unit: "per conversation", sub: "4,617 conversations, $2,626 spent",
-      before: "Whenever the daily budget went above $15, the cost per lead jumped to $1.50 or more, and ads burned out within a week. Scaling to the whole country wasn't working.",
+      before: "Starting from scratch: a new page and a new ad account. The goal was conversations from the whole country and a growing budget without price jumps.",
       steps: [
         "One campaign with a shared budget for the whole country, without artificially narrowing the audience.",
         "Six videos: unboxing the sets, close-ups of the fabric, reviews. I refreshed the first 3 seconds every 10-14 days.",
@@ -344,7 +348,7 @@ const en = {
     {
       niche: "Women's clothing and shoe store", period: "5 days",
       big: "$0.21", unit: "per conversation", sub: "165 conversations for $35",
-      before: "The ads used studio photos with prices in the caption. A conversation cost $0.95 to $1.20, and visits to the fitting rooms were uneven.",
+      before: "People needed to message the store, check their size and come to the showroom to try things on.",
       steps: [
         "Live try-on videos in the showroom instead of studio photos; size and price are clarified in the chat.",
         "Broad audience: women aged 20-45, no narrow interests.",
@@ -353,20 +357,9 @@ const en = {
       shots: [{ ...SHOTS.s165, alt: "Meta Ads Manager screenshot: 165 conversations started, $0.21 per conversation, $35.06 spent, reach 7,599, impressions 10,852" }],
     },
     {
-      niche: "Food delivery: sushi and pizza", period: "2 days",
-      big: "$0.25", unit: "per conversation", sub: "52 conversations for $12.79",
-      before: "Posts were promoted with the “Boost” button without any area limits. A conversation cost $1.10 to $1.40, and up to 45% of requests came from areas that fast delivery doesn't reach.",
-      steps: [
-        "Ads shown only within 3 km of the kitchen.",
-        "Offer: an evening set with 20% off the first order, vertical videos.",
-        "Three buttons in the chat: set menu, delivery terms, discount coupon.",
-      ],
-      shots: [{ ...SHOTS.s52, alt: "Meta Ads Manager screenshot: 52 conversations started, $0.25 per conversation, $12.79 spent, reach 2,789, impressions 3,694" }],
-    },
-    {
       niche: "Seasonal clothing stall, wholesale and retail", period: "5 days",
       big: "$0.69", unit: "per conversation", sub: "55 conversations for $37.74",
-      before: "Buyers came only from foot traffic at the market and an old contact list in messengers. The ads brought in no new customers.",
+      before: "Buyers came only from foot traffic at the market and an old contact list in messengers. New customers from ads were needed.",
       steps: [
         "Video: a walk down the row to the stall and the new stock shown live.",
         "A campaign optimized for conversations, broad audience without narrow interests.",
@@ -377,7 +370,7 @@ const en = {
     {
       niche: "Skin care and hair removal studio", period: "5 days",
       big: "$0.67", unit: "per conversation", sub: "75 conversations for $50, at $10 a day",
-      before: "The ads used stock images and complicated procedure descriptions. A lead cost $2.50 to $3.20, and up to 60% of conversations never turned into bookings because the admin replied slowly.",
+      before: "First-visit bookings were needed, and conversations that actually turn into bookings.",
       steps: [
         "A first-visit offer: three areas at a fixed price.",
         "Images listing the benefits and live videos of the treatment room.",
@@ -386,9 +379,20 @@ const en = {
       shots: [{ ...SHOTS.s75, alt: "Meta Ads Manager screenshot: 75 conversations started, $0.67 per conversation, $50.12 spent, daily budget $10, reach 20,572, impressions 29,456" }],
     },
     {
-      niche: "Custom cabinet furniture and kitchens", period: "3 days",
+      niche: "Food delivery: sushi and pizza", period: "first 2 days after launch",
+      big: "$0.25", unit: "per conversation", sub: "52 conversations for $12.79",
+      before: "Orders were needed only from the area the kitchen can deliver to quickly.",
+      steps: [
+        "Ads shown only within 3 km of the kitchen.",
+        "Offer: an evening set with 20% off the first order, vertical videos.",
+        "Three buttons in the chat: set menu, delivery terms, discount coupon.",
+      ],
+      shots: [{ ...SHOTS.s52, alt: "Meta Ads Manager screenshot: 52 conversations started, $0.25 per conversation, $12.79 spent, reach 2,789, impressions 3,694" }],
+    },
+    {
+      niche: "Custom cabinet furniture and kitchens", period: "first 3 days after launch",
       big: "$0.65", unit: "per website lead", sub: "22 leads with a phone number for $14.35",
-      before: "Ads led to chats, and 80% of conversations ended with “how much per meter?” and no phone number.",
+      before: "Leads with a phone number were needed: people work out the price of a kitchen or wardrobe themselves and leave their contact.",
       steps: [
         "The ads lead to a quiz landing page: a kitchen or wardrobe price estimate in a minute, then a 3D design.",
         "A lead only counts once the form with a phone number is sent, so the ads learn from people who left their number.",
@@ -422,7 +426,7 @@ const en = {
     { q: "Which platforms do you run ads on?", a: "Instagram, Facebook and Threads (all in one Meta ad account), TikTok and Google. We pick where to start based on the niche and the budget." },
     { q: "Can I order just a website, without advertising?", a: "Yes. But if we do both, the site is designed for advertising from the start, and together it works out cheaper than separately." },
     { q: "How much does a website cost?", a: "Depends on complexity: from a simple landing page to an online store with payments. I'll give you a price and timeline after a short call." },
-    { q: "Do you guarantee a number of leads?", a: "No. Nobody knows the number of leads in advance: it depends on the niche, the price and how quickly people get a reply. What I do promise: launch within 7 days, a target cost per lead worked out before the start, reports with numbers according to your plan, and a straight answer if the ads don't pay off." },
+    { q: "Do you guarantee a number of leads?", a: "No. Nobody knows the number of leads in advance: it depends on the niche, the price and how quickly people get a reply. What I do promise: launch within 7 days, a target cost per lead worked out before the start, reports with numbers according to your plan, and a straight answer if the ads don't pay off. I back the timing with money: if you've given me access to your ad account and I haven't launched your ads within 7 days, I'll refund the month in full." },
     { q: "What won't you take on?", a: "Products and services that Meta's advertising policies prohibit, and promises like “100 leads in a week”." },
     { q: "What if I get leads but no sales?", a: "We'll look together at what happens after someone messages you. Sometimes the issue isn't the ads, and if so, I'll say so." },
     { q: "What if I don't like it after a week?", a: "We simply part ways, no penalties and no awkward questions." },
