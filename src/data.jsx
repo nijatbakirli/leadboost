@@ -103,24 +103,26 @@ const ru = {
   /* тарифы: слова в духе прайса clickforge.group/pricing (владелец, 22.11.2026):
      ситуация клиента одной строкой (sub), конкретные пункты, «Не входит» (excl).
      Оформление карточки прежнее. Только факты, которые уже есть на сайте; «до 4
-     объявлений в месяц» не обещать, пока владелец не подтвердит */
+     объявлений в месяц» не обещать, пока владелец не подтвердит. С 29.11.2026
+     (владелец подтвердил вариант 1): как часто проверяю кабинет и даю новые
+     объявления, в Премиуме скрипт для менеджера и разбор переписок */
   PLANS: [
     {
       name: "Базовый", price: "$350", popular: false,
       sub: "Нужны заявки из Instagram и Facebook, а вести рекламу некому.",
-      features: ["Разбор текущей рекламы или запуск с нуля за 7 дней", "До запуска считаю, сколько тебе можно платить за заявку", "Каждую неделю проверяю цену заявки и отключаю слабые объявления", "Отчёт с цифрами раз в 2 недели", "Рекламный кабинет остаётся на твоё имя"],
+      features: ["Разбор текущей рекламы или запуск с нуля за 7 дней", "До запуска считаю, сколько тебе можно платить за заявку", "Проверяю кабинет 3 раза в неделю и отключаю слабые объявления", "Новые объявления и отчёт с цифрами раз в 2 недели", "Рекламный кабинет остаётся на твоё имя"],
       excl: "бюджет на рекламу",
     },
     {
       name: "Оптимальный", price: "$550", popular: true,
       sub: "Реклама уже даёт заявки, и ты хочешь их больше.",
-      features: ["Всё из тарифа «Базовый»", "Вторая площадка: Google или TikTok", "Реклама на тех, кто уже был на сайте или писал тебе", "Отчёт с цифрами и созвон раз в неделю: что сработало и что меняем"],
+      features: ["Всё из тарифа «Базовый»", "Вторая площадка: Google или TikTok", "Проверяю кабинет каждый будний день, новые объявления каждую неделю", "Реклама на тех, кто уже был на сайте или писал тебе", "Отчёт с цифрами и созвон раз в неделю: что сработало и что меняем"],
       excl: "бюджет на рекламу",
     },
     {
       name: "Премиум", price: "$850", popular: false,
       sub: "Хочешь видеть, какие заявки стали продажами.",
-      features: ["Всё из тарифа «Оптимальный», до трёх площадок", "Продажи из CRM передаю в Meta (CAPI), чтобы реклама училась на покупателях", "В отчёте продажи и цена одной продажи", "Связь 7 дней в неделю, отвечаю в приоритете"],
+      features: ["Всё из тарифа «Оптимальный», до трёх площадок", "Продажи из CRM передаю в Meta (CAPI), чтобы реклама училась на покупателях", "В отчёте продажи и цена одной продажи", "Скрипт ответов для твоего менеджера и разбор его переписок раз в месяц", "Связь 7 дней в неделю, отвечаю в приоритете"],
       excl: "бюджет на рекламу",
     },
   ],
@@ -233,7 +235,8 @@ const ru = {
     { q: "Можно заказать только сайт, без рекламы?", a: "Да. Если берёшь и рекламу, на сайт скидка 20%, и он сразу проектируется под рекламу." },
     { q: "Сколько стоит сайт?", a: "Лендинг под рекламу от $450, сайт-квиз с расчётом цены от $600. Точную цену и срок скажу после короткого созвона." },
     { q: "Гарантируешь количество заявок?", a: "Нет. Сколько будет заявок, заранее не знает никто: это зависит от ниши, цены и того, как быстро отвечают людям. Что обещаю: запуск за 7 дней, расчёт допустимой цены заявки до старта, отчёт с цифрами по тарифу и прямой ответ, если реклама не окупается. Срок гарантирую деньгами: если ты дал доступ к рекламному кабинету, а я не запустил рекламу за 7 дней, верну оплату за месяц полностью." },
-    { q: "За что не берёшься?", a: "За товары и услуги, которые запрещают правила рекламы Meta, и за обещания вроде «100 заявок за неделю»." },
+    { q: "За что не берёшься?", a: "За товары и услуги, которые запрещают правила рекламы Meta, за курсы «как заработать», крипту и ставки. И за обещания вроде «100 заявок за неделю»." },
+    { q: "У меня уже был таргетолог, не сработало. Есть смысл пробовать снова?", a: "Пришли скрин рекламного кабинета, посмотрю, что было. Часто дело в цели кампании или в том, как отвечали на заявки. Скажу прямо, есть ли смысл пробовать снова." },
     { q: "Что если заявки есть, а продаж нет?", a: "Посмотрим вместе, что происходит после того, как человек написал. Иногда дело не в рекламе, и тогда я так и скажу." },
     { q: "А если через неделю не понравится?", a: "Скажи, и я закончу работу. Если это первые 14 дней первого месяца, верну деньги за оставшиеся дни. Позже работа идёт до конца оплаченного месяца. Кабинет и все настройки остаются у тебя, штрафов нет." },
   ],
@@ -242,14 +245,14 @@ const ru = {
      api/telegram.js; меняя форму или добавляя пиксель/счётчик, обновить */
   PRIVACY: {
     title: "Политика конфиденциальности",
-    updated: "Обновлено 26 ноября 2026",
+    updated: "Обновлено 29 ноября 2026",
     intro: "Коротко о том, какие данные собирает сайт TARGET PRO, зачем и что с ними происходит.",
     sections: [
       { h: "Что собираю", p: "Только то, что ты сам пишешь в форме заявки: имя, телефон или Telegram, тариф, что интересует, нишу и бюджет на рекламу, если указал. Если пишешь в WhatsApp, Telegram или Instagram, переписка остаётся в этом мессенджере." },
       { h: "Зачем", p: "Чтобы ответить на заявку и договориться о работе. Рассылок не делаю, данные не продаю и не передаю для рекламы." },
       { h: "Куда уходит заявка", p: "Сайт работает на хостинге Vercel. Заявка проходит через его сервер и приходит мне в Telegram. Отдельной базы заявок у сайта нет." },
       { h: "Cookie и счётчики", p: "Сайт не ставит рекламных cookie и не подключает счётчики посещений. В браузере сохраняется только выбранная тема оформления, светлая или тёмная." },
-      { h: "Сколько храню", p: "Переписку по заявке храню, пока мы общаемся или работаем вместе. Попросишь удалить, удалю." },
+      { h: "Сколько храню", p: "Переписку по заявке храню, пока мы общаемся или работаем вместе. Если попросишь удалить данные, удалю их в течение 30 дней." },
       { h: "Как связаться", p: "По любому вопросу о данных напиши в WhatsApp или Telegram, ссылки внизу страницы." },
     ],
     back: "На главную",
@@ -331,19 +334,19 @@ const en = {
     {
       name: "Basic", price: "$350", popular: false,
       sub: "You need leads from Instagram and Facebook but have no one to run the ads.",
-      features: ["An audit of your current ads or a launch from scratch within 7 days", "Before launch I work out what you can afford to pay per lead", "Cost per lead checked every week, weak ads switched off", "A report with numbers every 2 weeks", "The ad account stays in your name"],
+      features: ["An audit of your current ads or a launch from scratch within 7 days", "Before launch I work out what you can afford to pay per lead", "Ad account checked 3 times a week, weak ads switched off", "New ads and a report with numbers every 2 weeks", "The ad account stays in your name"],
       excl: "ad budget",
     },
     {
       name: "Optimal", price: "$550", popular: true,
       sub: "Your ads already bring leads and you want more of them.",
-      features: ["Everything in Basic", "A second platform: Google or TikTok", "Ads to people who already visited your site or messaged you", "A report with numbers and a weekly call: what worked and what changes next"],
+      features: ["Everything in Basic", "A second platform: Google or TikTok", "Ad account checked every weekday, new ads every week", "Ads to people who already visited your site or messaged you", "A report with numbers and a weekly call: what worked and what changes next"],
       excl: "ad budget",
     },
     {
       name: "Premium", price: "$850", popular: false,
       sub: "You want to see which leads turned into sales.",
-      features: ["Everything in Optimal, up to three platforms", "Sales from your CRM sent to Meta (CAPI), so the ads learn from buyers", "Sales and cost per sale in your report", "Contact 7 days a week, priority replies"],
+      features: ["Everything in Optimal, up to three platforms", "Sales from your CRM sent to Meta (CAPI), so the ads learn from buyers", "Sales and cost per sale in your report", "A reply script for your sales manager and a monthly review of their chats", "Contact 7 days a week, priority replies"],
       excl: "ad budget",
     },
   ],
@@ -453,20 +456,21 @@ const en = {
     { q: "Can I order just a website, without advertising?", a: "Yes. If you also take an ad plan, the website is 20% off and designed for advertising from the start." },
     { q: "How much does a website cost?", a: "A landing page for ads starts at $450, a quiz website with a price calculator at $600. Exact price and timeline after a short call." },
     { q: "Do you guarantee a number of leads?", a: "No. Nobody knows the number of leads in advance: it depends on the niche, the price and how quickly people get a reply. What I do promise: launch within 7 days, a target cost per lead worked out before the start, reports with numbers according to your plan, and a straight answer if the ads don't pay off. I back the timing with money: if you've given me access to your ad account and I haven't launched your ads within 7 days, I'll refund the month in full." },
-    { q: "What won't you take on?", a: "Products and services that Meta's advertising policies prohibit, and promises like “100 leads in a week”." },
+    { q: "What won't you take on?", a: "Products and services that Meta's advertising policies prohibit, “make money fast” courses, crypto and gambling. And promises like “100 leads in a week”." },
+    { q: "I already had someone run my ads and it didn't work. Is it worth trying again?", a: "Send me a screenshot of your ad account and I'll look at what happened. Often it comes down to the campaign objective or how the leads were handled. I'll tell you straight whether it's worth trying again." },
     { q: "What if I get leads but no sales?", a: "We'll look together at what happens after someone messages you. Sometimes the issue isn't the ads, and if so, I'll say so." },
     { q: "What if I don't like it after a week?", a: "Tell me and I'll wrap up. If it's within the first 14 days of the first month, I'll refund the remaining days. After that, work continues to the end of the paid month. The ad account and every setting stay yours, no penalties." },
   ],
   PRIVACY: {
     title: "Privacy policy",
-    updated: "Updated November 26, 2026",
+    updated: "Updated November 29, 2026",
     intro: "A short note on what data the TARGET PRO website collects, why, and what happens to it.",
     sections: [
       { h: "What I collect", p: "Only what you enter in the request form: your name, phone or Telegram, plan, what you're interested in, your niche and ad budget if you gave it. If you message me on WhatsApp, Telegram or Instagram, the conversation stays in that app." },
       { h: "Why", p: "To reply to your request and agree on the work. I don't send newsletters, sell your data or share it for advertising." },
       { h: "Where your request goes", p: "The site is hosted on Vercel. Your request passes through its server and arrives in my Telegram. The site keeps no separate database of requests." },
       { h: "Cookies and analytics", p: "The site sets no advertising cookies and runs no visitor analytics. Your browser only remembers the color theme you picked, light or dark." },
-      { h: "How long I keep it", p: "I keep the conversation about your request while we're in touch or working together. Ask me to delete it and I will." },
+      { h: "How long I keep it", p: "I keep the conversation about your request while we're in touch or working together. If you ask me to delete your data, I'll delete it within 30 days." },
       { h: "How to reach me", p: "For any question about your data, message me on WhatsApp or Telegram, the links are at the bottom of the page." },
     ],
     back: "Back to the home page",
