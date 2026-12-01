@@ -583,6 +583,15 @@ function Pricing({ t, D }) {
         </div>
         <p className="price-guarantee"><IconCheck className="pg-ic" /><span><b>{t.pricing.guaranteeLabel}.</b> {t.pricing.guarantee}</span></p>
         <p className="price-spots">{t.pricing.spots(SPOTS_LEFT)}</p>
+        {/* разовый платный аудит: шаг между бесплатным разбором по скрину и тарифом
+           (пункт P-3 аудита, решение владельца 01.12.2026: $100, засчитывается в первый месяц) */}
+        <div className="tile web-note">
+          <div>
+            <strong>{t.pricing.auditTitle}</strong>
+            <span>{t.pricing.auditText}</span>
+          </div>
+          <a href={waText(t.pricing.auditMsg)} {...ext} className="btn btn-y">{t.pricing.auditBtn}<IconArrowRight className="btn-ic" /></a>
+        </div>
         <div className="tile web-note">
           <div>
             <strong>{t.pricing.webNoteTitle}</strong>
@@ -711,14 +720,8 @@ function Contact({ t, D, privacyHref }) {
             <h3 className="form-title">{t.contact.formTitle}</h3>
             {!sent ? (
               <form onSubmit={onFormSubmit}>
-                {/* тариф: тот же выбор, что ставит кнопка «Обсудить тариф» в тарифах (planStore) */}
-                <label className="field">
-                  <span className="field-lbl">{t.contact.form.planLabel}</span>
-                  <select className="input" name="plan" value={plan === null ? "" : String(plan)} onChange={(e) => planStore.set(e.target.value === "" ? null : Number(e.target.value))}>
-                    <option value="">{t.contact.form.planChoose}</option>
-                    {D.PLANS.map((p, i) => <option key={p.name} value={i}>{p.name} · {p.price} {t.pricing.perMonth}</option>)}
-                  </select>
-                </label>
+                {/* с 01.12.2026 сверху имя, контакт, услуга и ниша; тариф необязательный
+                   и последним (пункт 7.3 аудита, решение владельца) */}
                 <div className="form-row">
                   <label className="field">
                     <span className="field-lbl">{t.contact.form.nameLabel}</span>
@@ -737,6 +740,7 @@ function Contact({ t, D, privacyHref }) {
                       <option value="Реклама">{t.contact.form.serviceAds}</option>
                       <option value="Сайт">{t.contact.form.serviceSite}</option>
                       <option value="Реклама и сайт">{t.contact.form.serviceBoth}</option>
+                      <option value="Разовый аудит кабинета">{t.contact.form.serviceAudit}</option>
                       <option value="Другое">{t.contact.form.other}</option>
                     </select>
                   </label>
@@ -752,6 +756,14 @@ function Contact({ t, D, privacyHref }) {
                 <label className="field">
                   <span className="field-lbl">{t.contact.form.budgetLabel}</span>
                   <input className="input" name="budget" placeholder={t.contact.form.budgetPh} value={form.budget} onChange={onFormChange} />
+                </label>
+                {/* тариф: тот же выбор, что ставит кнопка «Обсудить тариф» в тарифах (planStore) */}
+                <label className="field">
+                  <span className="field-lbl">{t.contact.form.planLabel}</span>
+                  <select className="input" name="plan" value={plan === null ? "" : String(plan)} onChange={(e) => planStore.set(e.target.value === "" ? null : Number(e.target.value))}>
+                    <option value="">{t.contact.form.planChoose}</option>
+                    {D.PLANS.map((p, i) => <option key={p.name} value={i}>{p.name} · {p.price} {t.pricing.perMonth}</option>)}
+                  </select>
                 </label>
                 <span className="magnetic" {...magnetHandlers}>
                   <button type="submit" className="btn btn-y btn-block btn-lg" disabled={sending}>
