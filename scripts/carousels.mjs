@@ -16,10 +16,16 @@
    JetBrains Mono без «//», текст Inter, внизу подпись
    «TARGET PRO ├──┤ ЛИСТАЙ» (на последнем слайде «НАПИСАТЬ»).
    Жёлтый только мазок, лент нет. Слайды:
-   - cover: тема, мини-карточка, хук, список пунктов, чёрная «Листай»;
-   - text: пункт с номером, правило с цифрой (если есть), текст;
-   - shot: хук и настоящий скриншот Meta Ads Manager с тегом;
-   - cta: призыв, кодовое слово в чёрной плитке, настоящие цифры.
+   - cover: тема, мини-карточка, хук, внизу список пунктов, переписка в
+     директе, крупная цифра из кейса или скрин из кабинета (обложки
+     чередуются, правило 7 каруселей), чёрная «Листай»;
+   - text: пункт с номером, правило с цифрой (если есть), текст и, если
+     есть, плитка с цифрой из кейса;
+   - shot: хук и настоящий скриншот Meta Ads Manager (любой из SHOTS,
+     те же, что в кейсах сайта) с тегом и рамкой вокруг цены;
+   - cta: призыв, кодовое слово в чёрной плитке (в директ или в
+     комментарии), «отвечаю сам, в течение дня», настоящие цифры.
+   Ещё картинка чек-листа для слова ЧЕКЛИСТ: 07/07-checklist.png.
    Заголовок сам уменьшается, если строка не влезает (не меньше 60px);
    скрипт падает, если текст вылезает из плитки или мазок переносится.
    ============================================================ */
@@ -28,7 +34,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
-import { CAROUSELS, PROOF } from "./carousels-data.mjs";
+import { CAROUSELS, PROOF, CHECKLIST } from "./carousels-data.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -66,7 +72,26 @@ for (const sub of ["latin", "latin-ext", "cyrillic", "cyrillic-ext"]) {
 const css = fs.readFileSync(path.join(ROOT, "src/styles.css"), "utf8");
 const hlCss = css.slice(css.indexOf("@property --hlp"), css.indexOf("/* моно-лейбл капсом"));
 const logoSvg = fs.readFileSync(path.join(ROOT, "img/logo.svg"), "utf8").replace(/width="\d+" height="\d+"/, "");
-const SHOT = pathToFileURL(path.join(ROOT, "img/results/meta-4617-conversations.webp")).href;
+/* скрины из кабинета (те же, что в кейсах сайта, src/data.jsx SHOTS); frame: рамка
+   вокруг цены за переписку или заявку в пикселях исходника 764 px */
+const SHOTS = {
+  s4617: { file: "meta-4617-conversations.webp", w: 764, h: 308, frame: [266, 12, 238, 110] },
+  s165: { file: "meta-165-conversations.webp", w: 764, h: 308, frame: [266, 12, 238, 110] },
+  s52: { file: "meta-52-conversations.webp", w: 764, h: 308, frame: [266, 12, 238, 110] },
+  s75: { file: "meta-75-conversations.webp", w: 764, h: 336, frame: [266, 12, 238, 110] },
+  s22: { file: "meta-22-site-leads.webp", w: 764, h: 348, frame: [266, 12, 238, 80] },
+};
+/* скрин с рамкой: ширину подгоняет fitAndCheck по свободной высоте (data-ratio),
+   рамка в процентах, поэтому садится на цену при любом размере */
+function shotImg(key, frame) {
+  const S = SHOTS[key];
+  if (!S) throw new Error(`Нет скрина ${key}`);
+  const src = pathToFileURL(path.join(ROOT, "img/results", S.file)).href;
+  const [x, y, w, h] = S.frame;
+  const pct = (v, of) => `${(v / of * 100).toFixed(3)}%`;
+  const fr = frame ? `<div style="position:absolute;left:${pct(x, S.w)};top:${pct(y, S.h)};width:${pct(w, S.w)};height:${pct(h, S.h)};border:3px solid #0F1216;border-radius:10px;box-shadow:0 0 0 3px #FFFFFF"></div>` : "";
+  return `<div class="shotbox"><div class="shotwrap" data-ratio="${S.w / S.h}"><img class="shot" src="${src}">${fr}</div></div>`;
+}
 const arrow = (s, c = "#0F1216") => `<svg width="${s * 1.2}" height="${s}" viewBox="0 0 24 20"><path d="M0 10h21M13 2l8 8-8 8" fill="none" stroke="${c}" stroke-width="2.6"/></svg>`;
 const arrowUp = (s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20"><path d="M3 17L17 3M6 3h11v11" fill="none" stroke="${c}" stroke-width="2.4"/></svg>`;
 
@@ -97,6 +122,14 @@ body{width:${W}px;height:${H}px;--ink:#0F1216;--y-ink:#0F1216;position:relative;
 .rule:before{content:'';position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:#0F1216}
 .act{display:flex;align-items:center;gap:12px}
 .shot{display:block;width:100%;border-radius:14px}
+.shotbox{flex:1 1 auto;min-height:0;display:flex;align-items:flex-start}
+.shotwrap{position:relative;width:100%}
+.bub{max-width:88%;font-family:Inter;font-weight:500;font-size:24px;line-height:1.3;padding:14px 18px;border-radius:22px;background:#F3F3EE;color:#0F1216}
+.bub.me{margin-left:auto;background:#0F1216;color:#FFFFFF}
+.bt{font-family:JBM;font-weight:700;font-size:15px;letter-spacing:.06em;color:#6B7480;margin:6px 4px 0}
+.bt.me{text-align:right}
+.big{font-family:Oswald;font-weight:700;line-height:1;color:#0F1216}
+.cap{font-family:Inter;font-weight:600;color:#2E353D;line-height:1.3}
 .statn{font-family:Oswald;font-weight:700;font-size:64px;line-height:1;color:#0F1216}
 ${hlCss}`;
 
@@ -120,6 +153,40 @@ function card(c) {
  ${c.example ? `<div style="margin-top:16px"><span class="pill" style="font-size:13px;padding:6px 10px">Условный пример</span></div>` : ""}</div>`;
 }
 
+/* обложка: левая нижняя плитка (правило 7: обложки чередуются) */
+const mins = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+function coverBottom(s) {
+  const kind = s.bottom || "list";
+  if (kind === "list") return `<div class="tile" style="flex:1.7 1 0">
+   <div class="lbl" style="font-size:18px;margin-bottom:12px">${esc(s.listTitle)}</div>
+   ${s.list.map((t, k) => `<div class="li"><span class="lbl">0${k + 1}</span>${esc(t)}</div>`).join("")}
+  </div>`;
+  if (kind === "chat") {
+    const gap = mins(s.chat[1].time) - mins(s.chat[0].time);
+    const gapTxt = gap >= 60 ? `${Math.floor(gap / 60)} ч ${gap % 60} мин` : `${gap} мин`;
+    return `<div class="tile" style="flex:1.7 1 0;display:flex;flex-direction:column">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="lbl" style="font-size:18px">${esc(s.chatTitle)}</span><span class="pill" style="font-size:13px;padding:6px 10px">Условный пример</span></div>
+   ${s.chat.map((m) => `<div><div class="bub${m.me ? " me" : ""}">${esc(m.t)}</div><div class="bt${m.me ? " me" : ""}">${esc(m.time)}</div></div>`).join('<div style="height:10px"></div>')}
+   <div class="lbl" style="font-size:16px;color:#0F1216;margin-top:auto">Ответ через ${gapTxt}</div>
+  </div>`;
+  }
+  if (kind === "proof") return `<div class="tile" style="flex:1.7 1 0;display:flex;flex-direction:column">
+   <div class="lbl" style="font-size:18px">${esc(s.proof.label)}</div>
+   <div class="big" style="font-size:150px;margin-top:auto">${esc(s.proof.big)}</div>
+   <div class="cap" style="font-size:26px;margin-top:12px">${esc(s.proof.cap)}</div>
+  </div>`;
+  if (kind === "shot") return `<div class="tile" style="flex:1.7 1 0;display:flex;flex-direction:column">
+   <div class="lbl" style="font-size:18px;margin-bottom:16px">Скриншот из Meta Ads Manager</div>
+   ${shotImg(s.shot, false)}
+  </div>`;
+  throw new Error(`Неизвестная обложка ${kind}`);
+}
+/* плитка с цифрой из кейса под текстом слайда: цифра слева, кейс и подпись справа */
+const proofTile = (p) => `<div class="tile" style="display:flex;align-items:center;gap:32px;padding:26px 40px">
+  <div class="big" style="font-size:80px;flex-shrink:0">${esc(p.big)}</div>
+  <div><div class="lbl" style="font-size:16px">${esc(p.label)}</div><div class="cap" style="font-size:24px;margin-top:6px">${esc(p.cap)}</div></div>
+ </div>`;
+
 function slideHtml(c, s, i) {
   const n = `${String(i + 1).padStart(2, "0")} / ${String(c.slides.length).padStart(2, "0")}`;
   const last = i === c.slides.length - 1;
@@ -132,10 +199,7 @@ function slideHtml(c, s, i) {
   ${heading(s.h, 100, "position:absolute;left:40px;right:40px;bottom:36px")}
  </div>
  <div class="row" style="height:360px">
-  <div class="tile" style="flex:1.7 1 0">
-   <div class="lbl" style="font-size:18px;margin-bottom:12px">${esc(s.listTitle)}</div>
-   ${s.list.map((t, k) => `<div class="li"><span class="lbl">0${k + 1}</span>${esc(t)}</div>`).join("")}
-  </div>
+  ${coverBottom(s)}
   <div class="tile dark" style="flex:1 1 0;display:flex;flex-direction:column">
    <div style="display:flex;justify-content:flex-end">${arrowUp(34, "#FFFFFF")}</div>
    <div class="h" style="font-size:64px;line-height:1;color:#FFFFFF;margin-top:auto;letter-spacing:.03em">Листай</div>
@@ -152,11 +216,9 @@ function slideHtml(c, s, i) {
   ${heading(s.h, 104, "position:absolute;left:40px;right:40px;bottom:36px")}
  </div>
  <div class="tile"><div class="body">${esc(s.body)}</div></div>
+ ${s.proof ? proofTile(s.proof) : ""}
 </div>`;
   } else if (s.type === "shot") {
-    /* рамка вокруг «0,57 $ Цена за переписку» на скрине (764×308: x 266-504, y 12-122) */
-    const sw = 876, k = sw / 764;
-    const frame = s.frame ? `<div style="position:absolute;left:${Math.round(266 * k)}px;top:${Math.round(12 * k)}px;width:${Math.round(238 * k)}px;height:${Math.round(110 * k)}px;border:3px solid #0F1216;border-radius:10px;box-shadow:0 0 0 3px #FFFFFF"></div>` : "";
     inner = `<div class="stage">
  <div class="tile">
   <div class="lbl">${esc(c.label)} · ${String(i).padStart(2, "0")}</div>
@@ -165,9 +227,9 @@ function slideHtml(c, s, i) {
   <div class="body" style="margin-top:18px">${esc(s.body)}</div>
  </div>
  <div class="tile grow" style="display:flex;flex-direction:column">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px"><span class="pill">${esc(s.tag)}</span><span class="lbl" style="font-size:16px">Meta Ads Manager · весь период</span></div>
-  <div style="position:relative;width:${sw}px">${`<img class="shot" src="${SHOT}">`}${frame}</div>
-  <div class="lbl" style="font-size:16px;margin-top:auto">4 617 переписок по $0,57 · потрачено $2 626 · 45 дней</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px"><span class="pill">${esc(s.tag)}</span><span class="lbl" style="font-size:16px">Скриншот из Meta Ads Manager</span></div>
+  ${shotImg(s.shot, s.frame)}
+  <div class="lbl" style="font-size:16px;margin-top:18px">${esc(s.cap)}</div>
  </div>
 </div>`;
   } else if (s.type === "cta") {
@@ -178,7 +240,7 @@ function slideHtml(c, s, i) {
   <div class="body" style="margin-top:22px">${esc(s.body)}</div>
  </div>
  <div class="tile dark" style="height:230px;display:flex;flex-direction:column">
-  <div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="lbl" style="font-size:18px;color:#AEB7C3">Напиши в директ слово</span>${arrowUp(34, "#FFFFFF")}</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="lbl" style="font-size:18px;color:#FFFFFF">${s.where === "comments" ? "Напиши в комментариях слово" : "Напиши в директ слово"}</div><div class="lbl" style="font-size:16px;color:#AEB7C3;margin-top:8px">${s.where === "comments" ? "Отвечу в директ сам, в течение дня" : "Отвечаю сам, в течение дня"}</div></div>${arrowUp(34, "#FFFFFF")}</div>
   <div class="h" style="font-size:96px;line-height:1;color:#FFFFFF;margin-top:auto;letter-spacing:.02em">«${esc(s.word)}»</div>
  </div>
  <div class="row" style="height:150px">
@@ -187,6 +249,31 @@ function slideHtml(c, s, i) {
 </div>`;
   } else throw new Error(`Неизвестный тип слайда ${s.type}`);
   return `<!doctype html><html><head><meta charset="utf-8"><style>${base}</style></head><body>${topbar(n)}${inner}${sig(last ? "Написать" : "Листай")}</body></html>`;
+}
+
+/* чек-лист для слова ЧЕКЛИСТ (07): одна картинка, её прикладывают к ответу в директе */
+function checklistHtml(k) {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${base}
+.ck{font-family:Inter;font-weight:600;font-size:21px;line-height:1.35;color:#0F1216}
+.ckg{display:grid;grid-template-columns:250px 1fr 1fr 1.3fr;gap:22px;align-items:start}
+.ckg .lbl{font-size:14px;margin-bottom:6px}
+</style></head><body><span class="logo">${logoSvg}</span><div class="num" style="text-transform:uppercase">Чек-лист</div>
+<div class="stage">
+ <div class="tile" style="padding:30px 40px 34px">
+  <div class="lbl">${esc(k.label)}</div>
+  ${heading(k.h, 64, "margin-top:14px")}
+ </div>
+ ${k.rows.map((r, n) => `<div class="tile" style="padding:24px 32px 26px"><div class="ckg">
+  <div><div class="lbl" style="color:#0F1216">0${n + 1}</div><div class="h" style="font-size:32px;line-height:1.1;white-space:normal">${esc(r.name)}</div><div class="ck" style="font-size:16px;font-weight:500;color:#5C6570;margin-top:6px">${esc(r.where)}</div></div>
+  <div><div class="lbl">Норма</div><div class="ck">${esc(r.ok)}</div></div>
+  <div><div class="lbl">Красная зона</div><div class="ck">${esc(r.bad)}</div></div>
+  <div><div class="lbl">Что делать</div><div class="ck">${esc(r.fix)}</div></div>
+ </div></div>`).join("")}
+ <div class="tile dark" style="margin-top:auto;padding:28px 40px">
+  <div class="ck" style="color:#FFFFFF;font-size:24px;font-weight:500">${esc(k.rule)}</div>
+  <div class="lbl" style="color:#FFFFFF;font-size:19px;margin-top:16px">${esc(k.ask)}</div>
+ </div>
+</div>${sig("Написать")}</body></html>`;
 }
 
 /* в браузере: подогнать заголовки по ширине и проверить, что ничего не вылезает */
@@ -203,10 +290,17 @@ const fitAndCheck = () => {
       h.style.fontSize = Math.max(60, size) + "px";
     }
   }
+  /* скрин: по ширине плитки, но не выше свободного места */
+  for (const w of document.querySelectorAll(".shotwrap")) {
+    const box = w.parentElement, ratio = +w.dataset.ratio;
+    const width = Math.min(box.clientWidth, box.clientHeight * ratio);
+    w.style.width = Math.floor(width) + "px";
+    if (width < box.clientWidth * 0.7) out.push(`скрин слишком мелкий: ${Math.round(width)}px`);
+  }
   for (const e of document.querySelectorAll(".hl")) if (e.getClientRects().length > 1) out.push(`мазок переносится: ${e.textContent}`);
   for (const t of document.querySelectorAll(".tile")) {
     const r = t.getBoundingClientRect();
-    for (const e of t.querySelectorAll(".h > div, .body, .lbl, .li, .bin, .pill, .statn, img")) {
+    for (const e of t.querySelectorAll(".h > div, .body, .lbl, .li, .bin, .pill, .statn, .big, .cap, .bub, .bt, .ck, img")) {
       const q = e.getBoundingClientRect();
       if (q.right > r.right - 20 || q.bottom > r.bottom - 14 || q.left < r.left) out.push(`вылезает: ${(e.textContent || e.tagName).trim().slice(0, 40)}`);
     }
@@ -257,6 +351,19 @@ for f in files:
     Image.open(f).convert("RGB").save(f, optimize=True)
 `, ...pngs]);
     console.log(`${c.id} ${c.name}: ${pngs.length} слайдов`);
+    if (c.id === "07") {
+      const file = path.join(dir, "07-checklist.html");
+      fs.writeFileSync(file, checklistHtml(CHECKLIST));
+      const p = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+      await p.goto(pathToFileURL(file).href);
+      await p.evaluate(() => document.fonts.ready);
+      const bad = await p.evaluate(fitAndCheck);
+      if (bad.length) problems.push(`07-checklist: ${bad.join("; ")}`);
+      await p.screenshot({ path: path.join(dir, "07-checklist.png") });
+      await p.close();
+      fs.rmSync(file);
+      console.log("07 чек-лист: 07/07-checklist.png");
+    }
   }
 } finally {
   await browser.close();
