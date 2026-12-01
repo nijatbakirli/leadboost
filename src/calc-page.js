@@ -21,6 +21,9 @@
   var form = $("calc-form");
   var lead = $("lead-form");
   var wa = $("calc-wa");
+  /* все кнопки WhatsApp на странице (под формой и в «Кто считает») с текстом расчёта */
+  var was = document.querySelectorAll(".js-wa");
+  function setWa(href) { for (var i = 0; i < was.length; i++) was[i].href = href; }
   var state = null; /* последний расчёт: { check, share, conv, buyer, lead, test } */
 
   function money(n) {
@@ -55,7 +58,7 @@
       $("r-buyer").textContent = "—";
       $("r-test").textContent = "—";
       $("r-explain").textContent = D.t.empty;
-      wa.href = waHref(D.t.waMsgEmpty);
+      setWa(waHref(D.t.waMsgEmpty));
       return;
     }
     var buyer = check * share / 100;
@@ -70,7 +73,7 @@
     $("r-buyer").textContent = D.t.upTo + " " + v.buyer;
     $("r-test").textContent = D.t.from + " " + v.test;
     $("r-explain").textContent = fill(D.t.explain, v);
-    wa.href = waHref(fill(D.t.waMsg, v));
+    setWa(waHref(fill(D.t.waMsg, v)));
   }
 
   form.addEventListener("input", update);
@@ -78,7 +81,7 @@
   form.addEventListener("submit", function (e) { e.preventDefault(); $("c-name") && $("c-name").focus(); });
   update();
 
-  wa.addEventListener("click", function () {
+  for (var i = 0; i < was.length; i++) was[i].addEventListener("click", function () {
     if (window.fbq) window.fbq("track", "Contact");
   });
 

@@ -87,3 +87,45 @@ html[data-theme="dark"] .calc-logo .logo-dk { display: block; }
   .calc-sub { grid-template-columns: 1fr; }
   .calc-chip span { padding: 11px 12px; font-size: 14.5px; }
 }
+
+/* блоки ниже формы (02.12.2026): что будет после заявки, кейс, вопросы */
+.calc-sec { margin-top: 64px; }
+.calc-sec + .calc-who { margin-top: 64px; }
+.calc-h2 { margin: 0 0 20px; font-family: var(--f-display); font-weight: 700; text-transform: uppercase; color: var(--ink); font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; }
+.calc-steps-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--line); }
+.calc-steps-list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 20px 0; border-bottom: 2px solid var(--line); }
+.calc-step-n { font-family: var(--f-mono); font-weight: 700; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.calc-steps-list h3 { margin: 0 0 6px; font-family: var(--f-display); font-weight: 700; text-transform: uppercase; color: var(--ink); font-size: 22px; line-height: 1.2; }
+.calc-steps-list p { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--body); }
+
+.calc-case-niche { margin: 0 0 18px; font-family: var(--f-display); font-weight: 700; text-transform: uppercase; color: var(--ink); font-size: clamp(22px, 2.6vw, 28px); line-height: 1.15; }
+.calc-shot { display: block; width: 100%; height: auto; margin: 22px 0 0; border: 2px solid var(--line); border-radius: 14px; background: #fff; }
+.calc-case-steps { margin: 22px 0 0; padding-left: 22px; font-size: 16px; line-height: 1.6; color: var(--body); }
+.calc-case-steps li + li { margin-top: 10px; }
+.calc-case-steps b { color: var(--ink); font-weight: 600; }
+.calc-case .more-link { margin-top: 20px; padding-top: 0; text-decoration: none; }
+.calc-case .more-link:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+
+.calc-faq { border-top: 2px solid var(--line); }
+.calc-q { border-bottom: 2px solid var(--line); }
+.calc-q summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 20px 0;
+  cursor: pointer; list-style: none; font-family: var(--f-display); font-weight: 700; text-transform: uppercase;
+  color: var(--ink); font-size: 21px; line-height: 1.25;
+}
+.calc-q summary::-webkit-details-marker { display: none; }
+.calc-q-ic { width: 20px; height: 20px; flex-shrink: 0; color: var(--accent); transition: transform .2s ease; }
+.calc-q[open] .calc-q-ic { transform: rotate(45deg); }
+.calc-q p { margin: 0 0 20px; max-width: 680px; font-size: 16.5px; line-height: 1.6; color: var(--body); }
+.calc-q p a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.calc-who-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 20px; }
+.calc-who-btns .soc-ic { width: 20px; height: 20px; }
+@media (max-width: 720px) {
+  .calc-sec, .calc-sec + .calc-who { margin-top: 48px; }
+  .calc-steps-list li { grid-template-columns: 40px minmax(0, 1fr); }
+  .calc-steps-list h3 { font-size: 20px; }
+  .calc-q summary { font-size: 19px; }
+  .calc-who-btns .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .calc-q-ic { transition: none; } }

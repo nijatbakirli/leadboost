@@ -279,15 +279,31 @@ const ru = {
     who: "Я Ниджат, веду рекламу в Instagram и Facebook сам. На главной странице кейсы со скриншотами из рекламного кабинета.",
     casesLink: "Смотреть кейсы",
     noscript: "Калькулятор работает с включённым JavaScript. Или напиши мне в WhatsApp, посчитаем вместе.",
+    /* блоки ниже формы (02.12.2026): что будет после заявки, кейс мебели из CASES
+       (тот же текст и скриншот, что на главной), три вопроса, кнопка WhatsApp */
+    afterTitle: "Что будет после заявки",
+    after: [
+      { t: "Отвечаю в течение дня", d: "Пишу сам в WhatsApp или Telegram." },
+      { t: "Прямо говорю, реально ли это", d: "Смотрю на твою цифру и нишу. Если заявки по такой цене получить сложно, объясню почему и что можно поменять." },
+      { t: "Следующий шаг, если реально", d: "Бесплатный разбор рекламного кабинета или созвон на 20-30 минут. Решаешь сам, обязательств нет." },
+    ],
+    caseId: "case-furniture", caseTitle: "Пример: заявки по $0,65", caseMore: "Все кейсы на главной",
+    faqTitle: "Вопросы",
+    faqs: [
+      { q: "Это бесплатно?", a: "Да. Калькулятор и ответ по твоему расчёту бесплатные. Платные только тарифы и разовый аудит кабинета." },
+      { q: "Что ты сделаешь с моими цифрами?", a: "Посмотрю на них, чтобы ответить по делу. Рассылок не делаю, данные не продаю и не передаю для рекламы.", link: "privacy", linkText: "Политика конфиденциальности" },
+      { q: "Сколько стоит реклама с тобой?", a: "Тарифы от $350 в месяц. Бюджет на рекламу отдельно, обычно от $600 в месяц, его платишь напрямую площадкам. Можно начать с разового аудита кабинета за $100: он засчитывается в первый месяц тарифа.", link: "#pricing", linkText: "Тарифы на главной" },
+    ],
+    waBtn: "Написать в WhatsApp",
     /* строка расчёта в Telegram (всегда на русском, её читает владелец) */
     tg: "чек {check}, на рекламу {share}, покупают {conv}: заявка до {lead}, покупатель до {buyer}",
   },
   PRIVACY: {
     title: "Политика конфиденциальности",
-    updated: "Обновлено 29 ноября 2026",
+    updated: "Обновлено 2 декабря 2026",
     intro: "Коротко о том, какие данные собирает сайт TARGET PRO, зачем и что с ними происходит.",
     sections: [
-      { h: "Что собираю", p: "Только то, что ты сам пишешь в форме заявки: имя, телефон или Telegram, тариф, что интересует, нишу и бюджет на рекламу, если указал. Если пишешь в WhatsApp, Telegram или Instagram, переписка остаётся в этом мессенджере." },
+      { h: "Что собираю", p: "Только то, что ты сам пишешь в форме заявки: имя, телефон или Telegram, тариф, что интересует, нишу и бюджет на рекламу, если указал. Из калькулятора цены заявки вместе с заявкой приходит твой расчёт: средний чек, доля чека на рекламу и сколько заявок покупают. Если пишешь в WhatsApp, Telegram или Instagram, переписка остаётся в этом мессенджере." },
       { h: "Зачем", p: "Чтобы ответить на заявку и договориться о работе. Рассылок не делаю, данные не продаю и не передаю для рекламы." },
       { h: "Куда уходит заявка", p: "Сайт работает на хостинге Vercel. Заявка проходит через его сервер и приходит мне в Telegram. Отдельной базы заявок у сайта нет." },
       { h: "Cookie и счётчики", p: "Сайт не ставит рекламных cookie и не подключает счётчики посещений. В браузере сохраняется только выбранная тема оформления, светлая или тёмная." },
@@ -529,13 +545,27 @@ const en = {
     who: "I'm Nijat, and I run Instagram and Facebook ads myself. Case studies with screenshots from the ad account are on the main page.",
     casesLink: "See the case studies",
     noscript: "The calculator needs JavaScript. Or message me on WhatsApp and we'll work it out together.",
+    afterTitle: "What happens after you send it",
+    after: [
+      { t: "I reply within a day", d: "I message you myself on WhatsApp or Telegram." },
+      { t: "A straight answer", d: "I look at your number and your niche. If leads at that price are hard to get, I'll explain why and what you can change." },
+      { t: "The next step, if it's realistic", d: "A free review of your ad account or a 20-30 minute call. Your choice, no obligation." },
+    ],
+    caseId: "case-furniture", caseTitle: "Example: leads at $0.65", caseMore: "All case studies on the main page",
+    faqTitle: "Questions",
+    faqs: [
+      { q: "Is it free?", a: "Yes. The calculator and my answer about your numbers are free. Only the monthly plans and the one-time account audit are paid." },
+      { q: "What will you do with my numbers?", a: "I'll look at them so I can give you a useful answer. No mailing lists, and I don't sell your data or pass it on for advertising.", link: "privacy", linkText: "Privacy policy" },
+      { q: "How much does it cost to work with you?", a: "Plans start at $350 a month. The ad budget is separate, usually from $600 a month, and you pay it directly to the platforms. You can start with a one-time account audit for $100, which counts toward your first month.", link: "#pricing", linkText: "Plans on the main page" },
+    ],
+    waBtn: "Message me on WhatsApp",
   },
   PRIVACY: {
     title: "Privacy policy",
-    updated: "Updated November 29, 2026",
+    updated: "Updated December 2, 2026",
     intro: "A short note on what data the TARGET PRO website collects, why, and what happens to it.",
     sections: [
-      { h: "What I collect", p: "Only what you enter in the request form: your name, phone or Telegram, plan, what you're interested in, your niche and ad budget if you gave it. If you message me on WhatsApp, Telegram or Instagram, the conversation stays in that app." },
+      { h: "What I collect", p: "Only what you enter in the request form: your name, phone or Telegram, plan, what you're interested in, your niche and ad budget if you gave it. From the cost per lead calculator, your numbers come with the request: average order value, share spent on ads and how many leads buy. If you message me on WhatsApp, Telegram or Instagram, the conversation stays in that app." },
       { h: "Why", p: "To reply to your request and agree on the work. I don't send newsletters, sell your data or share it for advertising." },
       { h: "Where your request goes", p: "The site is hosted on Vercel. Your request passes through its server and arrives in my Telegram. The site keeps no separate database of requests." },
       { h: "Cookies and analytics", p: "The site sets no advertising cookies and runs no visitor analytics. Your browser only remembers the color theme you picked, light or dark." },

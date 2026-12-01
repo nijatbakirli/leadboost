@@ -315,6 +315,10 @@ function calcPage(lang) {
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   const preload = [...PRELOAD[lang === "en" ? "latin" : "cyrillic"], MONO].filter(Boolean)
     .map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin />`).join("\n  ");
+  const K = CONTENT[lang].CASES.find((c) => c.id === C.caseId);
+  if (!K) throw new Error(`Калькулятор: нет кейса ${C.caseId} в CASES (${lang})`);
+  const shot = K.shots[0];
+  const faqLink = (f) => !f.link ? "" : ` <a href="${f.link === "privacy" ? PRIVACY_PATH(lang) : home + f.link}">${esc(f.linkText)}</a>`;
   const chips = (name, labels, values, def) => labels.map((label, i) => `<label class="calc-chip"><input type="radio" name="${name}" value="${values[i]}"${values[i] === def ? " checked" : ""} /><span>${esc(label)}</span></label>`).join("");
   return `<!doctype html>
 <html lang="${lang}">
@@ -332,7 +336,7 @@ function calcPage(lang) {
   <meta property="og:url" content="${url}" />
   <meta property="og:title" content="${esc(C.ogTitle)}" />
   <meta property="og:description" content="${esc(C.metaDescription)}" />
-  <meta property="og:image" content="${SITE}/img/og/og-${lang}.jpg" />
+  <meta property="og:image" content="${SITE}/img/og/og-calc-${lang}.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="${LOCALES[lang]}" />
@@ -400,11 +404,37 @@ function calcPage(lang) {
           </select>
         </label>
         <button type="submit" class="btn btn-y btn-block btn-lg" id="c-submit">${esc(C.submit)}${svg(ARROW_RIGHT)}</button>
-        <a class="btn btn-ghost btn-block calc-wa" id="calc-wa" href="${esc(waEmpty)}" target="_blank" rel="noopener noreferrer"><span class="soc-ic" style="--ic:url(/img/icons/social/whatsapp.webp)" aria-hidden="true"></span>${esc(C.wa)}</a>
+        <a class="btn btn-ghost btn-block calc-wa js-wa" id="calc-wa" href="${esc(waEmpty)}" target="_blank" rel="noopener noreferrer"><span class="soc-ic" style="--ic:url(/img/icons/social/whatsapp.webp)" aria-hidden="true"></span>${esc(C.wa)}</a>
         <p class="form-consent">${esc(F.consent)} <a href="${PRIVACY_PATH(lang)}">${esc(F.consentLink)}</a>.</p>
         <div class="form-err" id="c-err" role="alert" hidden>${esc(C.error)} <a id="c-err-link" href="${esc(waEmpty)}" target="_blank" rel="noopener noreferrer">${esc(C.errorLink)}</a>.</div>
       </form>
       <div class="form-ok" id="c-ok" role="status" hidden>${svg("M4 12.5l5 5L20 6.5", 2.8, "")}${esc(C.ok)}</div>
+    </section>
+    <section class="calc-sec calc-after" aria-labelledby="calc-after-h">
+      <h2 class="calc-h2" id="calc-after-h">${esc(C.afterTitle)}</h2>
+      <ol class="calc-steps-list">
+        ${C.after.map((x, i) => `<li><span class="calc-step-n">0${i + 1}</span><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div></li>`).join("\n        ")}
+      </ol>
+    </section>
+    <section class="calc-sec" aria-labelledby="calc-case-h">
+      <h2 class="calc-h2" id="calc-case-h">${esc(C.caseTitle)}</h2>
+      <article class="tile calc-case">
+        <div class="lbl lbl-sm">${esc(K.group)} · ${esc(K.period)}</div>
+        <h3 class="calc-case-niche">${esc(K.niche)}</h3>
+        <div class="num-row"><span class="big-y">${esc(K.big)}</span><span class="num-unit">${esc(K.unit)}</span></div>
+        <p class="num-sub">${esc(K.sub)}</p>
+        <img class="calc-shot" src="${esc(shot.src)}" width="${shot.w}" height="${shot.h}" alt="${esc(shot.alt)}" loading="lazy" decoding="async" />
+        <ol class="calc-case-steps">
+          ${K.steps.map((st, i) => `<li><b>${esc(U.results.stepKeys[i])}.</b> ${esc(st)}</li>`).join("\n          ")}
+        </ol>
+        <a class="more-link" href="${home}#results">${esc(C.caseMore)}${svg(ARROW_RIGHT, 2.4, "more-ic")}</a>
+      </article>
+    </section>
+    <section class="calc-sec" aria-labelledby="calc-faq-h">
+      <h2 class="calc-h2" id="calc-faq-h">${esc(C.faqTitle)}</h2>
+      <div class="calc-faq">
+        ${C.faqs.map((f) => `<details class="calc-q"><summary>${esc(f.q)}${svg("M12 4v16M4 12h16", 2.4, "calc-q-ic")}</summary><p>${esc(f.a)}${faqLink(f)}</p></details>`).join("\n        ")}
+      </div>
     </section>
     <section class="tile calc-who">
       <div class="lbl lbl-sm">${esc(C.whoTitle)}</div>
@@ -413,7 +443,10 @@ function calcPage(lang) {
         <div><b>240+</b><span>${esc(U.hero.statA)}</span></div>
         <div><b>${esc(U.hero.statBNum)}</b><span>${esc(U.hero.statB)}</span></div>
       </div>
-      <a class="more-link" href="${home}#results">${esc(C.casesLink)}${svg(ARROW_RIGHT, 2.4, "more-ic")}</a>
+      <div class="calc-who-btns">
+        <a class="btn btn-y js-wa" href="${esc(waEmpty)}" target="_blank" rel="noopener noreferrer"><span class="soc-ic" style="--ic:url(/img/icons/social/whatsapp.webp)" aria-hidden="true"></span>${esc(C.waBtn)}</a>
+        <a class="more-link" href="${home}#results">${esc(C.casesLink)}${svg(ARROW_RIGHT, 2.4, "more-ic")}</a>
+      </div>
     </section>
   </main>
   <footer class="wrap calc-foot">${esc(U.footer.copyright)} · <a href="${home}">${esc(CONTENT[lang].PRIVACY.back)}</a> · <a href="${PRIVACY_PATH(lang)}">${esc(U.footer.privacy)}</a></footer>
