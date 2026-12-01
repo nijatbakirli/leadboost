@@ -10,7 +10,11 @@ export default async function handler(req, res) {
     return;
   }
 
-  const { name, contact, service, niche, budget, plan } = req.body || {};
+  /* поля обрезаны, чтобы в Telegram не прилетело огромное сообщение */
+  const body = req.body || {};
+  const f = (k) => (body[k] == null ? "" : String(body[k]).slice(0, 300).trim());
+  const [name, contact, service, niche, budget, plan, source, calc] =
+    ["name", "contact", "service", "niche", "budget", "plan", "source", "calc"].map(f);
   if (!name || !contact) {
     res.status(400).json({ error: "Заполните имя и контакт" });
     return;
@@ -24,7 +28,11 @@ export default async function handler(req, res) {
     return;
   }
 
-  const text = `🎯 Новая заявка с сайта TARGET PRO\n\nИмя: ${name}\nКонтакт: ${contact}\nУслуга: ${service || "не указана"}\nНиша: ${niche || "не указана"}\nБюджет: ${budget || "не указан"}\nТариф: ${plan || "не выбран"}`;
+  /* source "calc": заявка со страницы калькулятора цены заявки (/raschet/),
+     в ней вместо услуги, бюджета и тарифа строка расчёта */
+  const text = source === "calc"
+    ? `🧮 Заявка из калькулятора цены заявки\n\nИмя: ${name}\nКонтакт: ${contact}\nНиша: ${niche || "не указана"}\nРасчёт: ${calc || "не посчитал"}`
+    : `🎯 Новая заявка с сайта TARGET PRO\n\nИмя: ${name}\nКонтакт: ${contact}\nУслуга: ${service || "не указана"}\nНиша: ${niche || "не указана"}\nБюджет: ${budget || "не указан"}\nТариф: ${plan || "не выбран"}`;
 
   try {
     const tgRes = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {

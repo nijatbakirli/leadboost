@@ -9,12 +9,14 @@
    3. В <head> каждой страницы: title, description, canonical, hreflang,
       Open Graph, Twitter и JSON-LD (src/seo.js).
    4. robots.txt, sitemap.xml, site.webmanifest, favicon.ico, 404.html.
+   5. Отдельные страницы без React: политика конфиденциальности и
+      калькулятор цены заявки для рекламы (/raschet/, /en/calculator/).
 
    Адрес сайта для canonical/sitemap: SITE_URL, иначе домен проекта на
    Vercel (VERCEL_PROJECT_PRODUCTION_URL, Vercel задаёт его сам: если
    подключить свой домен, он подставится при следующей сборке).
    ============================================================ */
-import { build } from "esbuild";
+import { build, transform } from "esbuild";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, copyFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
@@ -76,8 +78,11 @@ await build({
   target: ["node18"],
 });
 const pre = createRequire(import.meta.url)(resolve(`${TMP}/prerender.cjs`));
-const { render, CONTENT, CONTACTS, SEO, LANG_PATHS, LOCALES, structuredData } = pre;
+const { render, CONTENT, UI, CONTACTS, SEO, LANG_PATHS, LOCALES, structuredData } = pre;
 const LANGS = Object.keys(LANG_PATHS);
+/* калькулятор цены заявки, лид-магнит для рекламы (страница собирается в конце) */
+const CALC_PATH = { ru: "/raschet/", en: "/en/calculator/" };
+for (const l of LANGS) if (!CALC_PATH[l] || !CONTENT[l].CALC) throw new Error(`Нет адреса или текстов калькулятора для языка ${l}`);
 
 const template = readFileSync("index.html", "utf8");
 const START = template.indexOf("<!-- seo:start");
@@ -151,12 +156,19 @@ writeFileSync(`${OUT}/robots.txt`, [
 const today = new Date().toISOString().slice(0, 10);
 const alternates = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE + LANG_PATHS[l]}"/>`)
   .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`).join("\n");
+const calcAlternates = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE + CALC_PATH[l]}"/>`)
+  .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE + CALC_PATH.ru}"/>`).join("\n");
 writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${LANGS.map((l) => `  <url>
     <loc>${SITE + LANG_PATHS[l]}</loc>
     <lastmod>${today}</lastmod>
 ${alternates}
+  </url>`).join("\n")}
+${LANGS.map((l) => `  <url>
+    <loc>${SITE + CALC_PATH[l]}</loc>
+    <lastmod>${today}</lastmod>
+${calcAlternates}
   </url>`).join("\n")}
 </urlset>
 `);
@@ -266,6 +278,156 @@ for (const lang of LANGS) {
   const dir = OUT + PRIVACY_PATH(lang);
   mkdirSync(dir, { recursive: true });
   writeFileSync(`${dir}index.html`, privacyPage(lang));
+}
+
+/* ---------- лид-магнит: калькулятор цены заявки (с 02.12.2026) ----------
+   /raschet/ и /en/calculator/: страница для рекламы, готовый HTML без React,
+   чтобы открывалась быстро. Общие стили (styles.css: токены, плитки, кнопки,
+   поля, мазок маркера) плюс src/calc.css, скрипт src/calc-page.js целиком в
+   странице. Тексты CONTENT[lang].CALC (data.jsx), подписи полей формы и
+   подвал из UI[lang] (i18n.jsx). Заявка уходит в Telegram через /api/telegram */
+const CALC_CSS = (await transform(readFileSync("src/calc.css", "utf8"), { loader: "css", minify: true })).code;
+const CALC_JS = (await transform(readFileSync("src/calc-page.js", "utf8"), { loader: "js", minify: true, target: "es2019" })).code;
+const THEME_SCRIPT = (template.match(/<script>try\{if\(localStorage\.getItem\("tp-theme"\)[\s\S]*?<\/script>/) || [])[0];
+if (!THEME_SCRIPT) throw new Error("Не нашёл в index.html скрипт темы (tp-theme)");
+const MONO = font(/jetbrains-mono-latin-700-normal-[^/]+\.woff2$/);
+const svg = (d, w = 2.4, cls = "btn-ic") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="${d}" stroke="currentColor" stroke-width="${w}" stroke-linecap="square" stroke-linejoin="miter"/></svg>`;
+const ARROW_RIGHT = "M3 12h17M13 5l7 7-7 7";
+const SHARES = [10, 20, 30, 40, 50];          /* доля чека на рекламу, % (по умолчанию 20) */
+const CONV_VALUES = [0.05, 0.1, 0.2, 0.3, 0.5]; /* «1 из 20» … «5 из 10» (по умолчанию 1 из 10) */
+
+function calcPage(lang) {
+  const C = CONTENT[lang].CALC, U = UI[lang], F = U.contact.form;
+  const url = SITE + CALC_PATH[lang];
+  const home = LANG_PATHS[lang];
+  const waEmpty = `https://wa.me/${CONTACTS.whatsappNumber}?text=${encodeURIComponent(C.waMsgEmpty)}`;
+  const data = {
+    locale: lang === "en" ? "en-US" : "ru-RU",
+    wa: CONTACTS.whatsappNumber,
+    convValues: CONV_VALUES,
+    t: { empty: C.empty, upTo: C.upTo, from: C.from, explain: C.explain, waMsg: C.waMsg, waMsgEmpty: C.waMsgEmpty, submit: C.submit, sending: C.sending, convs: C.convs },
+    /* в Telegram всё по-русски: заявку читает владелец */
+    ru: {
+      tg: CONTENT.ru.CALC.tg, convs: CONTENT.ru.CALC.convs, other: UI.ru.contact.form.other,
+      niches: Object.fromEntries(Object.entries(CONTENT.ru.NICHE_DATA).map(([k, v]) => [k, v.label])),
+    },
+  };
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  const preload = [...PRELOAD[lang === "en" ? "latin" : "cyrillic"], MONO].filter(Boolean)
+    .map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin />`).join("\n  ");
+  const chips = (name, labels, values, def) => labels.map((label, i) => `<label class="calc-chip"><input type="radio" name="${name}" value="${values[i]}"${values[i] === def ? " checked" : ""} /><span>${esc(label)}</span></label>`).join("");
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  ${preload}
+  <title>${esc(C.metaTitle)}</title>
+  <meta name="description" content="${esc(C.metaDescription)}" />
+  <link rel="canonical" href="${url}" />
+  ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE + CALC_PATH[l]}" />`).join("\n  ")}
+  <link rel="alternate" hreflang="x-default" href="${SITE + CALC_PATH.ru}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TARGET PRO" />
+  <meta property="og:url" content="${url}" />
+  <meta property="og:title" content="${esc(C.ogTitle)}" />
+  <meta property="og:description" content="${esc(C.metaDescription)}" />
+  <meta property="og:image" content="${SITE}/img/og/og-${lang}.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="${LOCALES[lang]}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#FAFAF7" />
+  ${THEME_SCRIPT}
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png" />
+  <style>*{margin:0;padding:0}html,body{margin:0;background:#FAFAF7}html[data-theme=dark],html[data-theme=dark] body{background:#0F1216}</style>
+  <style>${CSS_TEXT}${CALC_CSS}</style>
+</head>
+<body>
+<div class="cl-root calc-page">
+  <header class="wrap calc-top">
+    <a class="calc-logo" href="${home}" aria-label="TARGET PRO"><img class="logo-lt" src="/img/logo.svg" alt="TARGET PRO" width="121" height="17" /><img class="logo-dk" src="/img/logo-dark.svg" alt="" width="121" height="17" /></a>
+  </header>
+  <main class="wrap calc-main">
+    <h1 class="hd calc-hd">${C.h1.map((l) => `<span class="hd-line">${esc(l)}</span>`).join(" ")} <span class="hd-line"><span class="hl hl-a show">${esc(C.h1Mark)}</span></span></h1>
+    <p class="calc-lead">${esc(C.lead)}</p>
+    <noscript><p class="calc-noscript">${esc(C.noscript)} <a href="${esc(waEmpty)}">WhatsApp</a></p></noscript>
+    <section class="tile calc-card" aria-label="${esc(C.resLabel)}">
+      <form id="calc-form" class="calc-inputs" autocomplete="off">
+        <label class="field">
+          <span class="field-lbl">${esc(C.checkLabel)}</span>
+          <input class="input" id="c-check" name="check" inputmode="decimal" placeholder="${esc(C.checkPh)}" aria-describedby="c-check-hint" />
+          <span class="calc-hint" id="c-check-hint">${esc(C.checkHint)}</span>
+        </label>
+        <fieldset class="calc-set">
+          <legend class="field-lbl">${esc(C.shareLabel)}</legend>
+          <div class="calc-chips">${chips("share", SHARES.map((v) => v + "%"), SHARES, 20)}</div>
+          <p class="calc-hint">${esc(C.shareHint)}</p>
+        </fieldset>
+        <fieldset class="calc-set">
+          <legend class="field-lbl">${esc(C.convLabel)}</legend>
+          <div class="calc-chips">${chips("conv", C.convs, CONV_VALUES.map((_, i) => i), 1)}</div>
+          <p class="calc-hint">${esc(C.convHint)}</p>
+        </fieldset>
+      </form>
+      <div class="calc-res" aria-live="polite">
+        <div class="lbl lbl-sm">${esc(C.resLabel)}</div>
+        <p class="calc-big"><span class="calc-upto">${esc(C.upTo)}</span><span class="calc-num" id="r-lead">—</span></p>
+        <div class="calc-sub">
+          <div><span class="calc-sub-lbl">${esc(C.buyerLabel)}</span><span class="calc-sub-num" id="r-buyer">—</span></div>
+          <div><span class="calc-sub-lbl">${esc(C.testLabel)}</span><span class="calc-sub-num" id="r-test">—</span></div>
+        </div>
+        <p class="calc-explain" id="r-explain">${esc(C.empty)}</p>
+        <p class="calc-note">${esc(C.note)}</p>
+      </div>
+    </section>
+    <section class="tile calc-send" id="send">
+      <h2 class="form-title">${esc(C.formTitle)}</h2>
+      <p class="calc-form-text">${esc(C.formText)}</p>
+      <form id="lead-form">
+        <div class="form-row">
+          <label class="field"><span class="field-lbl">${esc(F.nameLabel)}</span><input class="input" id="c-name" name="name" autocomplete="name" placeholder="${esc(F.namePh)}" required /></label>
+          <label class="field"><span class="field-lbl">${esc(F.contactLabel)}</span><input class="input" id="c-contact" name="contact" autocomplete="tel" placeholder="${esc(F.contactPh)}" required /></label>
+        </div>
+        <label class="field">
+          <span class="field-lbl">${esc(F.nicheLabel)}</span>
+          <select class="input" id="c-niche" name="niche" required>
+            <option value="" disabled selected>${esc(F.nicheChoose)}</option>
+            ${Object.entries(CONTENT[lang].NICHE_DATA).map(([k, n]) => `<option value="${k}">${esc(n.label)}</option>`).join("")}
+            <option value="other">${esc(F.other)}</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-y btn-block btn-lg" id="c-submit">${esc(C.submit)}${svg(ARROW_RIGHT)}</button>
+        <a class="btn btn-ghost btn-block calc-wa" id="calc-wa" href="${esc(waEmpty)}" target="_blank" rel="noopener noreferrer"><span class="soc-ic" style="--ic:url(/img/icons/social/whatsapp.webp)" aria-hidden="true"></span>${esc(C.wa)}</a>
+        <p class="form-consent">${esc(F.consent)} <a href="${PRIVACY_PATH(lang)}">${esc(F.consentLink)}</a>.</p>
+        <div class="form-err" id="c-err" role="alert" hidden>${esc(C.error)} <a id="c-err-link" href="${esc(waEmpty)}" target="_blank" rel="noopener noreferrer">${esc(C.errorLink)}</a>.</div>
+      </form>
+      <div class="form-ok" id="c-ok" role="status" hidden>${svg("M4 12.5l5 5L20 6.5", 2.8, "")}${esc(C.ok)}</div>
+    </section>
+    <section class="tile calc-who">
+      <div class="lbl lbl-sm">${esc(C.whoTitle)}</div>
+      <p>${esc(C.who)}</p>
+      <div class="calc-stats">
+        <div><b>240+</b><span>${esc(U.hero.statA)}</span></div>
+        <div><b>${esc(U.hero.statBNum)}</b><span>${esc(U.hero.statB)}</span></div>
+      </div>
+      <a class="more-link" href="${home}#results">${esc(C.casesLink)}${svg(ARROW_RIGHT, 2.4, "more-ic")}</a>
+    </section>
+  </main>
+  <footer class="wrap calc-foot">${esc(U.footer.copyright)} · <a href="${home}">${esc(CONTENT[lang].PRIVACY.back)}</a> · <a href="${PRIVACY_PATH(lang)}">${esc(U.footer.privacy)}</a></footer>
+</div>
+<script id="calc-data" type="application/json">${json}</script>
+<script>${CALC_JS}</script>
+</body>
+</html>
+`;
+}
+for (const lang of LANGS) {
+  const dir = OUT + CALC_PATH[lang];
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(`${dir}index.html`, calcPage(lang));
 }
 
 rmSync(TMP, { recursive: true, force: true });

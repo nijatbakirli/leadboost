@@ -1,0 +1,89 @@
+/* ============================================================
+   Калькулятор цены заявки (/raschet/, /en/calculator/), с 02.12.2026.
+   Встраивается в страницу после общих стилей (styles.css), берёт те же
+   токены .cl-root, плитки, кнопки, поля и мазок маркера. Одна колонка:
+   трафик из рекламы почти весь с телефона. На компьютере поля и
+   результат стоят рядом внутри одной плитки.
+   ============================================================ */
+.calc-page [hidden] { display: none !important; }
+.calc-page { min-height: 100vh; }
+.calc-top, .calc-main, .calc-foot { max-width: 900px; }
+.calc-top { padding-top: 26px; }
+.calc-logo { display: inline-flex; }
+.calc-logo img { display: block; width: 121px; height: 17px; }
+.calc-logo .logo-dk { display: none; }
+html[data-theme="dark"] .calc-logo .logo-lt { display: none; }
+html[data-theme="dark"] .calc-logo .logo-dk { display: block; }
+
+.calc-main { padding-top: 56px; padding-bottom: 24px; }
+.calc-hd { font-size: clamp(34px, 6.4vw, 64px); }
+.calc-lead { margin: 22px 0 32px; max-width: 660px; font-size: 18px; line-height: 1.6; color: var(--body); }
+
+/* плитка: поля и результат */
+.calc-card { display: grid; gap: 26px; }
+.calc-card .field { margin-bottom: 22px; }
+.calc-set { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
+.calc-set:last-child { margin-bottom: 0; }
+.calc-set legend { padding: 0; margin-bottom: 10px; }
+.calc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.calc-chip { position: relative; display: inline-flex; }
+.calc-chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.calc-chip span {
+  display: inline-block; font-family: var(--f-mono); font-weight: 700; font-size: 15px; line-height: 1;
+  padding: 12px 15px; border: 2px solid var(--line-2); border-radius: 999px; color: var(--ink);
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.calc-chip input:hover + span { border-color: var(--accent); }
+.calc-chip input:checked + span { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink); }
+.calc-chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+.calc-hint { display: block; margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+
+.calc-res { background: var(--tile-2); border-radius: var(--r-inner); padding: 26px; align-self: stretch; }
+.calc-res .lbl-sm { margin-bottom: 10px; }
+.calc-big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 0; }
+.calc-upto { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; color: var(--ink); font-size: 24px; line-height: 1; }
+.calc-num {
+  font-family: var(--f-mono); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums;
+  font-size: clamp(42px, 8vw, 64px); line-height: 1; letter-spacing: -0.03em; overflow-wrap: anywhere;
+}
+.calc-sub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; padding-top: 18px; border-top: 2px solid var(--line); }
+.calc-sub > div { display: flex; flex-direction: column; justify-content: space-between; }
+.calc-sub-lbl { display: block; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+.calc-sub-num { display: block; margin-top: 6px; font-family: var(--f-mono); font-weight: 700; font-size: 21px; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums; }
+.calc-explain { margin: 18px 0 0; font-size: 16px; line-height: 1.6; color: var(--body); }
+.calc-note { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+
+/* заявка */
+.calc-send, .calc-who { margin-top: 20px; }
+.calc-send .form-title { margin-bottom: 12px; }
+.calc-form-text { margin: 0 0 24px; max-width: 640px; font-size: 17px; line-height: 1.6; color: var(--body); }
+.calc-wa { margin-top: 10px; }
+.calc-wa .soc-ic { width: 20px; height: 20px; }
+.calc-send .form-consent { margin-top: 14px; }
+
+/* кто считает */
+.calc-who p { margin: 0 0 20px; max-width: 640px; font-size: 17px; line-height: 1.6; color: var(--body); }
+.calc-stats { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-bottom: 4px; }
+.calc-stats div { display: flex; flex-direction: column; gap: 4px; }
+.calc-stats b { font-family: var(--f-display); font-weight: 700; font-size: clamp(34px, 4vw, 44px); line-height: 1; color: var(--ink); }
+.calc-stats span { font-size: 15px; color: var(--muted); }
+.calc-who .more-link { margin-top: 18px; padding-top: 0; text-decoration: none; }
+.calc-who .more-link:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+
+.calc-foot { padding-top: 16px; padding-bottom: 44px; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+.calc-foot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.calc-foot a:hover { color: var(--ink); }
+.calc-noscript { margin: 0 0 20px; padding: 14px 16px; border: 2px solid var(--line-2); border-radius: 14px; color: var(--ink); }
+
+@media (min-width: 821px) {
+  .calc-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+}
+@media (max-width: 720px) {
+  .calc-main { padding-top: 40px; }
+  .calc-lead { font-size: 17px; margin-bottom: 26px; }
+  .calc-res { padding: 20px; }
+}
+@media (max-width: 400px) {
+  .calc-sub { grid-template-columns: 1fr; }
+  .calc-chip span { padding: 11px 12px; font-size: 14.5px; }
+}

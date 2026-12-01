@@ -244,6 +244,44 @@ const ru = {
   /* политика конфиденциальности: отдельная страница /privacy/ (собирает
      scripts/build-site.mjs). Что собирает форма и куда уходит заявка, см.
      api/telegram.js; меняя форму или добавляя пиксель/счётчик, обновить */
+  /* лид-магнит для рекламы: калькулятор цены заявки (страницы /raschet/ и
+     /en/calculator/, с 02.12.2026, решение владельца: общая версия для всех ниш).
+     Формулы из методики таргетолога: на покупателя = чек × доля чека на рекламу,
+     заявка = на покупателя × доля заявок, которые покупают, неделя теста = бюджет
+     на 3 такие заявки в день × 7 дней. Только цифры посетителя, без средних по
+     нишам (калькулятор с примерными цифрами по нишам убрали 15.11.2026).
+     {…} подставляет скрипт src/calc-page.js, страницу собирает scripts/build-site.mjs */
+  CALC: {
+    metaTitle: "Калькулятор цены заявки: сколько можно платить за заявку | TARGET PRO",
+    metaDescription: "Посчитай за минуту, сколько можно платить за одну заявку из рекламы, чтобы она окупалась. Три цифры твоего бизнеса, без регистрации.",
+    ogTitle: "Сколько тебе можно платить за заявку?",
+    h1: ["Сколько тебе", "можно платить"], h1Mark: "за заявку?",
+    lead: "Впиши три цифры своего бизнеса и сразу увидишь, сколько можно отдать за одну заявку из рекламы, чтобы она окупалась. Так я считаю с каждым клиентом до запуска рекламы.",
+    checkLabel: "Средний чек, $", checkPh: "Например, 300",
+    checkHint: "Сколько в среднем платит один покупатель. Если клиенты возвращаются, впиши, сколько один клиент приносит за год.",
+    shareLabel: "Какую часть чека готов отдать на рекламу", shareHint: "Если не знаешь, оставь 20%.",
+    convLabel: "Сколько заявок становятся покупками", convHint: "Если не знаешь, оставь 1 из 10: лучше посчитать осторожно.",
+    convs: ["1 из 20", "1 из 10", "2 из 10", "3 из 10", "5 из 10"],
+    resLabel: "Можно платить за заявку", upTo: "до", from: "от", empty: "Впиши средний чек, и расчёт появится здесь.",
+    buyerLabel: "За одного покупателя", testLabel: "Бюджет на неделю теста",
+    explain: "{check} × {share} = {buyer} на одного покупателя. Покупает {conv}, значит одна заявка может стоить до {lead}. Для теста нужен бюджет хотя бы на 3 такие заявки в день в течение недели: от {test}.",
+    note: "Это верхняя граница. Сколько заявка будет стоить на деле, покажет первая неделя рекламы.",
+    formTitle: "Реально ли получить заявки по такой цене?",
+    formText: "Оставь нишу и контакт. Посмотрю на твой расчёт и прямо напишу, реально ли это в твоей нише и с чего начать. Бесплатно, отвечаю сам в течение дня.",
+    submit: "Отправить расчёт", sending: "Отправляю…",
+    wa: "Или напиши в WhatsApp",
+    waMsg: "Здравствуйте! Посчитал на сайте: средний чек {check}, можно платить за заявку до {lead}. Реально ли получить заявки по такой цене?",
+    waMsgEmpty: "Здравствуйте! Хочу посчитать, сколько мне можно платить за заявку.",
+    ok: "Расчёт у меня. Отвечу в течение дня в WhatsApp или Telegram.",
+    error: "Заявка не отправилась. Напиши мне напрямую",
+    errorLink: "в WhatsApp",
+    whoTitle: "Кто считает",
+    who: "Я Ниджат, веду рекламу в Instagram и Facebook сам. На главной странице кейсы со скриншотами из рекламного кабинета.",
+    casesLink: "Смотреть кейсы",
+    noscript: "Калькулятор работает с включённым JavaScript. Или напиши мне в WhatsApp, посчитаем вместе.",
+    /* строка расчёта в Telegram (всегда на русском, её читает владелец) */
+    tg: "чек {check}, на рекламу {share}, покупают {conv}: заявка до {lead}, покупатель до {buyer}",
+  },
   PRIVACY: {
     title: "Политика конфиденциальности",
     updated: "Обновлено 29 ноября 2026",
@@ -463,6 +501,35 @@ const en = {
     { q: "What if I get leads but no sales?", a: "We'll look together at what happens after someone messages you. Sometimes the issue isn't the ads, and if so, I'll say so." },
     { q: "What if I don't like it after a week?", a: "Tell me and I'll wrap up. If it's within the first 14 days of the first month, I'll refund the remaining days. After that, work continues to the end of the paid month. The ad account and every setting stay yours, no penalties." },
   ],
+  CALC: {
+    metaTitle: "Cost per lead calculator: how much you can pay per lead | TARGET PRO",
+    metaDescription: "Work out in a minute how much you can pay for one lead from ads and still make it pay off. Three numbers from your business, no sign-up.",
+    ogTitle: "How much can you pay per lead?",
+    h1: ["How much", "can you pay"], h1Mark: "per lead?",
+    lead: "Enter three numbers from your business and see right away how much you can pay for one lead from ads and still make it pay off. I run this calculation with every client before launch.",
+    checkLabel: "Average order value, $", checkPh: "e.g. 300",
+    checkHint: "How much one customer pays on average. If customers come back, enter how much one customer brings in over a year.",
+    shareLabel: "Share of the order you're willing to spend on ads", shareHint: "If you're not sure, keep 20%.",
+    convLabel: "How many leads turn into sales", convHint: "If you're not sure, keep 1 in 10: better to be cautious.",
+    convs: ["1 in 20", "1 in 10", "2 in 10", "3 in 10", "5 in 10"],
+    resLabel: "You can pay per lead", upTo: "up to", from: "from", empty: "Enter your average order value and the result shows up here.",
+    buyerLabel: "Per customer", testLabel: "Budget for a test week",
+    explain: "{check} × {share} = {buyer} per customer. {conv} leads buy, so one lead can cost up to {lead}. A test needs a budget for at least 3 such leads a day for a week: from {test}.",
+    note: "This is the upper limit. The real cost per lead shows up in the first week of ads.",
+    formTitle: "Can you get leads at this price?",
+    formText: "Leave your niche and contact details. I'll look at your numbers and tell you straight whether it's realistic in your niche and where to start. Free, and I reply myself within a day.",
+    submit: "Send my numbers", sending: "Sending…",
+    wa: "Or message me on WhatsApp",
+    waMsg: "Hi! I used the calculator on your site: average order value {check}, I can pay up to {lead} per lead. Can I get leads at this price?",
+    waMsgEmpty: "Hi! I'd like to work out how much I can pay per lead.",
+    ok: "Got your numbers. I'll reply within a day on WhatsApp or Telegram.",
+    error: "The request didn't go through. Message me directly",
+    errorLink: "on WhatsApp",
+    whoTitle: "Who runs the numbers",
+    who: "I'm Nijat, and I run Instagram and Facebook ads myself. Case studies with screenshots from the ad account are on the main page.",
+    casesLink: "See the case studies",
+    noscript: "The calculator needs JavaScript. Or message me on WhatsApp and we'll work it out together.",
+  },
   PRIVACY: {
     title: "Privacy policy",
     updated: "Updated November 29, 2026",

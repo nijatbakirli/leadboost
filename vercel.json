@@ -7,6 +7,8 @@
     { "source": "/kk", "destination": "/", "permanent": true },
     { "source": "/kk/:path*", "destination": "/", "permanent": true },
     { "source": "/en", "destination": "/en/", "permanent": true },
+    { "source": "/raschet", "destination": "/raschet/", "permanent": true },
+    { "source": "/en/calculator", "destination": "/en/calculator/", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true }
   ],
   "headers": [
