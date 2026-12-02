@@ -70,7 +70,7 @@ export const UI = {
     hero: {
       statusOnline: "На связи", statusOffline: "Отвечу утром",
       h1: ["Таргет в Instagram", "и Facebook:"], h1Mark: "запуск за 7 дней",
-      lead: "До запуска считаю, сколько можно платить за заявку, чтобы реклама окупалась. Веду рекламу сам, без менеджеров. Ещё TikTok, Google и сайты под рекламу.",
+      lead: "До запуска считаю, сколько можно платить за заявку, чтобы реклама окупалась. Веду рекламу сам, без менеджеров: Instagram, Facebook, Threads, TikTok и Google. Делаю и сайты под рекламу.",
       ctaPrimary: "Бесплатный разбор рекламы", ctaSecondary: "Тарифы и цены",
       reviewMsg: "Здравствуйте! Хочу бесплатный разбор рекламы.",
       proofLabel: "Скриншот из Meta Ads Manager", proofLink: "Как это сделано",
@@ -86,7 +86,7 @@ export const UI = {
     results: {
       pre: "Кейсы со скриншотами", mark: "из Meta Ads",
       sub: "Шесть бизнесов из разных ниш. Цифры со скриншотов как есть, названия брендов скрыты по договорённости с клиентами.",
-      before: "Задача", did: "Что сделал", stepKeys: ["Объявления", "Настройка", "После клика"], more: "Ещё результаты", showShots: "Скриншот",
+      before: "Задача", did: "Что сделал", stepKeys: ["Объявления", "Настройка", "После клика"], more: "Другие результаты", showShots: "Скриншот",
       note: "Цена переписки зависит от ниши, оффера и бюджета, поэтому одинаковых цифр не обещаю.",
       zoom: "Открыть скриншот крупно", close: "Закрыть", source: "Скриншот из Meta Ads Manager",
     },
@@ -153,7 +153,7 @@ export const UI = {
     hero: {
       statusOnline: "Online", statusOffline: "Will reply in the morning",
       h1: ["Instagram and", "Facebook ads:"], h1Mark: "live in 7 days",
-      lead: "Before launch I work out how much you can pay per lead for the ads to pay off. I run the ads myself, with no managers. Also TikTok, Google and websites made for ads.",
+      lead: "Before launch I work out how much you can pay per lead for the ads to pay off. I run the ads myself, with no managers: Instagram, Facebook, Threads, TikTok and Google. I build websites made for ads, too.",
       ctaPrimary: "Free review of your ads", ctaSecondary: "Plans and pricing",
       reviewMsg: "Hi! I'd like a free review of my ads.",
       proofLabel: "Meta Ads Manager screenshot", proofLink: "How it was done",
@@ -169,7 +169,7 @@ export const UI = {
     results: {
       pre: "Cases with screenshots", mark: "from Meta Ads",
       sub: "Six businesses from different niches. Numbers from the screenshots as they are; brand names hidden by agreement with clients.",
-      before: "The task", did: "What I did", stepKeys: ["Ads", "Setup", "After the click"], more: "More results", showShots: "Screenshot",
+      before: "The task", did: "What I did", stepKeys: ["Ads", "Setup", "After the click"], more: "Other results", showShots: "Screenshot",
       note: "Cost per conversation depends on the niche, the offer and the budget, so I don't promise the same numbers.",
       zoom: "Open the screenshot", close: "Close", source: "Meta Ads Manager screenshot",
     },

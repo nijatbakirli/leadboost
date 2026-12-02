@@ -120,7 +120,7 @@ const budgetCard = (w, pos, what = "Переписки") => `<div class="bin" st
 const WA = CONTACTS.whatsappNumber;
 const CARD = {
   line1: "Таргетированная реклама", line2: "в Instagram и Facebook",
-  extra: "Ещё Threads, TikTok и Google. Сайты под рекламу.",
+  extra: "Threads · TikTok · Google · Сайты под рекламу",
   qr: `https://wa.me/${WA}`, qrLabel: "Чат в WhatsApp",
   name: "Ниджат", role: "Таргетолог, веду рекламу сам",
   phone: `+${WA.slice(0, 3)} ${WA.slice(3, 5)} ${WA.slice(5, 8)} ${WA.slice(8, 10)} ${WA.slice(10)}`,
@@ -175,7 +175,7 @@ ${sig({ left: 60, right: 60, bottom: 72, size: 24, act: "Написать" })}`,
     html: `<div class="tile bx" style="left:275px;top:60px;width:630px;height:340px;padding:30px 36px">
  <div style="display:flex;justify-content:space-between;align-items:center">${logo(26)}<span class="lbl" style="font-size:13px;color:#0F1216">targetpro.studio</span></div>
  <div class="h" style="font-size:46px;line-height:55px;margin-top:30px"><div>Таргет в Instagram</div><div>и Facebook:</div><div class="hm">${mark("запуск за 7 дней")}</div></div>
- <div class="body" style="font-size:18px;margin-top:18px">Ещё Threads, TikTok и Google. Сайты под рекламу.</div>
+ <div class="body" style="font-size:18px;margin-top:18px">Threads · TikTok · Google · Сайты под рекламу</div>
 </div>
 <div class="tile bx" style="left:445px;top:420px;width:220px;height:144px;padding:24px 26px">${stat("240+", "кампаний", 46)}</div>
 <div class="tile bx" style="left:685px;top:420px;width:220px;height:144px;padding:24px 26px">${stat("5 100+", "переписок в кейсах", 46)}</div>
@@ -193,7 +193,7 @@ ${sig({ left: 60, right: 60, bottom: 72, size: 24, act: "Написать" })}`,
     html: `<div class="tile bx" style="left:120px;top:80px;width:1030px;height:500px;padding:44px 50px">
  <div style="display:flex;justify-content:space-between;align-items:center">${logo(48)}<span class="lbl" style="font-size:20px;color:#0F1216">targetpro.studio</span></div>
  <div class="h" style="font-size:74px;line-height:88px;margin-top:40px"><div>Таргет в Instagram</div><div>и Facebook:</div><div class="hm">${mark("запуск за 7 дней")}</div></div>
- <div class="body" style="font-size:28px;margin-top:22px">Ещё Threads, TikTok и Google. Сайты под рекламу.</div>
+ <div class="body" style="font-size:28px;margin-top:22px">Threads · TikTok · Google · Сайты под рекламу</div>
 </div>
 <div class="tile bx" style="left:120px;top:600px;width:505px;height:160px;padding:28px 36px">${stat("240+", "рекламных кампаний", 66)}</div>
 <div class="tile bx" style="left:645px;top:600px;width:505px;height:160px;padding:28px 36px">${stat("5 100+", "переписок в кейсах", 66)}</div>
@@ -263,7 +263,7 @@ ${sig({ left: 88, right: 88, bottom: 77, size: 40, act: "Смотри", ruleH: 1
    владелец: «баннеры для Facebook и Instagram»). В профиле Instagram места под баннер нет:
    его роль играют 3 закреплённых поста (верхний ряд сетки) и обложки актуального. Сетка
    профиля показывает посты 3:4, поэтому для Instagram 1080×1440; лента Facebook показывает
-   вертикаль до 4:5, поэтому те же посты ещё в 1080×1350. Сторис 1080×1920: сверху и снизу
+   вертикаль до 4:5, поэтому те же посты и в 1080×1350. Сторис 1080×1920: сверху и снизу
    по 250 px без важного (там имя профиля и поле ответа). Каждый пост читается сам по себе
    и вместе с соседями даёт ряд: кто я, доказательство, первый шаг. Одна жёлтая плашка на
    картинку, цифры только настоящие (раздел «Тексты» брендбука). */
@@ -276,7 +276,8 @@ const PINS = {
   who: `<div class="tile ft" style="flex:1;display:flex;flex-direction:column">
  <div class="lbl" style="font-size:22px">Таргетолог Ниджат</div>
  <div class="h" style="font-size:100px;line-height:120px;margin-top:auto"><div>Таргет в Instagram</div><div>и Facebook:</div><div class="hm">${mark("запуск за 7 дней")}</div></div>
- <div class="body" style="font-size:31px;line-height:1.4;margin-top:26px;color:#2E353D">Веду рекламу сам и до запуска считаю, сколько можно платить за заявку. Ещё Threads, TikTok и Google.</div>
+ <div class="body" style="font-size:31px;line-height:1.4;margin-top:26px;color:#2E353D">Веду рекламу сам и до запуска считаю, сколько можно платить за заявку.</div>
+ <div class="body" style="font-size:26px;margin-top:14px">Threads · TikTok · Google · Сайты под рекламу</div>
 </div>
 <div style="display:flex;gap:20px">
  <div class="tile ft" style="flex:1">${stat("240+", "кампаний", 80)}</div>
@@ -364,7 +365,7 @@ try {
      300 dpi для просмотра. Фон белый: в печати это сама бумага, без краски.
      02.12.2026 (проверка бренда командой): на обороте появились имя, WhatsApp и
      первый шаг (бесплатный разбор по скриншоту), QR ведёт в чат WhatsApp: сайт
-     ещё не опубликован, а чат работает сразу. Всё важное не ближе 5 мм к резу. */
+     пока не опубликован, а чат работает сразу. Всё важное не ближе 5 мм к резу. */
   const qr = execFileSync("python3", ["-c", `import io, sys, segno
 q = segno.make(sys.argv[1], error="m"); b = io.BytesIO()
 q.save(b, kind="svg", border=0, dark="#0F1216", light=None, xmldecl=False, omitsize=True)
