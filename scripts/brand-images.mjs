@@ -1,8 +1,8 @@
 /* ============================================================
    Картинки брендбука TARGET PRO: примеры слайдов карусели,
-   обложка Facebook, обложка WhatsApp Business, обложка Reels.
+   обложка Facebook, обложка WhatsApp Business, обложка Reels, визитка.
    Брендбук: артефакт Design System «TARGET PRO»; там эти файлы
-   лежат в разделе Assets (Banners, Carousel, Reels).
+   лежат в разделе Assets (Banners, Carousel, Reels, Print).
 
    Запуск: NODE_PATH=$(npm root -g) node scripts/brand-images.mjs <папка>
    (нужен Playwright с Chromium и Python с Pillow, как для og-images).
@@ -21,6 +21,14 @@
    городов. ROAS 310% нигде нет: скриншота к нему нет (решение 28.11.2026).
    Аватары и логотипы для соцсетей собирает scripts/social-kit.mjs.
 
+   Проверка бренда командой 02.12.2026: в примерах слова «заявка» (оставил
+   контакт) и «переписка» (написал в чат) больше не путаются (у «Новой заявки»
+   значок формы, а не WhatsApp; в карусели «Почему перестали писать»), на
+   обложке Reels вместо условных 86 заявок настоящий кейс мебели (22 заявки
+   по $0,65 за первые 3 дня, скриншот в кейсах сайта). Здесь же визитка: PDF
+   для типографии и PNG, на обороте имя, WhatsApp, QR в чат и бесплатный
+   разбор по скриншоту (нужен Python с segno: pip install segno).
+
    Правила те же, что на сайте с 18.11.2026 (решение владельца):
    светлая основа, бумага с сеткой 60px, плашка мазком маркера (те же
    картинки .hl-a/b/c из styles.css, тот же выбор варианта по тексту),
@@ -33,6 +41,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
+import { CONTACTS } from "../src/config.js";
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -60,10 +69,12 @@ const css = fs.readFileSync(path.join(ROOT, "src/styles.css"), "utf8");
 const hlCss = css.slice(css.indexOf("@property --hlp"), css.indexOf("/* моно-лейбл капсом"));
 const logoSvg = fs.readFileSync(path.join(ROOT, "img/logo.svg"), "utf8").replace(/width="\d+" height="\d+"/, "");
 const logo = (h) => `<span class="logo" style="height:${h}px">${logoSvg}</span>`;
-const waIcon = "data:image/webp;base64," + fs.readFileSync(path.join(ROOT, "img/icons/social/whatsapp.webp")).toString("base64");
 const arrow = (s, c = "#0F1216") => `<svg width="${s * 1.2}" height="${s}" viewBox="0 0 24 20"><path d="M0 10h21M13 2l8 8-8 8" fill="none" stroke="${c}" stroke-width="2.6"/></svg>`;
 const arrowUp = (s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20"><path d="M3 17L17 3M6 3h11v11" fill="none" stroke="${c}" stroke-width="2.4"/></svg>`;
-const play = (s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20"><path d="M5 2.5v15l12.5-7.5z" fill="${c}"/></svg>`;
+/* значок формы заявки в уведомлении «Новая заявка» (лист с полями): заявка =
+   человек оставил контакт в форме; значок WhatsApp только у переписок */
+const formIcon = `<svg width="22" height="22" viewBox="0 0 22 22"><rect x="4" y="2.5" width="14" height="17" rx="2" fill="none" stroke="#FFFFFF" stroke-width="2"/><path d="M7.5 8h7M7.5 11.5h7M7.5 15h4" stroke="#FFFFFF" stroke-width="2"/></svg>`;
+const play = (s, c) =>`<svg width="${s}" height="${s}" viewBox="0 0 20 20"><path d="M5 2.5v15l12.5-7.5z" fill="${c}"/></svg>`;
 
 const base = `${faces.join("")}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -96,12 +107,25 @@ const SHOT = pathToFileURL(path.join(ROOT, "img/results/meta-4617-conversations.
 const topbar = (n) => `<div style="position:absolute;left:60px;top:62px">${logo(34)}</div><div class="lbl" style="position:absolute;right:60px;top:64px;font-size:24px;line-height:34px;color:#0F1216">${n}</div>`;
 /* цифра и подпись в маленькой плитке */
 const stat = (big, cap, size) => `<div class="h" style="font-size:${size}px;line-height:1">${big}</div><div class="lbl" style="font-size:${Math.round(size * 0.27)}px;margin-top:10px">${cap}</div>`;
-/* мини-карточка «Бюджет уходит / Заявки 0», как на обложке Reels */
-const budgetCard = (w, pos) => `<div class="bin" style="position:absolute;${pos};width:${w}px;padding:20px 22px">
+/* мини-карточка «Бюджет уходит / Переписки 0»: хук примера про тех, кто перестал
+   писать, поэтому здесь переписки (заявка = оставил контакт, переписка = написал) */
+const budgetCard = (w, pos, what = "Переписки") => `<div class="bin" style="position:absolute;${pos};width:${w}px;padding:20px 22px">
  <div class="lbl" style="font-size:14px">Бюджет</div><div class="h" style="font-size:36px;line-height:1.1">Уходит</div>
  <svg width="${w - 44}" height="40" viewBox="0 0 ${w - 44} 40" style="display:block;margin:8px 0 12px"><path d="M2 36L${(w - 44) * 0.25} 30 ${(w - 44) * 0.48} 22 ${(w - 44) * 0.7} 14 ${w - 46} 4" fill="none" stroke="#0F1216" stroke-width="3"/></svg>
- <div class="lbl" style="font-size:14px">Заявки</div><div class="h" style="font-size:36px;line-height:1.1">0</div>
+ <div class="lbl" style="font-size:14px">${what}</div><div class="h" style="font-size:36px;line-height:1.1">0</div>
  <svg width="${w - 44}" height="10" viewBox="0 0 ${w - 44} 10" style="display:block;margin-top:8px"><path d="M2 5H${w - 46}" stroke="#6B7480" stroke-width="3" stroke-dasharray="8 8"/></svg></div>`;
+
+/* тексты визитки; номер тот же, что на кнопках сайта (CONTACTS в src/config.js) */
+const WA = CONTACTS.whatsappNumber;
+const CARD = {
+  line1: "Таргетированная реклама", line2: "в Instagram и Facebook",
+  extra: "Ещё Threads, TikTok и Google. Сайты под рекламу.",
+  qr: `https://wa.me/${WA}`, qrLabel: "Чат в WhatsApp",
+  name: "Ниджат", role: "Таргетолог, веду рекламу сам",
+  phone: `+${WA.slice(0, 3)} ${WA.slice(3, 5)} ${WA.slice(5, 8)} ${WA.slice(8, 10)} ${WA.slice(10)}`,
+  site: "targetpro.studio",
+  offer: "Пришли скриншот рекламного кабинета: бесплатно скажу, что бы поправил.",
+};
 
 const IMAGES = {
   /* обложка карусели: бенто, хук на мазке, мини-карточка и три причины */
@@ -109,7 +133,7 @@ const IMAGES = {
     w: 1080, h: 1350,
     html: `${topbar("01 / 06")}
 <div class="tile bx" style="left:60px;top:140px;width:960px;height:700px">
- <div class="lbl" style="font-size:22px">Почему пропали заявки</div>
+ <div class="lbl" style="font-size:22px">Почему перестали писать</div>
  ${budgetCard(300, "right:32px;top:32px")}
  <div class="h" style="position:absolute;left:40px;bottom:40px;font-size:100px;line-height:120px">
   <div>Раньше писали</div><div>каждый день,</div><div class="hm">${mark("а теперь тишина")}</div></div>
@@ -188,7 +212,7 @@ ${sig({ left: 60, right: 60, bottom: 72, size: 24, act: "Написать" })}`,
 .in{background:#F3F3EE;border-radius:18px}
 .note{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#FFFFFF;border:2px solid #E3E4DF;border-radius:16px}
 .ic{width:40px;height:40px;border-radius:50%;background:#0F1216;display:grid;place-items:center;flex:0 0 auto}
-.ic i{width:22px;height:22px;background:#FFFFFF;-webkit-mask:url(${waIcon}) center/contain no-repeat;mask:url(${waIcon}) center/contain no-repeat}
+.ic svg{display:block}
 .nt{font-family:Inter;font-weight:600;font-size:20px;line-height:1.2}.ns{font-family:Inter;font-weight:500;font-size:16px;color:#6B7480;margin-top:3px}
 .cr{height:118px;border-radius:14px;background:#F3F3EE;position:relative;display:flex;align-items:flex-end;padding:10px;font-family:JBM;font-weight:700;font-size:16px;text-transform:uppercase;color:#6B7480}
 .cr.lead{outline:3px solid #0F1216;outline-offset:-3px;background:#FFFFFF;color:#0F1216}
@@ -209,14 +233,14 @@ ${sig({ left: 60, right: 60, bottom: 72, size: 24, act: "Написать" })}`,
    <div>Реклама</div><div>крутится,</div><div class="hm">${mark("а заявок нет")}</div></div>
  </div>
  <div class="tile t" style="grid-column:span 6;height:260px">
-  <div class="lbl" style="font-size:16px;margin-bottom:16px">Заявки приходят</div>
-  <div class="note"><span class="ic"><i></i></span><span><div class="nt">Новая заявка</div><div class="ns">Кухня 3 м, нужен расчёт</div></span></div>
-  <div class="note" style="margin-top:10px;opacity:.45"><span class="ic"><i></i></span><span><div class="nt">Новая заявка</div><div class="ns">Шкаф-купе, когда замер?</div></span></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="lbl" style="font-size:16px">Заявки приходят</span><span class="pill" style="font-size:12px;padding:5px 9px">Условный пример</span></div>
+  <div class="note"><span class="ic">${formIcon}</span><span><div class="nt">Новая заявка</div><div class="ns">Кухня 3 м, нужен расчёт</div></span></div>
+  <div class="note" style="margin-top:10px;opacity:.45"><span class="ic">${formIcon}</span><span><div class="nt">Новая заявка</div><div class="ns">Шкаф-купе, когда замер?</div></span></div>
  </div>
  <div class="tile t" style="grid-column:span 6;height:260px">
-  <div class="lbl" style="font-size:16px">За месяц</div>
-  <div style="display:flex;align-items:flex-end;gap:18px;margin-top:6px"><div class="h" style="font-size:120px;line-height:1">86</div><div style="padding-bottom:12px"><div class="h" style="font-size:30px;line-height:1">Заявок</div><div class="body" style="font-size:17px;margin-top:6px">с рекламы</div></div></div>
-  <div style="margin-top:14px"><span class="pill">Условный пример</span></div>
+  <div class="lbl" style="font-size:16px">Кейс: мебель на заказ</div>
+  <div style="display:flex;align-items:flex-end;gap:18px;margin-top:6px"><div class="h" style="font-size:120px;line-height:1">22</div><div style="padding-bottom:12px"><div class="h" style="font-size:30px;line-height:1">Заявки</div><div class="body" style="font-size:17px;margin-top:6px">по $0,65 с сайта</div></div></div>
+  <div class="lbl" style="font-size:14px;margin-top:14px">Первые 3 дня после запуска</div>
  </div>
  <div class="tile t" style="grid-column:span 8;height:240px">
   <div class="lbl" style="font-size:16px;margin-bottom:18px">Тестирую 4 креатива</div>
@@ -260,6 +284,70 @@ try {
     execFileSync("python3", ["-c", `from PIL import Image; im=Image.open(${JSON.stringify(png)}).convert("RGB"); im.save(${JSON.stringify(png)}, optimize=True)`]);
     fs.rmSync(file);
     console.log(path.relative(process.cwd(), png));
+  }
+
+  /* визитка 90×50 мм, PDF для типографии с вылетами по 3 мм (лист 96×56 мм) и PNG
+     300 dpi для просмотра. Фон белый: в печати это сама бумага, без краски.
+     02.12.2026 (проверка бренда командой): на обороте появились имя, WhatsApp и
+     первый шаг (бесплатный разбор по скриншоту), QR ведёт в чат WhatsApp: сайт
+     ещё не опубликован, а чат работает сразу. Всё важное не ближе 5 мм к резу. */
+  const qr = execFileSync("python3", ["-c", `import io, sys, segno
+q = segno.make(sys.argv[1], error="m"); b = io.BytesIO()
+q.save(b, kind="svg", border=0, dark="#0F1216", light=None, xmldecl=False, omitsize=True)
+print(b.getvalue().decode())`, CARD.qr]).toString().replace("<svg ", '<svg style="width:100%;height:100%;display:block" ');
+  const cardCss = `${faces.join("")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:96mm;height:56mm;background:#FFFFFF;overflow:hidden;color:#0F1216}
+.a{position:absolute}
+.logo{display:block}.logo svg{height:100%;width:auto;display:block}
+.lbl{font-family:JBM;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5C6570}
+.h{font-family:Oswald;font-weight:700;text-transform:uppercase;letter-spacing:-.005em}
+.t{font-family:Inter;font-weight:500;line-height:1.35}`;
+  const CARDS = {
+    TARGET_PRO_card_front: `<div class="a" style="left:8mm;top:8mm;height:6.4mm"><span class="logo" style="height:6.4mm">${logoSvg}</span></div>
+<div class="a" style="left:8mm;bottom:8mm">
+ <div class="t" style="font-size:9.5pt">${CARD.line1}<br>${CARD.line2}</div>
+ <div class="t" style="font-size:7pt;color:#5C6570;margin-top:1.4mm">${CARD.extra}</div></div>`,
+    TARGET_PRO_card_back: `<div class="a" style="left:8mm;top:11mm;width:24mm;height:24mm">${qr}</div>
+<div class="a lbl" style="left:8mm;top:37mm;width:24mm;font-size:5.2pt;text-align:center">${CARD.qrLabel}</div>
+<div class="a" style="left:38mm;top:10.5mm;right:8mm">
+ <div class="h" style="font-size:15pt;line-height:1.1">${CARD.name}</div>
+ <div class="t" style="font-size:7.5pt;color:#5C6570;margin-top:.6mm">${CARD.role}</div>
+ <div class="lbl" style="font-size:5.5pt;margin-top:3.6mm">WhatsApp</div>
+ <div class="t" style="font-size:9.5pt;font-weight:600;margin-top:.4mm">${CARD.phone}</div>
+ <div class="lbl" style="font-size:8pt;color:#0F1216;margin-top:2.2mm;letter-spacing:.02em;text-transform:none">${CARD.site}</div>
+ <div class="t" style="font-size:6.6pt;color:#5C6570;margin-top:3mm">${CARD.offer}</div></div>`,
+  };
+  for (const [name, body] of Object.entries(CARDS)) {
+    const html = `<!doctype html><html><head><meta charset="utf-8"><style>${cardCss}</style></head><body>${body}</body></html>`;
+    const file = path.join(OUT, `${name}.html`);
+    fs.writeFileSync(file, html);
+    const p = await browser.newPage({ viewport: { width: 363, height: 212 }, deviceScaleFactor: 300 / 96 });
+    await p.goto(pathToFileURL(file).href); /* шрифты грузятся с file://, поэтому страница тоже из файла */
+    await p.evaluate(() => document.fonts.ready);
+    const missing = await p.evaluate(async () => {
+      const fonts = ["700 10px Oswald", "700 10px JBM", "500 10px Inter", "600 10px Inter"];
+      await Promise.all(fonts.map((f) => document.fonts.load(f, "Ниджат WhatsApp")));
+      return fonts.filter((f) => !document.fonts.check(f, "Ниджат WhatsApp"));
+    });
+    if (missing.length) throw new Error(`${name}: не загрузились шрифты ${missing.join(", ")}`);
+    /* проверка: всё внутри безопасного поля (5 мм от реза = 8 мм от края листа) */
+    const bad = await p.evaluate(() => {
+      const mm = 96 / 25.4, out = [];
+      for (const e of document.querySelectorAll("body *")) {
+        if (e.closest("svg") && e.tagName !== "svg") continue;
+        const r = e.getBoundingClientRect();
+        if (!r.width) continue;
+        if (r.left < 8 * mm - .5 || r.top < 8 * mm - .5 || r.right > 88 * mm + .5 || r.bottom > 48 * mm + .5) out.push(`${e.textContent.trim().slice(0, 24) || e.tagName} (${(r.left / mm).toFixed(1)}..${(r.right / mm).toFixed(1)} × ${(r.top / mm).toFixed(1)}..${(r.bottom / mm).toFixed(1)} мм)`);
+      }
+      return out;
+    });
+    if (bad.length) throw new Error(`${name}: выходит из безопасного поля: ${bad.join("; ")}`);
+    await p.pdf({ path: path.join(OUT, `${name}.pdf`), width: "96mm", height: "56mm", printBackground: true, pageRanges: "1" });
+    await p.screenshot({ path: path.join(OUT, `${name}.png`) });
+    await p.close();
+    fs.rmSync(file);
+    console.log(path.relative(process.cwd(), path.join(OUT, `${name}.pdf`)), "+ .png");
   }
 } finally {
   await browser.close();
