@@ -49,11 +49,22 @@ export function useClockStatus(workHours, timeZone) {
     return () => clearInterval(id);
   }, []);
   if (!now) return { online: null };
-  let hour = now.getHours();
+  return { online: isWorkTime(now, workHours, timeZone) };
+}
+
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+/** Рабочее ли время: часы по дням недели (WORK_HOURS в config.js, 0 = воскресенье),
+ *  день и час берутся в часовом поясе владельца. */
+export function isWorkTime(date, workHours, timeZone) {
+  let hour = date.getHours(), day = date.getDay();
   try {
-    hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone }).format(now));
+    const parts = new Intl.DateTimeFormat("en-US", { weekday: "short", hour: "2-digit", hourCycle: "h23", timeZone }).formatToParts(date);
+    const h = Number(parts.find((p) => p.type === "hour")?.value);
+    const d = WEEKDAYS.indexOf(parts.find((p) => p.type === "weekday")?.value);
+    if (Number.isFinite(h) && d >= 0) { hour = h; day = d; }
   } catch { /* старый браузер без часовых поясов: берём местное время */ }
-  return { online: hour >= workHours.from && hour < workHours.to };
+  const today = workHours[day];
+  return !!today && hour >= today.from && hour < today.to;
 }
 
 /** true после первого рендера в браузере (для всего, что зависит от времени). */
