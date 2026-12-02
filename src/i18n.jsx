@@ -120,7 +120,7 @@ export const UI = {
     faq: { pre: "Частые вопросы", more: "Не нашёл свой вопрос? Напиши, отвечу сам.", moreBtn: "Спросить в WhatsApp" },
     contact: {
       pre: "Напиши, отвечу сам", mark: "в течение дня",
-      intro: "Я Ниджат, веду рекламу сам. Расскажи, чем занимаешься и что сейчас с рекламой, отвечу по делу.",
+      intro: "Веду рекламу сам, без менеджеров. Расскажи, чем занимаешься и что сейчас с рекламой, отвечу по делу.",
       fastLabel: "Быстрее всего", fastText: "Пиши в WhatsApp, Telegram или в директ Instagram.",
       offer: "Уже есть реклама? Пришли скрин своего рекламного кабинета, бесплатно скажу, что бы я поправил.",
       note: (left) => left > 0
@@ -143,7 +143,7 @@ export const UI = {
     footer: {
       linksLabel: "Ссылки", contactsLabel: "Связь", statusLabel: "Статус",
       online: "на связи, отвечаю быстро", offline: "сейчас не на связи, отвечу утром",
-      copyright: "© 2026 TARGET PRO · Ниджат", brandCta: "Написать", privacy: "Политика конфиденциальности",
+      copyright: "© 2026 TARGET PRO", brandCta: "Написать", privacy: "Политика конфиденциальности",
     },
   },
 
@@ -203,7 +203,7 @@ export const UI = {
     faq: { pre: "Common questions", more: "Didn't find your question? Message me, I reply myself.", moreBtn: "Ask on WhatsApp" },
     contact: {
       pre: "Message me, I'll reply myself", mark: "within a day",
-      intro: "I'm Nijat, and I run the ads myself. Tell me what you do and where your ads stand now, and I'll reply with specifics.",
+      intro: "I run the ads myself, with no managers. Tell me what you do and where your ads stand now, and I'll reply with specifics.",
       fastLabel: "Fastest", fastText: "Message me on WhatsApp, Telegram or Instagram DM.",
       offer: "Already running ads? Send a screenshot of your ad account and I'll tell you what I'd fix, free.",
       note: (left) => left > 0
@@ -226,7 +226,7 @@ export const UI = {
     footer: {
       linksLabel: "Links", contactsLabel: "Contact", statusLabel: "Status",
       online: "online, quick replies", offline: "offline now, will reply in the morning",
-      copyright: "© 2026 TARGET PRO · Nijat", brandCta: "Message me", privacy: "Privacy policy",
+      copyright: "© 2026 TARGET PRO", brandCta: "Message me", privacy: "Privacy policy",
     },
   },
 };

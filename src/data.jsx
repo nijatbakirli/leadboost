@@ -276,7 +276,7 @@ const ru = {
     error: "Заявка не отправилась. Напиши мне напрямую",
     errorLink: "в WhatsApp",
     whoTitle: "Кто считает",
-    who: "Я Ниджат, веду рекламу в Instagram и Facebook сам. На главной странице кейсы со скриншотами из рекламного кабинета.",
+    who: "Веду рекламу в Instagram и Facebook сам, без менеджеров. На главной странице кейсы со скриншотами из рекламного кабинета.",
     casesLink: "Смотреть кейсы",
     noscript: "Калькулятор работает с включённым JavaScript. Или напиши мне в WhatsApp, посчитаем вместе.",
     /* блоки ниже формы (02.12.2026): что будет после заявки, кейс мебели из CASES
@@ -542,7 +542,7 @@ const en = {
     error: "The request didn't go through. Message me directly",
     errorLink: "on WhatsApp",
     whoTitle: "Who runs the numbers",
-    who: "I'm Nijat, and I run Instagram and Facebook ads myself. Case studies with screenshots from the ad account are on the main page.",
+    who: "I run Instagram and Facebook ads myself, with no managers. Case studies with screenshots from the ad account are on the main page.",
     casesLink: "See the case studies",
     noscript: "The calculator needs JavaScript. Or message me on WhatsApp and we'll work it out together.",
     afterTitle: "What happens after you send it",

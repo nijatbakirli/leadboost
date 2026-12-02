@@ -26,7 +26,7 @@
    значок формы, а не WhatsApp; в карусели «Почему перестали писать»), на
    обложке Reels вместо условных 86 заявок настоящий кейс мебели (22 заявки
    по $0,65 за первые 3 дня, скриншот в кейсах сайта). Здесь же визитка: PDF
-   для типографии и PNG, на обороте имя, WhatsApp, QR в чат и бесплатный
+   для типографии и PNG, на обороте «Таргетолог», WhatsApp, QR в чат и бесплатный
    разбор по скриншоту (нужен Python с segno: pip install segno).
 
    Правила те же, что на сайте с 18.11.2026 (решение владельца):
@@ -116,13 +116,14 @@ const budgetCard = (w, pos, what = "Переписки") => `<div class="bin" st
  <div class="lbl" style="font-size:14px">${what}</div><div class="h" style="font-size:36px;line-height:1.1">0</div>
  <svg width="${w - 44}" height="10" viewBox="0 0 ${w - 44} 10" style="display:block;margin-top:8px"><path d="M2 5H${w - 46}" stroke="#6B7480" stroke-width="3" stroke-dasharray="8 8"/></svg></div>`;
 
-/* тексты визитки; номер тот же, что на кнопках сайта (CONTACTS в src/config.js) */
+/* тексты визитки; номер тот же, что на кнопках сайта (CONTACTS в src/config.js).
+   Имени владельца нет нигде (решение владельца 02.12.2026): на обороте «Таргетолог» */
 const WA = CONTACTS.whatsappNumber;
 const CARD = {
   line1: "Таргетированная реклама", line2: "в Instagram и Facebook",
   extra: "Threads · TikTok · Google · Сайты под рекламу",
   qr: `https://wa.me/${WA}`, qrLabel: "Чат в WhatsApp",
-  name: "Ниджат", role: "Таргетолог, веду рекламу сам",
+  name: "Таргетолог", role: "Веду рекламу сам, без менеджеров",
   phone: `+${WA.slice(0, 3)} ${WA.slice(3, 5)} ${WA.slice(5, 8)} ${WA.slice(8, 10)} ${WA.slice(10)}`,
   site: "targetpro.studio",
   offer: "Пришли скриншот рекламного кабинета: бесплатно скажу, что бы поправил.",
@@ -274,7 +275,7 @@ ${sig({ left: 60, right: 60, bottom: padBottom, size: 24, act: "Написать
 const PINS = {
   /* 1: кто я и что делаю, фирменная строка */
   who: `<div class="tile ft" style="flex:1;display:flex;flex-direction:column">
- <div class="lbl" style="font-size:22px">Таргетолог Ниджат</div>
+ <div class="lbl" style="font-size:22px">Частный таргетолог</div>
  <div class="h" style="font-size:100px;line-height:120px;margin-top:auto"><div>Таргет в Instagram</div><div>и Facebook:</div><div class="hm">${mark("запуск за 7 дней")}</div></div>
  <div class="body" style="font-size:31px;line-height:1.4;margin-top:26px;color:#2E353D">Веду рекламу сам и до запуска считаю, сколько можно платить за заявку.</div>
  <div class="body" style="font-size:26px;margin-top:14px">Threads · TikTok · Google · Сайты под рекламу</div>
@@ -363,7 +364,7 @@ try {
 
   /* визитка 90×50 мм, PDF для типографии с вылетами по 3 мм (лист 96×56 мм) и PNG
      300 dpi для просмотра. Фон белый: в печати это сама бумага, без краски.
-     02.12.2026 (проверка бренда командой): на обороте появились имя, WhatsApp и
+     02.12.2026 (проверка бренда командой): на обороте появились «Таргетолог», WhatsApp и
      первый шаг (бесплатный разбор по скриншоту), QR ведёт в чат WhatsApp: сайт
      пока не опубликован, а чат работает сразу. Всё важное не ближе 5 мм к резу. */
   const qr = execFileSync("python3", ["-c", `import io, sys, segno
@@ -402,8 +403,8 @@ html,body{width:96mm;height:56mm;background:#FFFFFF;overflow:hidden;color:#0F121
     await p.evaluate(() => document.fonts.ready);
     const missing = await p.evaluate(async () => {
       const fonts = ["700 10px Oswald", "700 10px JBM", "500 10px Inter", "600 10px Inter"];
-      await Promise.all(fonts.map((f) => document.fonts.load(f, "Ниджат WhatsApp")));
-      return fonts.filter((f) => !document.fonts.check(f, "Ниджат WhatsApp"));
+      await Promise.all(fonts.map((f) => document.fonts.load(f, "Таргетолог WhatsApp")));
+      return fonts.filter((f) => !document.fonts.check(f, "Таргетолог WhatsApp"));
     });
     if (missing.length) throw new Error(`${name}: не загрузились шрифты ${missing.join(", ")}`);
     /* проверка: всё внутри безопасного поля (5 мм от реза = 8 мм от края листа) */
