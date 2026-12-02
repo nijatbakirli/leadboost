@@ -517,7 +517,7 @@ html[data-theme="dark"] .theme-sw i { background: #0F1216; transform: translateX
 .hero-stat { grid-row: 2; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 24px 22px; }
 .stat-a { grid-column: 9 / span 2; }
 .stat-b { grid-column: 11 / span 2; }
-/* «310%» помещается в узкую плитку и на 981px, и на широких экранах */
+/* «5 100+» помещается в узкую плитку и на 981px, и на широких экранах */
 .stat-num { font-family: var(--f-display); font-weight: 700; color: var(--ink); font-size: clamp(34px, 3.4vw, 50px); line-height: 1; }
 .stat-cap { font-size: 15px; line-height: 1.35; color: var(--muted); }
 

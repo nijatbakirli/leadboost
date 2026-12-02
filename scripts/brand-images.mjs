@@ -10,11 +10,16 @@
    С 20.11.2026 (владелец: «слишком банально и по-детски», стиль и шрифты
    оставить, бенто-сетку и мазок на ключевых словах тоже) обложки и примеры
    каруселей собраны бенто-сеткой из плиток, как первый экран сайта и обложка
-   Reels: заголовок, настоящий скрин из кабинета, 240+ кампаний, ROAS 310%.
+   Reels: заголовок, настоящий скрин из кабинета, настоящие цифры.
 
-   Обложки Facebook и WhatsApp (решение владельца 18.11.2026): главное
-   реклама в Meta (мазок на «в Instagram и Facebook»), TikTok и Google
-   дополнительно, без привязки к странам и городам.
+   Обложки Facebook и WhatsApp переделаны 02.12.2026 (владелец: «убрать ROAS
+   310% во всех местах, переделать обложки»): заголовок как на первом экране
+   сайта («Таргет в Instagram и Facebook: запуск за 7 дней», мазок на «запуск
+   за 7 дней»), строкой ниже Threads, TikTok, Google и сайты, плитки 240+
+   кампаний и 5 100+ переписок в кейсах (как на сайте вместо ROAS), плитка
+   «Скриншот из Meta Ads Manager» с 4 617 переписок по $0,57. Без стран и
+   городов. ROAS 310% нигде нет: скриншота к нему нет (решение 28.11.2026).
+   Аватары и логотипы для соцсетей собирает scripts/social-kit.mjs.
 
    Правила те же, что на сайте с 18.11.2026 (решение владельца):
    светлая основа, бумага с сеткой 60px, плашка мазком маркера (те же
@@ -125,50 +130,53 @@ ${sig({ left: 60, right: 60, bottom: 72, size: 24, act: "Листай" })}`,
     w: 1080, h: 1350,
     html: `${topbar("02 / 06")}
 <div class="tile bx" style="left:60px;top:140px;width:960px;height:400px">
- <div class="lbl" style="font-size:22px">Из моего кабинета Meta</div>
+ <div class="lbl" style="font-size:22px">Скриншот из Meta Ads Manager</div>
  <div class="h" style="font-size:190px;line-height:1;margin-top:26px">4 617</div>
  <div class="h" style="font-size:60px;line-height:72px;margin-top:14px">Переписок ${mark("по $0,57")}</div>
 </div>
 <div class="tile bx" style="left:60px;top:560px;width:960px;height:480px">
- <div class="lbl" style="font-size:18px;margin-bottom:18px">Скрин отчёта Meta Ads Manager · весь период</div>
+ <div class="lbl" style="font-size:18px;margin-bottom:18px">Интернет-магазин текстиля · весь период</div>
  <img class="shot" src="${SHOT}" style="width:880px">
 </div>
 <div class="tile bx" style="left:60px;top:1060px;width:470px;height:130px;padding:26px 32px">${stat("$2 626", "потрачено", 56)}</div>
 <div class="tile bx" style="left:550px;top:1060px;width:470px;height:130px;padding:26px 32px">${stat("45 дней", "срок", 56)}</div>
 ${sig({ left: 60, right: 60, bottom: 72, size: 24, act: "Написать" })}`,
   },
-  /* обложка Facebook: бенто в центральных 1110px (265..1375), левый низ свободен под аватар */
+  /* обложка Facebook 1640×624: на компьютере видна целиком (820×312), на телефоне
+     только центральные 1110 px (265..1375), плитки с запасом 10 px (275..1365); слева внизу (x до 420, y от 440) лежит
+     аватар страницы, там пусто */
   "TARGET_PRO_facebook_cover_1640x624.png": {
     w: 1640, h: 624,
-    html: `<div class="tile bx" style="left:265px;top:60px;width:640px;height:340px;padding:32px 36px">
+    html: `<div class="tile bx" style="left:275px;top:60px;width:630px;height:340px;padding:30px 36px">
  <div style="display:flex;justify-content:space-between;align-items:center">${logo(26)}<span class="lbl" style="font-size:13px;color:#0F1216">targetpro.studio</span></div>
- <div class="h" style="font-size:44px;line-height:54px;margin-top:44px"><div>Таргетированная реклама</div><div class="hm">${mark("в Instagram и Facebook")}</div></div>
- <div class="body" style="font-size:18px;margin-top:20px">Ещё Threads, TikTok и Google. Сайты под рекламу.</div>
+ <div class="h" style="font-size:46px;line-height:55px;margin-top:30px"><div>Таргет в Instagram</div><div>и Facebook:</div><div class="hm">${mark("запуск за 7 дней")}</div></div>
+ <div class="body" style="font-size:18px;margin-top:18px">Ещё Threads, TikTok и Google. Сайты под рекламу.</div>
 </div>
-<div class="tile bx" style="left:525px;top:420px;width:180px;height:144px;padding:22px 24px">${stat("240+", "кампаний", 46)}</div>
-<div class="tile bx" style="left:725px;top:420px;width:180px;height:144px;padding:22px 24px">${stat("310%", "средний ROAS", 46)}</div>
-<div class="tile bx" style="left:925px;top:60px;width:450px;height:504px;padding:30px 32px;display:flex;flex-direction:column">
- <div class="lbl" style="font-size:14px">Из моего кабинета Meta</div>
+<div class="tile bx" style="left:445px;top:420px;width:220px;height:144px;padding:24px 26px">${stat("240+", "кампаний", 46)}</div>
+<div class="tile bx" style="left:685px;top:420px;width:220px;height:144px;padding:24px 26px">${stat("5 100+", "переписок в кейсах", 46)}</div>
+<div class="tile bx" style="left:925px;top:60px;width:440px;height:504px;padding:30px 32px;display:flex;flex-direction:column">
+ <div class="lbl" style="font-size:14px">Скриншот из Meta Ads Manager</div>
  <div class="h" style="font-size:104px;line-height:1;margin-top:18px">4 617</div>
  <div class="body" style="font-size:18px;margin-top:10px">переписок по $0,57 за 45 дней</div>
- <img class="shot" src="${SHOT}" style="width:386px;margin-top:auto">
+ <img class="shot" src="${SHOT}" style="width:372px;margin-top:auto">
 </div>`,
   },
-  /* обложка WhatsApp Business 16:9: бенто в верхних 2/3, низ свободен под имя и кнопки профиля */
+  /* обложка WhatsApp Business 16:9 (1920×1080): всё в верхних 70%, низ пустой под
+     аватар, имя и кнопки профиля; поля 120 px, чтобы и обрезка 1,91:1 ничего не задела */
   "TARGET_PRO_whatsapp_cover_1920x1080.png": {
     w: 1920, h: 1080,
-    html: `<div class="tile bx" style="left:160px;top:80px;width:960px;height:440px;padding:44px 48px">
- <div style="display:flex;justify-content:space-between;align-items:center">${logo(44)}<span class="lbl" style="font-size:18px;color:#0F1216">targetpro.studio</span></div>
- <div class="h" style="font-size:66px;line-height:80px;margin-top:58px"><div>Таргетированная реклама</div><div class="hm">${mark("в Instagram и Facebook")}</div></div>
- <div class="body" style="font-size:26px;margin-top:26px">Ещё Threads, TikTok и Google. Сайты под рекламу.</div>
+    html: `<div class="tile bx" style="left:120px;top:80px;width:1030px;height:500px;padding:44px 50px">
+ <div style="display:flex;justify-content:space-between;align-items:center">${logo(48)}<span class="lbl" style="font-size:20px;color:#0F1216">targetpro.studio</span></div>
+ <div class="h" style="font-size:74px;line-height:88px;margin-top:40px"><div>Таргет в Instagram</div><div>и Facebook:</div><div class="hm">${mark("запуск за 7 дней")}</div></div>
+ <div class="body" style="font-size:28px;margin-top:22px">Ещё Threads, TikTok и Google. Сайты под рекламу.</div>
 </div>
-<div class="tile bx" style="left:160px;top:540px;width:470px;height:160px;padding:28px 36px">${stat("240+", "рекламных кампаний", 64)}</div>
-<div class="tile bx" style="left:650px;top:540px;width:470px;height:160px;padding:28px 36px">${stat("310%", "средний ROAS", 64)}</div>
-<div class="tile bx" style="left:1140px;top:80px;width:620px;height:620px;padding:40px 44px;display:flex;flex-direction:column">
- <div class="lbl" style="font-size:18px">Из моего кабинета Meta</div>
- <div class="h" style="font-size:150px;line-height:1;margin-top:24px">4 617</div>
- <div class="body" style="font-size:24px;margin-top:12px">переписок по $0,57 за 45 дней</div>
- <img class="shot" src="${SHOT}" style="width:532px;margin-top:auto">
+<div class="tile bx" style="left:120px;top:600px;width:505px;height:160px;padding:28px 36px">${stat("240+", "рекламных кампаний", 66)}</div>
+<div class="tile bx" style="left:645px;top:600px;width:505px;height:160px;padding:28px 36px">${stat("5 100+", "переписок в кейсах", 66)}</div>
+<div class="tile bx" style="left:1170px;top:80px;width:630px;height:680px;padding:40px 44px;display:flex;flex-direction:column">
+ <div class="lbl" style="font-size:19px">Скриншот из Meta Ads Manager</div>
+ <div class="h" style="font-size:196px;line-height:1;margin-top:24px">4 617</div>
+ <div class="body" style="font-size:28px;margin-top:14px">переписок по $0,57 за 45 дней</div>
+ <img class="shot" src="${SHOT}" style="width:538px;margin-top:auto">
 </div>`,
   },
   /* обложка Reels 9:16: всё важное в центре 3:4 (y 240..1680), подпись ниже видна только во вкладке Reels */
