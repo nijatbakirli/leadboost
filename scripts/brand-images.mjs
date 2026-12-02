@@ -187,22 +187,26 @@ ${sig({ left: 60, right: 60, bottom: 72, size: 24, act: "Написать" })}`,
  <img class="shot" src="${SHOT}" style="width:372px;margin-top:auto">
 </div>`,
   },
-  /* обложка WhatsApp Business 16:9 (1920×1080): всё в верхних 70%, низ пустой под
-     аватар, имя и кнопки профиля; поля 120 px, чтобы и обрезка 1,91:1 ничего не задела */
+  /* обложка WhatsApp Business 16:9 (1920×1080). Как её показывает WhatsApp (скриншот
+     владельца 02.12.2026): видна полоса примерно y 117..962 (обрезка ~2,27:1), а аватар
+     стоит по центру снизу и закрывает круг с центром (960, 766) и радиусом ~312 px.
+     Поэтому заголовок полосой сверху (до y 420), плитки слева и справа от круга
+     (x до 600 и от 1320), середина под заголовком пустая. Видимую полосу и круг
+     рисует проверка WA_SAFE ниже */
   "TARGET_PRO_whatsapp_cover_1920x1080.png": {
     w: 1920, h: 1080,
-    html: `<div class="tile bx" style="left:120px;top:80px;width:1030px;height:500px;padding:44px 50px">
- <div style="display:flex;justify-content:space-between;align-items:center">${logo(48)}<span class="lbl" style="font-size:20px;color:#0F1216">targetpro.studio</span></div>
- <div class="h" style="font-size:74px;line-height:88px;margin-top:40px"><div>Таргет в Instagram</div><div>и Facebook:</div><div class="hm">${mark("запуск за 7 дней")}</div></div>
- <div class="body" style="font-size:28px;margin-top:22px">Threads · TikTok · Google · Сайты под рекламу</div>
+    html: `<div class="tile bx" style="left:120px;top:150px;width:1680px;height:270px;padding:34px 50px">
+ <div style="display:flex;justify-content:space-between;align-items:center">${logo(40)}<span class="lbl" style="font-size:20px;color:#0F1216">targetpro.studio</span></div>
+ <div class="h" style="font-size:66px;line-height:80px;margin-top:24px"><div>Таргет в Instagram и Facebook: ${mark("запуск за 7 дней")}</div></div>
+ <div class="body" style="font-size:26px;margin-top:12px">Threads · TikTok · Google · Сайты под рекламу</div>
 </div>
-<div class="tile bx" style="left:120px;top:600px;width:505px;height:160px;padding:28px 36px">${stat("240+", "рекламных кампаний", 66)}</div>
-<div class="tile bx" style="left:645px;top:600px;width:505px;height:160px;padding:28px 36px">${stat("5 100+", "переписок в кейсах", 66)}</div>
-<div class="tile bx" style="left:1170px;top:80px;width:630px;height:680px;padding:40px 44px;display:flex;flex-direction:column">
- <div class="lbl" style="font-size:19px">Скриншот из Meta Ads Manager</div>
- <div class="h" style="font-size:196px;line-height:1;margin-top:24px">4 617</div>
- <div class="body" style="font-size:28px;margin-top:14px">переписок по $0,57 за 45 дней</div>
- <img class="shot" src="${SHOT}" style="width:538px;margin-top:auto">
+<div class="tile bx" style="left:120px;top:444px;width:480px;height:213px;padding:34px 40px">${stat("240+", "рекламных кампаний", 100)}</div>
+<div class="tile bx" style="left:120px;top:677px;width:480px;height:213px;padding:34px 40px">${stat("5 100+", "переписок в кейсах", 100)}</div>
+<div class="tile bx" style="left:1320px;top:444px;width:480px;height:446px;padding:34px 40px;display:flex;flex-direction:column">
+ <div class="lbl" style="font-size:18px">Скриншот из Meta Ads Manager</div>
+ <div class="h" style="font-size:116px;line-height:1;margin-top:16px">4 617</div>
+ <div class="body" style="font-size:23px;margin-top:10px">переписок по $0,57 за 45 дней</div>
+ <img class="shot" src="${SHOT}" style="width:400px;margin-top:auto">
 </div>`,
   },
   /* обложка Reels 9:16: всё важное в центре 3:4 (y 240..1680), подпись ниже видна только во вкладке Reels */
