@@ -22,12 +22,12 @@ export const CONTACTS = {
   /* номер WhatsApp Business без «+» и пробелов: для ссылок с готовым текстом
      (кнопка «Бесплатный разбор рекламы» на первом экране, номер дал владелец 28.11.2026) */
   whatsappNumber: "994505291583",
-  instagram: "https://www.instagram.com/leadboost_agency/",
-  instagramHandle: "@leadboost_agency",
+  instagram: "https://www.instagram.com/targetprostudio/",
+  instagramHandle: "@targetprostudio",
   telegram: "https://t.me/leadboost_agency",
   telegramHandle: "@leadboost_agency",
   tiktok: "https://www.tiktok.com/@leadboost_agency",
-  threads: "https://www.threads.com/@leadboost_agency",
+  threads: "https://www.threads.com/@targetprostudio",
 };
 
 /* Честный счётчик: сколько мест РЕАЛЬНО свободно в этом месяце.
