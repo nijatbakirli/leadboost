@@ -97,6 +97,7 @@ body{--ink:#0F1216;--y-ink:#0F1216;position:relative;overflow:hidden;color:#0F12
 .dark{background:#0F1216;border-radius:28px}
 .shot{display:block;border-radius:14px}
 .li{display:flex;align-items:center;gap:18px;padding:16px 0;border-top:2px solid #E3E4DF;font-family:Inter;font-weight:600;font-size:28px;color:#0F1216}
+.ft{position:relative;padding:34px 40px;overflow:hidden;min-height:0}
 ${hlCss}`;
 
 const sig = ({ left, right, bottom, size, act, gap = 24, ruleH = 14, withArrow = false }) =>
@@ -258,6 +259,78 @@ ${sig({ left: 88, right: 88, bottom: 77, size: 40, act: "Смотри", ruleH: 1
   },
 };
 
+/* ---- Instagram и Facebook: закреплённые посты, сторис, обложки актуального (02.12.2026,
+   владелец: «баннеры для Facebook и Instagram»). В профиле Instagram места под баннер нет:
+   его роль играют 3 закреплённых поста (верхний ряд сетки) и обложки актуального. Сетка
+   профиля показывает посты 3:4, поэтому для Instagram 1080×1440; лента Facebook показывает
+   вертикаль до 4:5, поэтому те же посты ещё в 1080×1350. Сторис 1080×1920: сверху и снизу
+   по 250 px без важного (там имя профиля и поле ответа). Каждый пост читается сам по себе
+   и вместе с соседями даёт ряд: кто я, доказательство, первый шаг. Одна жёлтая плашка на
+   картинку, цифры только настоящие (раздел «Тексты» брендбука). */
+const pinPage = (body, padTop, padBottom) => `
+<div style="position:absolute;left:60px;right:60px;top:${padTop}px;display:flex;justify-content:space-between;align-items:center">${logo(36)}<span class="lbl" style="font-size:22px;color:#0F1216">targetpro.studio</span></div>
+<div class="col" style="position:absolute;left:60px;right:60px;top:${padTop + 76}px;bottom:${padBottom + 64}px;display:flex;flex-direction:column;gap:20px">${body}</div>
+${sig({ left: 60, right: 60, bottom: padBottom, size: 24, act: "Написать" })}`;
+const PINS = {
+  /* 1: кто я и что делаю, фирменная строка */
+  who: `<div class="tile ft" style="flex:1;display:flex;flex-direction:column">
+ <div class="lbl" style="font-size:22px">Таргетолог Ниджат</div>
+ <div class="h" style="font-size:100px;line-height:120px;margin-top:auto"><div>Таргет в Instagram</div><div>и Facebook:</div><div class="hm">${mark("запуск за 7 дней")}</div></div>
+ <div class="body" style="font-size:31px;line-height:1.4;margin-top:26px;color:#2E353D">Веду рекламу сам и до запуска считаю, сколько можно платить за заявку. Ещё Threads, TikTok и Google.</div>
+</div>
+<div style="display:flex;gap:20px">
+ <div class="tile ft" style="flex:1">${stat("240+", "кампаний", 80)}</div>
+ <div class="tile ft" style="flex:1">${stat("5 100+", "переписок в кейсах", 80)}</div>
+</div>`,
+  /* 2: доказательство, настоящий скриншот */
+  proof: `<div class="tile ft">
+ <div class="lbl" style="font-size:22px">Скриншот из Meta Ads Manager</div>
+ <div class="h" style="font-size:180px;line-height:1;margin-top:22px">4 617</div>
+ <div class="h" style="font-size:60px;line-height:72px;margin-top:12px">Переписок ${mark("по $0,57")}</div>
+</div>
+<div class="tile ft" style="flex:1;display:flex;flex-direction:column">
+ <div class="lbl" style="font-size:18px;margin-bottom:18px">Интернет-магазин текстиля · 45 дней</div>
+ <div style="flex:1;display:flex;align-items:center"><img class="shot" src="${SHOT}" style="width:100%"></div>
+</div>
+<div style="display:flex;gap:20px">
+ <div class="tile ft" style="flex:1;padding:24px 32px">${stat("$2 626", "потрачено", 56)}</div>
+ <div class="tile ft" style="flex:1;padding:24px 32px">${stat("5 100+", "переписок в кейсах", 56)}</div>
+</div>`,
+  /* 3: первый шаг, бесплатный разбор */
+  start: `<div class="tile ft" style="flex:1;display:flex;flex-direction:column">
+ <div class="lbl" style="font-size:22px">С чего начать</div>
+ <div class="h" style="font-size:136px;line-height:158px;margin-top:auto"><div>Разбор</div><div>рекламы</div><div class="hm">${mark("бесплатно")}</div></div>
+</div>
+<div class="tile ft" style="padding-top:20px;padding-bottom:20px">
+ ${["Пришли скриншот кабинета в WhatsApp", "Скажу, что бы поправил", "Решишь работать: от $350 в месяц"].map((t, i) => `<div class="li" style="${i ? "" : "border-top:0"}"><span class="lbl" style="font-size:18px;color:#0F1216">0${i + 1}</span>${t}</div>`).join("")}
+</div>
+<div style="display:flex;gap:20px">
+ <div class="tile ft" style="flex:1.3"><div class="lbl" style="font-size:18px">Гарантия запуска</div><div class="body" style="font-size:25px;line-height:1.35;margin-top:12px;color:#0F1216">Запуск за 7 дней после доступа к кабинету. Не успел: верну оплату за месяц.</div></div>
+ <div class="dark ft" style="flex:1;display:flex;flex-direction:column"><div style="display:flex;justify-content:flex-end">${arrowUp(30, "#FFFFFF")}</div><div class="h" style="font-size:54px;line-height:1;color:#FFFFFF;margin-top:auto;letter-spacing:.03em">Написать</div><div class="lbl" style="font-size:15px;color:#AEB7C3;margin-top:10px">Отвечу сам в течение дня</div></div>
+</div>`,
+};
+const PIN_N = { who: 1, proof: 2, start: 3 };
+for (const [k, body] of Object.entries(PINS)) {
+  IMAGES[`TARGET_PRO_instagram_pin_${PIN_N[k]}_${k}_1080x1440.png`] = { w: 1080, h: 1440, html: pinPage(body, 60, 60) };
+  IMAGES[`TARGET_PRO_facebook_post_${PIN_N[k]}_${k}_1080x1350.png`] = { w: 1080, h: 1350, html: pinPage(body, 56, 56) };
+}
+IMAGES["TARGET_PRO_story_razbor_1080x1920.png"] = { w: 1080, h: 1920, html: pinPage(PINS.start, 250, 250) };
+
+/* обложки актуального Instagram: Instagram режет центр картинки в маленький круг
+   (около 64 px на телефоне), поэтому значок крупно по центру, без текста: название
+   актуального пишется под кругом. Бумага без сетки, значок чернилами. */
+const ink = "#0F1216";
+const HIGHLIGHTS = {
+  keisy: `<svg width="400" height="400" viewBox="0 0 100 100"><rect x="14" y="54" width="16" height="32" fill="${ink}"/><rect x="42" y="34" width="16" height="52" fill="${ink}"/><rect x="70" y="14" width="16" height="72" fill="${ink}"/><path d="M6 92H94" stroke="${ink}" stroke-width="6"/></svg>`,
+  tarify: `<div class="h" style="font-size:420px;line-height:1">$</div>`,
+  razbor: `<svg width="400" height="400" viewBox="0 0 100 100"><circle cx="42" cy="42" r="27" fill="none" stroke="${ink}" stroke-width="9"/><path d="M62 62L88 88" stroke="${ink}" stroke-width="11" stroke-linecap="round"/></svg>`,
+  kak_rabotayu: `<svg width="400" height="400" viewBox="0 0 100 100">${[22, 50, 78].map((y) => `<path d="M8 ${y}l7 7 12-14" fill="none" stroke="${ink}" stroke-width="7" stroke-linecap="square"/><path d="M38 ${y + 1}H94" stroke="${ink}" stroke-width="7"/>`).join("")}</svg>`,
+  voprosy: `<div class="h" style="font-size:420px;line-height:1">?</div>`,
+};
+for (const [k, icon] of Object.entries(HIGHLIGHTS)) {
+  IMAGES[`TARGET_PRO_highlight_${k}_1080x1920.png`] = { w: 1080, h: 1920, html: `<style>body{background-image:none}</style><div style="position:absolute;inset:0;display:grid;place-items:center">${icon}</div>` };
+}
+
 const browser = await chromium.launch();
 try {
   for (const [name, d] of Object.entries(IMAGES)) {
@@ -275,6 +348,7 @@ try {
         if (r.right > innerWidth - 40 || r.left < 0) out.push(`вылезает: ${e.textContent.trim().slice(0, 30)} (${Math.round(r.right)})`);
       }
       for (const e of document.querySelectorAll(".hl")) if (e.getClientRects().length > 1) out.push(`мазок переносится: ${e.textContent}`);
+      for (const e of document.querySelectorAll(".ft, .col")) if (e.scrollHeight > e.clientHeight + 1) out.push(`не влезает по высоте: ${e.textContent.trim().slice(0, 30)} (${e.scrollHeight} > ${e.clientHeight})`);
       return out;
     });
     if (bad.length) throw new Error(`${name}: ${bad.join("; ")}`);

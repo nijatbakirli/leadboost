@@ -110,7 +110,12 @@ print(round(worst, 3))
   for (const [name, dark] of [["square_light", false], ["square_dark", true]]) {
     await shoot(avatarHtml(1080, dark).replace("0.8", "0.8"), 1080, 1080, path.join(OUT, "logos/png", `TARGET_PRO_${name}_1080.png`));
   }
-  console.log(`logos: ${LOGO_VERSIONS.length} SVG и ${LOGO_VERSIONS.length + 2} PNG`);
+  /* логотипы для рекламы в Google (02.12.2026, на случай рекламы TARGET PRO в Google):
+     квадрат 1:1 1200 и горизонтальный 4:1 1200×300, светлый фон, логотип с полями */
+  await shoot(avatarHtml(1200, false), 1200, 1200, path.join(OUT, "logos/png", "TARGET_PRO_google-ads_square_1200.png"));
+  await shoot(`<!doctype html><html><head><meta charset="utf-8"><style>*{margin:0;padding:0}html,body{width:1200px;height:300px;background:${LIGHT};overflow:hidden}
+img{position:absolute;left:50%;top:50%;height:96px;transform:translate(-50%,-50%)}</style></head><body><img src="${dataUrl("horizontal_light-bg")}"></body></html>`, 1200, 300, path.join(OUT, "logos/png", "TARGET_PRO_google-ads_landscape_1200x300.png"));
+  console.log(`logos: ${LOGO_VERSIONS.length} SVG и ${LOGO_VERSIONS.length + 4} PNG`);
 } finally {
   await browser.close();
 }
