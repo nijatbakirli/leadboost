@@ -14,6 +14,10 @@
 документе проекта `claude/target-pro-logo.md`. Ники соцсетей в config.js: Instagram и Threads
 @targetprostudio (владелец сменил 02.12.2026, Threads берёт ник из Instagram), TikTok
 и Telegram пока старые (@leadboost_agency): менять, когда владелец их переименует.
+Страница Facebook: имя Target PRO (заглавными Facebook не пропускает), адрес
+facebook.com/targetprostudioads (`CONTACTS.facebook`, только в sameAs разметки).
+План запуска (репозиторий targetpro, бот, SEO и GEO, карусели, воронка, реклама
+с 7 декабря) в документе проекта `claude/target-pro-launch-plan.md`.
 Название репозитория и пакета `leadboost` оставлены как есть.
 
 ## Дизайн: светлая основа брендбука и тёмная тема (с ноября 2026)
