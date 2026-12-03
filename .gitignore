@@ -6,3 +6,9 @@ public/
 .vercel/
 .build/
 dist/
+
+# Заметки для Claude живут вне репозитория (документ проекта claude/target-pro-site-claude-md.md)
+CLAUDE.md
+# Тестовые скриншоты в корне не коммитить
+/*.png
+/*.jpg
