@@ -272,10 +272,10 @@ ${sig({ left: 88, right: 88, bottom: 77, size: 40, act: "Смотри", ruleH: 1
    по 250 px без важного (там имя профиля и поле ответа). Каждый пост читается сам по себе
    и вместе с соседями даёт ряд: кто я, доказательство, первый шаг. Одна жёлтая плашка на
    картинку, цифры только настоящие (раздел «Тексты» брендбука). */
-const pinPage = (body, padTop, padBottom) => `
-<div style="position:absolute;left:60px;right:60px;top:${padTop}px;display:flex;justify-content:space-between;align-items:center">${logo(36)}<span class="lbl" style="font-size:22px;color:#0F1216">targetpro.studio</span></div>
-<div class="col" style="position:absolute;left:60px;right:60px;top:${padTop + 76}px;bottom:${padBottom + 64}px;display:flex;flex-direction:column;gap:20px">${body}</div>
-${sig({ left: 60, right: 60, bottom: padBottom, size: 24, act: "Написать" })}`;
+const pinPage = (body, padTop, padBottom, right = 60) => `
+<div style="position:absolute;left:60px;right:${right}px;top:${padTop}px;display:flex;justify-content:space-between;align-items:center">${logo(36)}<span class="lbl" style="font-size:22px;color:#0F1216">targetpro.studio</span></div>
+<div class="col" style="position:absolute;left:60px;right:${right}px;top:${padTop + 76}px;bottom:${padBottom + 64}px;display:flex;flex-direction:column;gap:20px">${body}</div>
+${sig({ left: 60, right, bottom: padBottom, size: 24, act: "Написать" })}`;
 const PINS = {
   /* 1: кто я и что делаю, фирменная строка */
   who: `<div class="tile ft" style="flex:1;display:flex;flex-direction:column">
@@ -321,6 +321,32 @@ for (const [k, body] of Object.entries(PINS)) {
   IMAGES[`TARGET_PRO_facebook_post_${PIN_N[k]}_${k}_1080x1350.png`] = { w: 1080, h: 1350, html: pinPage(body, 56, 56) };
 }
 IMAGES["TARGET_PRO_story_razbor_1080x1920.png"] = { w: 1080, h: 1920, html: pinPage(PINS.start, 250, 250) };
+
+/* ---- картинки для рекламы на переписки в WhatsApp (04.12.2026, пункт 5 плана запуска):
+   три объявления из документа «TARGET PRO: план запуска» (разбор, расчёт, кейс) в 4:5 для
+   лент и 9:16 для Stories и Reels. В 9:16 по правилам таргетолога сверху 14% (270 px) и
+   снизу ~20% (400 px) без важного, справа 100 px под кнопки Reels. Хук «Сколько можно
+   платить за заявку?» про продукт, а не про человека: такие Meta пропускает (раздел
+   «Тексты» брендбука). Пример расчёта помечен «Условный пример», как на калькуляторе */
+const RASCHET = `<div class="tile ft" style="flex:1;display:flex;flex-direction:column">
+ <div class="lbl" style="font-size:22px">Расчёт до запуска</div>
+ <div class="h" style="font-size:108px;line-height:128px;margin-top:auto"><div>Сколько можно</div><div>платить</div><div class="hm">${mark("за заявку?")}</div></div>
+</div>
+<div class="tile ft">
+ <div class="lbl" style="font-size:18px">Формула</div>
+ <div class="body" style="font-size:29px;line-height:1.4;margin-top:12px;color:#0F1216">Средний чек × доля чека на рекламу × сколько заявок покупают</div>
+ <div class="lbl" style="font-size:16px;margin-top:22px">Условный пример</div>
+ <div class="h" style="font-size:50px;line-height:1.15;margin-top:8px">$300 × 20% × 1 из 10 = до $6</div>
+</div>
+<div style="display:flex;gap:20px">
+ <div class="tile ft" style="flex:1.3"><div class="lbl" style="font-size:18px">Бесплатно</div><div class="body" style="font-size:25px;line-height:1.35;margin-top:12px;color:#0F1216">Пришли средний чек в WhatsApp: посчитаю твою цифру.</div></div>
+ <div class="dark ft" style="flex:1;display:flex;flex-direction:column"><div style="display:flex;justify-content:flex-end">${arrowUp(30, "#FFFFFF")}</div><div class="h" style="font-size:54px;line-height:1;color:#FFFFFF;margin-top:auto;letter-spacing:.03em">Написать</div><div class="lbl" style="font-size:15px;color:#AEB7C3;margin-top:10px">Отвечу сам в течение дня</div></div>
+</div>`;
+const ADS = { razbor: PINS.start, raschet: RASCHET, keis: PINS.proof };
+for (const [k, body] of Object.entries(ADS)) {
+  IMAGES[`TARGET_PRO_ad_${k}_4x5_1080x1350.png`] = { w: 1080, h: 1350, html: pinPage(body, 56, 56) };
+  IMAGES[`TARGET_PRO_ad_${k}_9x16_1080x1920.png`] = { w: 1080, h: 1920, html: pinPage(body, 270, 400, 100) };
+}
 
 /* обложки актуального Instagram: Instagram режет центр картинки в маленький круг
    (около 64 px на телефоне), поэтому значок крупно по центру, без текста: название
