@@ -28,6 +28,9 @@ export const CONTACTS = {
   telegramHandle: "@leadboost_agency",
   tiktok: "https://www.tiktok.com/@leadboost_agency",
   threads: "https://www.threads.com/@targetprostudio",
+  /* страница Facebook (владелец 02.12.2026: имя Target PRO, адрес targetprostudioads,
+     targetprostudio в Facebook занят). На кнопках и в подвале её нет, только в разметке sameAs */
+  facebook: "https://www.facebook.com/targetprostudioads",
 };
 
 /* Честный счётчик: сколько мест РЕАЛЬНО свободно в этом месяце.
