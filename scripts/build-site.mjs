@@ -24,7 +24,7 @@ import { resolve } from "node:path";
 const OUT = "public";
 const TMP = ".build";
 const prodDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const SITE = (process.env.SITE_URL || (prodDomain ? `https://${prodDomain}` : "https://leadboost.vercel.app")).replace(/\/+$/, "");
+const SITE = (process.env.SITE_URL || (prodDomain ? `https://${prodDomain}` : "https://targetpro.studio")).replace(/\/+$/, "");
 if (!process.env.SITE_URL && !prodDomain) console.warn(`! SITE_URL не задан, в canonical и sitemap будет ${SITE}`);
 
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
