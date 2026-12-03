@@ -62,12 +62,12 @@ const ru = {
   ],
   SERVICES: [
     {
-      title: "Таргетированная реклама", badge: "основное", badgeCls: "main", icon: "ads",
+      title: "Таргетированная реклама", badge: "Основное", badgeCls: "main", icon: "ads",
       meta: "Instagram · Facebook · Threads · TikTok · Google",
       chips: ["Расчёт допустимой цены заявки до запуска", "Кампании на переписки, заявки и продажи", "Слабые объявления отключаю, сильным добавляю бюджет", "Реклама на тех, кто уже был на сайте или писал (в тарифах от $550)"],
     },
     {
-      title: "Создание сайтов", badge: "дополнительно", badgeCls: "side", icon: "webdev",
+      title: "Создание сайтов", badge: "Дополнительно", badgeCls: "side", icon: "webdev",
       meta: "Лендинг · Сайт-квиз",
       chips: ["Лендинг под рекламу, от $450", "Сайт-квиз с расчётом цены, от $600", "Сайт сразу проектируется под рекламу", "Клиентам на тарифе скидка 20%"],
     },
@@ -109,19 +109,19 @@ const ru = {
   PLANS: [
     {
       name: "Базовый", price: "$350", popular: false,
-      sub: "Нужны заявки из Instagram и Facebook, а вести рекламу некому.",
+      sub: "Нужны заявки из Instagram и Facebook, а вести рекламу некому",
       features: ["Разбор текущей рекламы или запуск с нуля за 7 дней", "До запуска считаю, сколько тебе можно платить за заявку", "Проверяю кабинет 3 раза в неделю и отключаю слабые объявления", "Новые объявления и отчёт с цифрами раз в 2 недели", "Рекламный кабинет остаётся на твоё имя"],
       excl: "бюджет на рекламу",
     },
     {
       name: "Оптимальный", price: "$550", popular: true,
-      sub: "Реклама уже даёт заявки, и ты хочешь их больше.",
+      sub: "Реклама уже даёт заявки, и ты хочешь их больше",
       features: ["Всё из тарифа «Базовый»", "Вторая площадка: Google или TikTok", "Проверяю кабинет каждый будний день, новые объявления каждую неделю", "Реклама на тех, кто уже был на сайте или писал тебе", "Отчёт с цифрами и созвон раз в неделю: что сработало и что меняем"],
       excl: "бюджет на рекламу",
     },
     {
       name: "Премиум", price: "$850", popular: false,
-      sub: "Хочешь видеть, какие заявки стали продажами.",
+      sub: "Хочешь видеть, какие заявки стали продажами",
       features: ["Всё из тарифа «Оптимальный», до трёх площадок", "Продажи из CRM передаю в Meta (CAPI), чтобы реклама училась на покупателях", "В отчёте продажи и цена одной продажи", "Скрипт ответов для твоего менеджера и разбор его переписок раз в месяц", "Связь 7 дней в неделю, отвечаю в приоритете"],
       excl: "бюджет на рекламу",
     },
@@ -213,10 +213,10 @@ const ru = {
      переписки со скрином. Плитку «Трафик в Instagram» ($0,05 за визит в профиль) убрали
      по аудиту 26.11.2026: визиты в профиль не деньги и спорят с настройкой на заявки */
   MORE: [
-    { id: "result-school", label: "Онлайн-школа", big: "−61%", unit: "цена заявки", sub: "Цена заявки упала на 61% за месяц." },
-    { label: "Интернет-магазин", big: "$1 500", unit: "выручки за 5 дней", sub: "Две кампании, первые 5 дней после запуска." },
+    { id: "result-school", label: "Онлайн-школа", big: "−61%", unit: "цена заявки", sub: "Цена заявки упала на 61% за месяц" },
+    { label: "Интернет-магазин", big: "$1 500", unit: "выручки за 5 дней", sub: "Две кампании, первые 5 дней после запуска" },
     {
-      label: "Кампания на переписки", big: "$1,74", unit: "за переписку", sub: "189 переписок за $329.",
+      label: "Кампания на переписки", big: "$1,74", unit: "за переписку", sub: "189 переписок за $329",
       shots: [{ ...SHOTS.engagement, alt: "Скрин кампании «Вовлеченность» в Meta Ads Manager: 189 начатых переписок, $1,74 за переписку, затраты $329,11" }],
     },
   ],
@@ -224,7 +224,7 @@ const ru = {
      таргетолога и фактам сайта: ответ в течение дня, запуск за 7 дней, отчёт по тарифу) */
   AFTER_STEPS: [
     { title: "Отвечаю в течение дня", text: "Пишешь в WhatsApp, Telegram или оставляешь заявку. Отвечаю сам и договариваемся о созвоне в удобное время." },
-    { title: "Созвон 20-30 минут", text: "Разбираем, что ты продаёшь, кто покупает и кто отвечает людям после заявки. Считаем, сколько можно платить за заявку, чтобы реклама окупалась. Если сейчас не окупится, скажу сразу. Чтобы созвон прошёл быстрее, подготовь скрин рекламного кабинета (если реклама уже идёт), средний чек и сколько заявок обычно становятся покупками." },
+    { title: "Созвон 20-30 минут", text: "Разбираем, что ты продаёшь, кто покупает и кто отвечает людям после заявки. Считаем, сколько можно платить за заявку, чтобы реклама окупалась. Если сейчас не окупится, скажу сразу. Чтобы созвон прошёл быстрее, подготовь скриншот рекламного кабинета (если реклама уже идёт), средний чек и сколько заявок обычно становятся покупками." },
     { title: "План и доступ", text: "Присылаю план первого месяца. Ты выбираешь тариф, оплачиваешь первый месяц и добавляешь меня в свой рекламный кабинет: он остаётся твоим, бюджет на рекламу списывается с твоей карты." },
     { title: "Запуск и отчёты", text: "Первые объявления выходят в течение 7 дней. Первые 3 дня ничего не трогаю, реклама учится. Дальше отключаю слабые объявления, сильным добавляю бюджет и присылаю отчёт каждую неделю или раз в 2 недели, по тарифу." },
   ],
@@ -237,7 +237,7 @@ const ru = {
     { q: "Сколько стоит сайт?", a: "Лендинг под рекламу от $450, сайт-квиз с расчётом цены от $600. Точную цену и срок скажу после короткого созвона." },
     { q: "Гарантируешь количество заявок?", a: "Нет. Сколько будет заявок, заранее не знает никто: это зависит от ниши, цены и того, как быстро отвечают людям. Что обещаю: запуск за 7 дней, расчёт допустимой цены заявки до старта, отчёт с цифрами по тарифу и прямой ответ, если реклама не окупается. Срок гарантирую деньгами: если ты дал доступ к рекламному кабинету, а я не запустил рекламу за 7 дней, верну оплату за месяц полностью." },
     { q: "За что не берёшься?", a: "За товары и услуги, которые запрещают правила рекламы Meta, за курсы «как заработать», крипту и ставки. И за обещания вроде «100 заявок за неделю»." },
-    { q: "У меня уже был таргетолог, не сработало. Есть смысл пробовать снова?", a: "Пришли скрин рекламного кабинета, посмотрю, что было. Часто дело в цели кампании или в том, как отвечали на заявки. Скажу прямо, есть ли смысл пробовать снова." },
+    { q: "У меня уже был таргетолог, не сработало. Есть смысл пробовать снова?", a: "Пришли скриншот рекламного кабинета, посмотрю, что было. Часто дело в цели кампании или в том, как отвечали на заявки. Скажу прямо, есть ли смысл пробовать снова." },
     { q: "Что если заявки есть, а продаж нет?", a: "Посмотрим вместе, что происходит после того, как человек написал. Иногда дело не в рекламе, и тогда я так и скажу." },
     { q: "А если через неделю не понравится?", a: "Скажи, и я закончу работу. Если это первые 14 дней первого месяца, верну деньги за оставшиеся дни. Позже работа идёт до конца оплаченного месяца. Кабинет и все настройки остаются у тебя, штрафов нет." },
   ],
@@ -347,12 +347,12 @@ const en = {
   ],
   SERVICES: [
     {
-      title: "Targeted advertising", badge: "core", badgeCls: "main", icon: "ads",
+      title: "Targeted advertising", badge: "Core", badgeCls: "main", icon: "ads",
       meta: "Instagram · Facebook · Threads · TikTok · Google",
       chips: ["Target cost per lead worked out before launch", "Campaigns for conversations, leads and sales", "Weak ads switched off, budget moved to strong ones", "Ads to people who already visited your site or messaged you (plans from $550)"],
     },
     {
-      title: "Website development", badge: "add-on", badgeCls: "side", icon: "webdev",
+      title: "Website development", badge: "Add-on", badgeCls: "side", icon: "webdev",
       meta: "Landing page · Quiz website",
       chips: ["Landing page for ads, from $450", "Quiz website with a price calculator, from $600", "Designed for advertising from day one", "20% off for clients on an ad plan"],
     },
@@ -388,19 +388,19 @@ const en = {
   PLANS: [
     {
       name: "Basic", price: "$350", popular: false,
-      sub: "You need leads from Instagram and Facebook but have no one to run the ads.",
+      sub: "You need leads from Instagram and Facebook but have no one to run the ads",
       features: ["An audit of your current ads or a launch from scratch within 7 days", "Before launch I work out what you can afford to pay per lead", "Ad account checked 3 times a week, weak ads switched off", "New ads and a report with numbers every 2 weeks", "The ad account stays in your name"],
       excl: "ad budget",
     },
     {
       name: "Optimal", price: "$550", popular: true,
-      sub: "Your ads already bring leads and you want more of them.",
+      sub: "Your ads already bring leads and you want more of them",
       features: ["Everything in Basic", "A second platform: Google or TikTok", "Ad account checked every weekday, new ads every week", "Ads to people who already visited your site or messaged you", "A report with numbers and a weekly call: what worked and what changes next"],
       excl: "ad budget",
     },
     {
       name: "Premium", price: "$850", popular: false,
-      sub: "You want to see which leads turned into sales.",
+      sub: "You want to see which leads turned into sales",
       features: ["Everything in Optimal, up to three platforms", "Sales from your CRM sent to Meta (CAPI), so the ads learn from buyers", "Sales and cost per sale in your report", "A reply script for your sales manager and a monthly review of their chats", "Contact 7 days a week, priority replies"],
       excl: "ad budget",
     },
@@ -489,10 +489,10 @@ const en = {
      переписки со скрином. Плитку «Трафик в Instagram» ($0,05 за визит в профиль) убрали
      по аудиту 26.11.2026: визиты в профиль не деньги и спорят с настройкой на заявки */
   MORE: [
-    { id: "result-school", label: "Online school", big: "−61%", unit: "cost per lead", sub: "Cost per lead dropped 61% in a month." },
-    { label: "Online store", big: "$1,500", unit: "revenue in 5 days", sub: "Two campaigns, the first 5 days after launch." },
+    { id: "result-school", label: "Online school", big: "−61%", unit: "cost per lead", sub: "Cost per lead dropped 61% in a month" },
+    { label: "Online store", big: "$1,500", unit: "revenue in 5 days", sub: "Two campaigns, the first 5 days after launch" },
     {
-      label: "Conversations campaign", big: "$1.74", unit: "per conversation", sub: "189 conversations for $329.",
+      label: "Conversations campaign", big: "$1.74", unit: "per conversation", sub: "189 conversations for $329",
       shots: [{ ...SHOTS.engagement, alt: "Meta Ads Manager screenshot of an Engagement campaign: 189 conversations started, $1.74 per conversation, $329.11 spent" }],
     },
   ],
